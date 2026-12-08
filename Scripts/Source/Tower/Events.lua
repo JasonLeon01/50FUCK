@@ -58,7 +58,8 @@ local function refresh(actor)
     local texture = page.texture ~= "" and page.texture or "/Game/Assets/Characters/Tower/Trigger.png"
     actor:setTexture(GlobalCore.TextureManager.load(texture), false)
     actor:setTextureRect(sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4]))
-    actor:setColor(sf.Color.new(255, 255, 255, page.texture == "" and 0 or page.opacity))
+    actor:setMaterialParameter("hue", page.hue or 0)
+    actor:setMaterialParameter("opacity", page.opacity / 255)
     if page.charge then
         actor.speed = 10 * 2 ^ page.speed
         Wave.Join(actor)

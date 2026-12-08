@@ -130,7 +130,7 @@ function Motion.Update(actor, delta, contact)
         route.through = name == "through"
         actor:setCollisionEnabled(not route.through and (not actor.page or actor.page.solid))
     elseif name == "opacity" then
-        actor:setColor(sf.Color.new(255, 255, 255, cmd[2]))
+        actor:setMaterialParameter("opacity", cmd[2] / 255)
     else
         local r = actor.page and actor.page.rect or { 0, 0, 32, 32 }
         actor:setTextureRect(sf.IntRect.new(r[1], math.floor(faces[name] * r[4]), r[3], r[4]))

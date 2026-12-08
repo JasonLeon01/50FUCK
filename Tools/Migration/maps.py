@@ -28,6 +28,8 @@ def page_info(p):
         animated=p["step_anime"],
         opacity=g["opacity"],
     )
+    if g["character_hue"]:
+        info["hue"] = g["character_hue"]
     if p["move_type"]:
         info.update(
             patrol=route(p["move_route"]["list"]),
@@ -118,6 +120,10 @@ def blueprint(n, e, map_tile):
         attrs.update(tickable=False, animatable=False, texturePath="")
     elif base and base["texture"]:
         attrs.update(texturePath=base["texture"], defaultRect=[base["rect"]])
+        if "hue" in base:
+            attrs["materialParameters"] = dict(
+                hue=base["hue"], opacity=base["opacity"] / 255
+            )
     else:
         attrs.update(
             texturePath="/Game/Assets/Characters/Tower/Trigger.png",
@@ -202,7 +208,9 @@ def generate(n, name):
         else:
             bp = blueprint(n, e, layers["default"]["tiles"][e["y"]][e["x"]])
         if bp:
-            actors["default"].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
+            # XP draws the 6F remaining-count event over the top wall tile.
+            layer = "upper" if (n, k) == (27, 48) else "default"
+            actors[layer].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
     write(
         f"Data/Maps/{name}.json",
         dict(

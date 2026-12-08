@@ -65,6 +65,9 @@ function FloorMapPreview:_addRecord(classPath, tag, layer, position, changes, de
         end
         appearance = copy(appearance)
         appearance.texturePath = page.texture
+        appearance.materialParameters = copy(appearance.materialParameters)
+        appearance.materialParameters.hue = page.hue or 0
+        appearance.materialParameters.opacity = page.opacity / 255
         appearance.rect = sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4])
     end
     local restored = positions[tag] or position

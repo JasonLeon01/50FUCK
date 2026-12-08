@@ -2730,14 +2730,6 @@
         ]
       },
       {
-        "tag": "E48",
-        "bp": "Data.Blueprints.Tower.F06_E48",
-        "position": [
-          18,
-          1
-        ]
-      },
-      {
         "tag": "E51",
         "bp": "Data.Blueprints.Tower.F01_E40",
         "position": [
@@ -2770,7 +2762,16 @@
         ]
       }
     ],
-    "upper": []
+    "upper": [
+      {
+        "tag": "E48",
+        "bp": "Data.Blueprints.Tower.F06_E48",
+        "position": [
+          18,
+          1
+        ]
+      }
+    ]
   },
   "bgm": "/Game/Assets/Musics/section1.mp3",
   "bgmFilter": {
