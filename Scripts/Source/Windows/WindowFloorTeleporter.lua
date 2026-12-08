@@ -19,6 +19,9 @@ local LOC = LocaleCore.ApplyStringLocaleFormat
 ---@param index integer
 ---@return string
 local function formatTelepointName(tag, index)
+    if tag == "E01" or tag == "E02" then
+        return LOC(tag == "E01" and "TOWER_DOWN" or "TOWER_UP")
+    end
     local isDefaultTag = bool(
         tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
             or tag:match("^.+%.runtime_default_%d+$")
@@ -293,7 +296,7 @@ function Controller:getVisitedRegionEntries()
     local visited = self:getVisitedMapNames()
     local result = {}
     for _, mapKey in ipairs(regionMaps) do
-        if visited[MapPath.WithoutExtension(mapKey)] and bool(self:getTelepointsForMap(mapKey)) then
+        if mapKey ~= "Floor00" and visited[MapPath.WithoutExtension(mapKey)] and bool(self:getTelepointsForMap(mapKey)) then
             result[#result + 1] = { mapKey, self:getMapDisplayName(mapKey) }
         end
     end

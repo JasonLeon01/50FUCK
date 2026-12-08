@@ -5,11 +5,11 @@
     "tickable": true,
     "collisionEnabled": false,
     "tag": "",
-    "texturePath": "/Game/Assets/Characters/Tower/203-other03.png",
+    "texturePath": "/Game/Assets/Characters/Tower/Trigger.png",
     "defaultRect": [
       [
-        32,
-        96,
+        0,
+        0,
         32,
         32
       ]

@@ -1,0 +1,32 @@
+---@meta Source.Tower.Actions
+
+---@class Source.Tower.Page
+---@field charge    boolean?
+---@field monster   integer?
+---@field texture   string
+---@field rect      integer[]
+---@field solid     boolean
+---@field animated  boolean
+---@field trigger   string
+---@field opacity   integer
+---@field breakable boolean?
+---@field requires  table<string, integer>
+
+---@class Source.Tower.Actions
+---@field localPrefix               string
+---@field page                      Source.Tower.Page?
+---@field profile                   string
+---@field executing                 boolean?
+---@field route                     table?
+---@field attributes                Source.Configs.GeneralDataTypes.EnemyAttributeSet
+---@field getMap                    fun(self: Source.Tower.Actions): GameMap
+---@field getPosition               fun(self: Source.Tower.Actions): sf.Vector2f
+---@field getMapPosition            fun(self: Source.Tower.Actions): sf.Vector2i
+---@field getAbilitySystemComponent fun(self: Source.Tower.Actions): GlobalCore.AbilitySystemComponent
+local Actions = {}
+
+---@param key     string
+---@param enabled boolean
+function Actions:setLocal(key, enabled) end
+
+return Actions

@@ -3,11 +3,11 @@
   "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
   "attrs": {
     "tickable": true,
-    "collisionEnabled": true,
+    "collisionEnabled": false,
     "tag": "",
     "ID": "Slime",
     "animatable": false,
-    "texturePath": "/Game/Assets/Characters/Tower/031-Monster01.png",
+    "texturePath": "/Game/Assets/Characters/Tower/Trigger.png",
     "defaultRect": [
       [
         0,

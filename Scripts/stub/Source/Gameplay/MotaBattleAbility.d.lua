@@ -39,10 +39,11 @@ function MotaBattleAbility:calculate(abilitySystem, eventData) end
 ---@return Source.Gameplay.MotaBattleResult
 function MotaBattleAbility:activate(abilitySystem, eventData) end
 
----@param attacker Source.Battler.Battler
----@param defender Source.Battler.Battler
+---@param attacker     Source.Battler.Battler
+---@param defender     Source.Battler.Battler
+---@param attackScale? number
 ---@return integer, table<string, integer>
-function MotaBattleAbility.CalculateDamagePerRound(attacker, defender) end
+function MotaBattleAbility.CalculateDamagePerRound(attacker, defender, attackScale) end
 
 ---@param result Source.Gameplay.MotaBattleResult
 function MotaBattleAbility.CommitResult(result) end

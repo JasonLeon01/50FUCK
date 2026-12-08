@@ -8,7 +8,7 @@
 ---@field operation Engine.AsyncOperation
 
 ---@alias Source.Scenes.SceneMap.Windows.AsyncWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowPlayerName
----@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
+---@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowClues | Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
 
 ---@class Source.Scenes.SceneMap.Windows.QuickSave
 ---@field scan?           Engine.SavePreviewReader
@@ -31,6 +31,8 @@
 ---@field _windowFloorTeleporter           Internal.UIBase.LazyWindow<Source.Windows.WindowFloorTeleporter>
 ---@field _windowShopRecords               Internal.UIBase.LazyWindow<Source.Windows.WindowShopRecords>
 ---@field _windowSaveLoad                  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
+---@field _clues                           Internal.UIBase.LazyWindow<Source.Windows.WindowClues>
+---@field _clueMovement                    Source.Scenes.SceneMap.Windows.Movement?
 ---@field _windowMenu                      Internal.UIBase.LazyWindow<Source.Windows.WindowMenu>
 ---@field _configWindow                    Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field _blockingWindows                 Internal.UIBase.LazyWindow<Source.Scenes.SceneMap.Windows.BlockingWindow>[]
@@ -105,6 +107,9 @@ function Windows:openLoadUI() end
 
 ---@return boolean
 function Windows:openItemUI() end
+
+---@return boolean
+function Windows:openClues() end
 
 ---@return boolean
 function Windows:openEquipUI() end

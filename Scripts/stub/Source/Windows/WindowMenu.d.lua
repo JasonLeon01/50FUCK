@@ -21,15 +21,14 @@
 ---@field _windowSaveLoad     Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
 ---@field _configWindow       Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field _commands           Internal.UIBase.UiCollection<Internal.UIBase.CommandRow.Controller>
----@field private _MENU_INDEX { ITEM: Source.Windows.WindowMenu.MenuIndex, EQUIP: Source.Windows.WindowMenu.MenuIndex, SAVE: Source.Windows.WindowMenu.MenuIndex }
+---@field private _MENU_INDEX { ITEM: Source.Windows.WindowMenu.MenuIndex, SAVE: Source.Windows.WindowMenu.MenuIndex }
 ---@field private _SUB_MENU   { ITEM: Source.Windows.WindowMenu.SubMenu, EQUIP: Source.Windows.WindowMenu.SubMenu, SAVE: Source.Windows.WindowMenu.SubMenu, CONFIG: Source.Windows.WindowMenu.SubMenu }
 local Controller = {}
 
 ---@enum Source.Windows.WindowMenu.MenuIndex
 Controller._MENU_INDEX = {
     ITEM = 0,
-    EQUIP = 1,
-    SAVE = 2
+    SAVE = 1
 }
 
 ---@enum Source.Windows.WindowMenu.SubMenu

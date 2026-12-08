@@ -16,7 +16,22 @@ local HotKey = {
         FunctionWhenPressed = SceneMap.openMenu,
         FunctionWhenReleased = nil
     },
+    [sf.Keyboard.Key.B] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.openMenu
+    },
+    [sf.Keyboard.Key.X] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.openMenu
+    },
     [sf.Keyboard.Key.D] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.openLoadUI
+    },
+    [sf.Keyboard.Key.H] = {
         Scene = SceneMap,
         Filter = { "casual" },
         FunctionWhenPressed = nil,
@@ -47,6 +62,11 @@ local HotKey = {
         FunctionWhenReleased = nil
     },
     [sf.Keyboard.Key.I] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.openClues
+    },
+    [sf.Keyboard.Key.Q] = {
         Scene = SceneMap,
         Filter = { "casual" },
         FunctionWhenPressed = SceneMap.openItemUI,

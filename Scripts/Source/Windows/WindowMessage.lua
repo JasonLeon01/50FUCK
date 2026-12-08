@@ -18,7 +18,7 @@ local ContentMode = { MESSAGE = 0, SELECTION = 1 }
 ---@class Source.Windows.WindowMessage.Controller
 local Controller = {}
 
-Controller.windowOptions = { screen = true, hidden = true, transitionTarget = "Panel" }
+Controller.windowOptions = { screen = true, hidden = true, returnButton = true, transitionTarget = "Panel" }
 
 Controller._MAX_OPTIONS = 4
 Controller.ContentMode = ContentMode
@@ -184,6 +184,7 @@ end
 function Controller:setMessage(refPosition, name, message, onFinished)
     self:_beginDialogue(refPosition, name, true, onFinished)
     self._contentMode = ContentMode.MESSAGE
+    self.host:setReturnButtonSuppressed(true)
     self:showMessageList()
     self.host.index = 0
     self:setMessageVisible(true)
@@ -199,6 +200,7 @@ function Controller:setSelection(refPosition, name, options, allowCancel, onFini
     end
     self:_beginDialogue(refPosition, name, allowCancel, onFinished)
     self._contentMode = ContentMode.SELECTION
+    self.host:setReturnButtonSuppressed(not allowCancel)
     self:setConfirmLayerActive(false)
     self:_setMessageText("")
     self:setMessageVisible(false)

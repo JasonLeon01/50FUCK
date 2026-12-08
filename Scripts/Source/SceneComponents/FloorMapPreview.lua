@@ -9,6 +9,7 @@ local FloorMapPreview = {}
 local function drawLayerEffects(_layerName, _target, _states) end
 
 function FloorMapPreview:init(tilemap, data, state)
+    self._towerState = state
     self._terrain = RegionTerrain.new(tilemap, Data.GetAutoTile)
     self._map = GlobalCore.GameMapBase.new()
     self._map:setTilemap(tilemap)
@@ -54,6 +55,17 @@ function FloorMapPreview:_addRecord(classPath, tag, layer, position, changes, de
     local appearance = Data.GetActorPreviewData(classPath, changes)
     if appearance == nil then
         return
+    end
+    local profile = classPath:match("^Data%.Blueprints%.Tower%.(.+)$")
+    if profile then
+        local Events = require("Source.Tower.Events")
+        local page = Events.Resolve(profile, self._towerState.variables, self._towerState.mapPath .. "_" .. tag .. "_")
+        if not page or page.texture == "" then
+            return
+        end
+        appearance = copy(appearance)
+        appearance.texturePath = page.texture
+        appearance.rect = sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4])
     end
     local restored = positions[tag] or position
     local pixelPosition = sf.Vector2f.new(restored.x * Engine.GetCellSize(), restored.y * Engine.GetCellSize())

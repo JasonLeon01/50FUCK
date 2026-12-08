@@ -5,7 +5,7 @@
     "tickable": true,
     "collisionEnabled": false,
     "tag": "",
-    "texturePath": "/Game/Assets/Characters/Tower/103-item03.png",
+    "texturePath": "/Game/Assets/Characters/Tower/Trigger.png",
     "defaultRect": [
       [
         0,

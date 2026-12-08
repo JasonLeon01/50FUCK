@@ -1,7 +1,13 @@
 local Motion = {}
 local steps = {
-    down = { 0, 1 }, left = { -1, 0 }, right = { 1, 0 }, up = { 0, -1 },
-    downLeft = { -1, 1 }, downRight = { 1, 1 }, upLeft = { -1, -1 }, upRight = { 1, -1 }
+    down = { 0, 1 },
+    left = { -1, 0 },
+    right = { 1, 0 },
+    up = { 0, -1 },
+    downLeft = { -1, 1 },
+    downRight = { 1, 1 },
+    upLeft = { -1, -1 },
+    upRight = { 1, -1 }
 }
 local faces = { faceDown = 0, faceLeft = 1, faceRight = 2, faceUp = 3 }
 local cardinal = { "down", "left", "right", "up" }
@@ -46,6 +52,9 @@ function Motion.Update(actor, delta, contact)
     end
     if route.from then
         actor:setMapPosition(route.target)
+        if not route.page and actor.profile then
+            actor:getMap():getScene():recordActorPosition(actor, actor:getMapPosition())
+        end
         route.from = nil
     end
     local cmd = route.commands[route.index]
@@ -67,8 +76,15 @@ function Motion.Update(actor, delta, contact)
     local step = direction(name, pos, player)
     if step or name == "jump" then
         local dx, dy = (step or {})[1] or cmd[2], (step or {})[2] or cmd[3]
-        local target = sf.Vector2i.new(pos.x + dx, pos.y + dy)
-        if contact and not route.through and target.x == player.x and target.y == player.y and actor.page.trigger == "contact" then
+        local target = sf.Vector2i.new(math.floor(pos.x + dx), math.floor(pos.y + dy))
+        local size = map:getSize()
+        if target.x < 0 or target.y < 0 or target.x >= size.x or target.y >= size.y then
+            route.time = 0.15
+            return
+        end
+        if contact and not route.through
+            and target.x == player.x and target.y == player.y
+            and actor.page.trigger == "contact" then
             contact(actor)
         end
         if not route.through and actor:getCollisionEnabled() and not map:isPassable(actor, target) then
@@ -91,9 +107,9 @@ function Motion.Update(actor, delta, contact)
         actor:setCollisionEnabled(not route.through and (not actor.page or actor.page.solid))
     elseif name == "opacity" then
         actor:setColor(sf.Color.new(255, 255, 255, cmd[2]))
-    elseif faces[name] then
-        local r = actor.page and actor.page.rect or { 0, 0, 32, 33 }
-        actor:setTextureRect(sf.IntRect.new(r[1], faces[name] * r[4], r[3], r[4]))
+    else
+        local r = actor.page and actor.page.rect or { 0, 0, 32, 32 }
+        actor:setTextureRect(sf.IntRect.new(r[1], math.floor(faces[name] * r[4]), r[3], r[4]))
         route.time = 0.025
     end
 end

@@ -5,6 +5,15 @@
     "tickable": true,
     "collisionEnabled": false,
     "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/Trigger.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
     "profile": "F03_E38"
   },
   "graph": {

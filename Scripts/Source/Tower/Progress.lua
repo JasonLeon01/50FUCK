@@ -14,23 +14,32 @@ function Progress.Enter(scene, file)
     scene.towerEnding = nil
     local floor = tonumber(file:match("Floor(%d+)"))
     scene.towerOpening = floor == nil
+    scene.player.route = nil
+    scene.player:setCollisionEnabled(true)
     scene.player:setVisible(not scene.towerOpening)
     scene.player:setForbiddenMoving(scene.towerOpening)
     scene.player:setMoveEnabled(not scene.towerOpening)
     scene._playerHUD:setCountdown(nil)
     scene._playerHUD:setVisible(not scene.towerOpening)
     scene.inst:setVariable("V2", floor or 0)
+    if floor == 1 then
+        scene.inst:recordTelepoint(file, sf.Vector2u.new(12, 12), "E01")
+    end
 end
 
 local function enteredOne()
     return Input.getKeyPressed(sf.Keyboard.Key.Num1, true) or Input.getKeyPressed(sf.Keyboard.Key.Numpad1, true)
-        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true)
-        or Input.isTouchTap(true) or Input.isMouseButtonTriggered(sf.Mouse.Button.Left, true)
+        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true) or Input.isTouchTap(true)
+        or Input.isMouseButtonTriggered(sf.Mouse.Button.Left, true)
 end
 
 function Progress.Update(scene, delta)
     if scene.player.route then
+        scene.player:setForbiddenMoving(true)
         Motion.Update(scene.player, delta)
+        if not scene.player.route and not scene.towerOwner then
+            scene.player:setForbiddenMoving(false)
+        end
     end
     if scene.towerCountdown then
         scene.towerCountdown = scene.towerCountdown - delta

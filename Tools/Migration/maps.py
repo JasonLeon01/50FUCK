@@ -1,102 +1,249 @@
 from graphs import *
 from collections import Counter
-from copy import deepcopy
-from hashlib import sha256
+
 
 def page_info(p):
-    g=p['graphic']
-    tex,rect=graphic(g)
-    c=p['condition']
-    gates={}
-    for k in ['switch1','switch2']:
-        if c[k+'_valid']:gates['S'+str(c[k+'_id'])]=1
-    if c['variable_valid']:gates['V'+str(c['variable_id'])]=c['variable_value']
-    if c['self_switch_valid']:gates[c['self_switch_ch']]=1
-    info=dict(trigger=['action','touch','contact','auto','parallel'][p['trigger']],requires=gates,
-              solid=not p['through'] and bool(g['character_name'] or g['tile_id'] and xp('Tilesets')[1]['passages']['data'][g['tile_id']]),
-              texture=tex,rect=rect,animated=p['step_anime'],opacity=g['opacity'])
-    if p['move_type']:
-        info.update(patrol=route(p['move_route']['list']),speed=p['move_speed'],frequency=p['move_frequency'],loop=p['move_route']['repeat'],skip=p['move_route']['skippable'])
+    g = p["graphic"]
+    tex, rect = graphic(g)
+    c = p["condition"]
+    gates = {}
+    for k in ["switch1", "switch2"]:
+        if c[k + "_valid"]:
+            gates["S" + str(c[k + "_id"])] = 1
+    if c["variable_valid"]:
+        gates["V" + str(c["variable_id"])] = c["variable_value"]
+    if c["self_switch_valid"]:
+        gates[c["self_switch_ch"]] = 1
+    info = dict(
+        trigger=["action", "touch", "contact", "auto", "parallel"][p["trigger"]],
+        requires=gates,
+        solid=not p["through"]
+        and bool(
+            g["character_name"]
+            or g["tile_id"]
+            and xp("Tilesets")[1]["passages"]["data"][g["tile_id"]]
+        ),
+        texture=tex,
+        rect=rect,
+        animated=p["step_anime"],
+        opacity=g["opacity"],
+    )
+    if p["move_type"]:
+        info.update(
+            patrol=route(p["move_route"]["list"]),
+            speed=p["move_speed"],
+            frequency=p["move_frequency"],
+            loop=p["move_route"]["repeat"],
+            skip=p["move_route"]["skippable"],
+        )
     return info
 
+
 def lua(x):
-    if isinstance(x,dict):return '{ '+', '.join(k+' = '+lua(v) for k,v in x.items())+' }'
-    if isinstance(x,list):return '{ '+', '.join(map(lua,x))+' }'
-    return json.dumps(x,ensure_ascii=False)
+    if isinstance(x, dict):
+        return "{ " + ", ".join(k + " = " + lua(v) for k, v in x.items()) + " }"
+    if isinstance(x, list):
+        return "{ " + ", ".join(map(lua, x)) + " }"
+    return json.dumps(x, ensure_ascii=False)
 
-definitions={};shared={};counts=Counter()
-def blueprint(n,e):
-    pages=list(map(page_info,e['pages']))
-    if e['name']=='暗墙':
-        for info in pages:info['breakable']=True
-    monster=re.match(r'怪物(\d+)',e['name'])
-    enemy=ENEMIES[int(monster[1])] if monster else None
-    parent='TowerEnemy' if enemy else 'TowerEvent'
-    attrs=dict(tickable=True,collisionEnabled=pages[0]['solid'],tag='')
-    if enemy:attrs.update(ID=enemy,animatable=False)
-    graph=dict(nodeGraph={},startNodes={})
-    for i,p in enumerate(e['pages'],1):
-        if n==2:
-            if i!=1:continue
-            f=Flow()
-            for idx,entry in messages(p['list']):
-                f.add('GlobalFunctions.Scene.ShowMessageByTag','','{'+prefix(n,1,1,idx)+'}','')
-            f.add('GlobalFunctions.Scene.AddTimer',0.5,False)
-            f.add('startCountdown')
-        else:f=compile_page(n,e,i,p)
+
+definitions = {}
+shared = {}
+counts = Counter()
+
+
+def blueprint(n, e):
+    pages = list(map(page_info, e["pages"]))
+    if e["name"] == "暗墙":
+        for info in pages:
+            info["breakable"] = True
+    monster = re.match(r"怪物(\d+)", e["name"])
+    enemy = ENEMIES[int(monster[1])] if monster else None
+    parent = "TowerEnemy" if enemy else "TowerEvent"
+    attrs = dict(tickable=True, collisionEnabled=pages[0]["solid"], tag="")
+    if enemy:
+        for page in pages:
+            page["monster"] = int(monster[1])
+            if page["trigger"] == "contact" and (n, e["id"]) in {
+                (25, 41),
+                (26, 30),
+                (31, 30),
+            }:
+                page["charge"] = True
+                if n == 26:
+                    page["monster"] = 12
+        attrs.update(ID=enemy, animatable=False)
+    graph = dict(nodeGraph={}, startNodes={})
+    for i, p in enumerate(e["pages"], 1):
+        if n == 2:
+            if i != 1:
+                continue
+            f = Flow()
+            for idx, entry in messages(p["list"]):
+                f.add(
+                    "GlobalFunctions.Scene.ShowMessageByTag",
+                    "",
+                    "{" + prefix(n, 1, 1, idx) + "}",
+                    "",
+                )
+            f.add("GlobalFunctions.Scene.AddTimer", 0.5, False)
+            f.add("startCountdown")
+        else:
+            f = compile_page(n, e, i, p)
         if f.start is not None:
-            k=f'onPage{i}';graph['nodeGraph'][k]=f.graph();graph['startNodes'][k]=f.start
-    if n==2:pages=pages[:1]
-    if not graph['nodeGraph'] and all(not x['texture'] and not x.get('patrol') for x in pages):
+            k = f"onPage{i}"
+            graph["nodeGraph"][k] = f.graph()
+            graph["startNodes"][k] = f.start
+    if n == 2:
+        pages = pages[:1]
+    if not graph["nodeGraph"] and all(
+        not x["texture"] and not x.get("patrol") for x in pages
+    ):
         return None
-    base=next((x for x in pages if x['texture']),pages[0])
-    if base['texture']:attrs.update(texturePath=base['texture'],defaultRect=[base['rect']])
-    b=dict(type='blueprint',parent=f'Source.MapActors.{parent}.{parent}',attrs=attrs,graph=graph)
-    sig=json.dumps([b,pages],sort_keys=True)
+    # The editor and the runtime must both start on the active page. Do not
+    # borrow a later wall's sprite for a currently empty trigger.
+    base = next((page for page in reversed(pages) if not page["requires"]), None)
+    if base and base["texture"]:
+        attrs.update(texturePath=base["texture"], defaultRect=[base["rect"]])
+    else:
+        attrs.update(
+            texturePath="/Game/Assets/Characters/Tower/Trigger.png",
+            defaultRect=[[0, 0, 32, 32]],
+            collisionEnabled=False,
+        )
+    b = dict(
+        type="blueprint",
+        parent=f"Source.MapActors.{parent}.{parent}",
+        attrs=attrs,
+        graph=graph,
+    )
+    sig = json.dumps([b, pages], sort_keys=True)
     if sig not in shared:
-        name='Opening' if n==2 else f'F{FLOORS.index(n):02}_E{e["id"]:02}'
-        shared[sig]=name
-        attrs['profile']=name
-        definitions[name]=pages
-        write('Data/Blueprints/Tower/'+name+'.json',b)
-    counts['enemy' if enemy else 'event']+=1
-    return 'Data.Blueprints.Tower.'+shared[sig]
+        name = "Opening" if n == 2 else f"F{FLOORS.index(n):02}_E{e['id']:02}"
+        shared[sig] = name
+        attrs["profile"] = name
+        definitions[name] = pages
+        write("Data/Blueprints/Tower/" + name + ".json", b)
+    counts["enemy" if enemy else "event"] += 1
+    return "Data.Blueprints.Tower." + shared[sig]
 
-def generate(n,name):
-    src=source_map(n);w=src['width'];h=src['height'];tiles=src['data']['data']
-    layers={};actors={};changes={}
-    for i,key in enumerate(['floor','default','upper']):
-        def tile(x,y):
-            v=tiles[i*w*h+y*w+x]
-            assert not v or v>=384
-            return v-384 if v else None
-        layers[key]=dict(layerName=key,layerTileset='Tower',tiles=[[tile(x,y) for x in range(w)]+[None]*4 for y in range(h)],actors=[],autoTiles=[[None]*(w+4) for _ in range(h)])
-        actors[key]=[]
-    for eid,e in sorted(src['events'].items(),key=lambda x:int(x[0])):
-        k=int(eid);tag=f'E{k:02}'
-        if n!=2 and k in (1,2):
-            if k==1 and n==1:continue
-            bp='Data.Blueprints.Teleportations.BP_'+('Upstair' if k==2 else 'Downstair')
-            if k==1 and n==17:bp='Data.Blueprints.Teleportations.BP_Entrance'
-            changes[tag]={'Offset':[0,0]}
-            if k==2 and n==31:changes[tag].update(conditionVariable='V158',conditionOperator='>=',conditionValue=16)
-            counts['stairs']+=1
-        elif k in (3,4,5) or any(c['code']==117 and c['parameters']==[24] for p in e['pages'] for c in p['list']):continue
-        else:bp=blueprint(n,e)
-        if bp:actors['default'].append(dict(tag=tag,bp=bp,position=[e['x'],e['y']]))
-    write(f'Data/Maps/{name}.json',dict(mapName='{TOWER_OPEN}' if n==2 else '{TOWER_%02d}'%FLOORS.index(n),width=w+4,height=h,
-      layerOrder=list(layers),layers=layers,ambientLight=[255,255,255,255],actors=actors,
-      bgm='/Game/Assets/Musics/section1.mp3' if n not in (1,2) else '',bgmFilter=dict(volume=80,pitch=1.0) if n not in (1,2) else {},bgs='',bgsFilter={},
-      panorama='' if n==2 else '/Game/Assets/Panoramas/Tower.png',fog=dict(enabled=False,colour=[255]*4,density=.5,scale=256,velocity=[15,15],turbulence=.5,seed=0),BPClassVarChanged=changes,type='map'))
-if __name__=='__main__':
-    entrance=read('Data/Blueprints/Teleportations/BP_Downstair.json')
-    entrance['attrs'].pop('texturePath');entrance['attrs'].pop('defaultRect')
-    entrance['graph']=dict(nodeGraph={},startNodes={})
-    write('Data/Blueprints/Teleportations/BP_Entrance.json',entrance)
-    keys=[f'Floor{x:02}' for x in range(11)]
-    generate(2,'Opening')
-    for n,name in zip(FLOORS,keys):generate(n,name)
-    write('Data/Maps/_info.json',dict(order=['Opening',*keys]))
-    (ROOT/'Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua(keys)+' }\n')
-    (ROOT/'Scripts/Source/Configs/TowerPages.lua').write_text('-- Generated by Tools/Migration/maps.py from map page conditions and sprite data.\nreturn {\n'+''.join('    '+name+' = {\n'+''.join('        '+lua(p)+',\n' for p in pages)+'    },\n' for name,pages in definitions.items())+'}\n')
-    print(counts,len(definitions),'blueprints')
+
+def generate(n, name):
+    src = source_map(n)
+    w = src["width"]
+    h = src["height"]
+    tiles = src["data"]["data"]
+    layers = {}
+    actors = {}
+    changes = {}
+    for i, key in enumerate(["floor", "default", "upper"]):
+
+        def tile(x, y):
+            v = tiles[i * w * h + y * w + x]
+            assert not v or v >= 384
+            return v - 384 if v else None
+
+        layers[key] = dict(
+            layerName=key,
+            layerTileset="Tower",
+            tiles=[[tile(x, y) for x in range(w)] + [None] * 4 for y in range(h)],
+            actors=[],
+            autoTiles=[[None] * (w + 4) for _ in range(h)],
+        )
+        actors[key] = []
+    for eid, e in sorted(src["events"].items(), key=lambda x: int(x[0])):
+        k = int(eid)
+        tag = f"E{k:02}"
+        if n != 2 and k in (1, 2):
+            if k == 1 and n == 1:
+                continue
+            bp = "Data.Blueprints.Teleportations.BP_" + (
+                "Upstair" if k == 2 else "Downstair"
+            )
+            if k == 1 and n == 17:
+                bp = "Data.Blueprints.Teleportations.BP_Entrance"
+            marker = src["events"][str(k + 3)]
+            offset = [marker["x"] - e["x"], marker["y"] - e["y"]]
+            if n == 1:
+                offset = [1, 0]  # XP's unused marker is inside the outer wall.
+            if n == 17 and k == 1:
+                offset = [0, 0]  # entrance, not a working staircase
+            x, y = e["x"] + offset[0], e["y"] + offset[1]
+            assert all(layer["tiles"][y][x] in (None, 11) for layer in layers.values())
+            assert not any(
+                other["id"] > 5 and (other["x"], other["y"]) == (x, y)
+                for other in src["events"].values()
+            )
+            changes[tag] = {"Offset": offset}
+            if k == 2 and n == 31:
+                changes[tag].update(
+                    conditionVariable="V158", conditionOperator=">=", conditionValue=16
+                )
+            counts["stairs"] += 1
+        elif k in (3, 4, 5) or any(
+            c["code"] == 117 and c["parameters"] == [24]
+            for p in e["pages"]
+            for c in p["list"]
+        ):
+            continue
+        else:
+            bp = blueprint(n, e)
+        if bp:
+            actors["default"].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
+    write(
+        f"Data/Maps/{name}.json",
+        dict(
+            mapName="{TOWER_OPEN}" if n == 2 else "{TOWER_%02d}" % FLOORS.index(n),
+            width=w + 4,
+            height=h,
+            layerOrder=list(layers),
+            layers=layers,
+            ambientLight=[255, 255, 255, 255],
+            actors=actors,
+            bgm="/Game/Assets/Musics/section1.mp3" if n not in (1, 2) else "",
+            bgmFilter=dict(volume=80, pitch=1.0) if n not in (1, 2) else {},
+            bgs="",
+            bgsFilter={},
+            panorama="" if n == 2 else "/Game/Assets/Panoramas/Tower.png",
+            fog=dict(
+                enabled=False,
+                colour=[255] * 4,
+                density=0.5,
+                scale=256,
+                velocity=[15, 15],
+                turbulence=0.5,
+                seed=0,
+            ),
+            BPClassVarChanged=changes,
+            type="map",
+        ),
+    )
+
+
+if __name__ == "__main__":
+    entrance = read("Data/Blueprints/Teleportations/BP_Downstair.json")
+    entrance["attrs"].pop("texturePath")
+    entrance["attrs"].pop("defaultRect")
+    entrance["graph"] = dict(nodeGraph={}, startNodes={})
+    write("Data/Blueprints/Teleportations/BP_Entrance.json", entrance)
+    keys = [f"Floor{x:02}" for x in range(11)]
+    generate(2, "Opening")
+    for n, name in zip(FLOORS, keys):
+        generate(n, name)
+    write("Data/Maps/_info.json", dict(order=["Opening", *keys]))
+    (ROOT / "Scripts/Source/Configs/RegionDict.lua").write_text(
+        "return { Mota = " + lua(keys) + " }\n"
+    )
+    (ROOT / "Scripts/Source/Configs/TowerPages.lua").write_text(
+        "-- Generated by Tools/Migration/maps.py from map page conditions and sprite data.\nreturn {\n"
+        + "".join(
+            "    "
+            + name
+            + " = {\n"
+            + "".join("        " + lua(p) + ",\n" for p in pages)
+            + "    },\n"
+            for name, pages in definitions.items()
+        )
+        + "}\n"
+    )
+    print(counts, len(definitions), "blueprints")

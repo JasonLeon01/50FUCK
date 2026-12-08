@@ -39,9 +39,9 @@ end
 
 function SceneTitleController:refresh()
     self:setProperty("Background", "texture", SourceSystem.GetTitleBackgroundFile())
-    self:setText("TowerName", Locale.LOC("TOWER_TITLE"))
-    self:setText("Theme", Locale.LOC("TOWER_THEME"))
-    self:setText("Sponsor", Locale.LOC("TOWER_SPONSOR"))
+    self:setText("TowerName", Locale.ApplyStringLocaleFormat("TOWER_TITLE"))
+    self:setText("Theme", Locale.ApplyStringLocaleFormat("TOWER_THEME"))
+    self:setText("Sponsor", Locale.ApplyStringLocaleFormat("TOWER_SPONSOR"))
     self._windowCommand:refreshRows()
 end
 

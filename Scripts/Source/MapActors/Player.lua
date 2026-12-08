@@ -360,9 +360,12 @@ end
 
 function Player:activateItem(itemID)
     if itemID == "BreakWall" and self:hasItem(itemID) then
-        local map = self:getMap()
+        local map = assert(self:getMap())
+        ---@cast map GameMap
         local scene = map:getScene()
+        ---@cast scene Source.Scenes.SceneMap.SceneMap
         local pos = self:getMapPosition()
+        local TowerEvent = require("Source.MapActors.TowerEvent")
         local broken = {}
         local used = false
         for _, offset in ipairs({ { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } }) do
@@ -373,10 +376,15 @@ function Player:activateItem(itemID)
                 used = true
             end
             for _, actor in ipairs(map:getAllActors()) do
+                if not Class.isInstance(actor, TowerEvent) then
+                    goto nextActor
+                end
+                ---@cast actor Source.MapActors.TowerEvent
                 if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapPosition() == cell then
                     actor:setLocal("A", true)
                     used = true
                 end
+                ::nextActor::
             end
         end
         if used then

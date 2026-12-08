@@ -90,6 +90,7 @@ function EnemyDamageText:onTick(_deltaTime)
         return
     end
     local parent = self:getParent()
+    ---@cast parent Source.MapActors.TowerEnemy?
     local visible = EnemyDamageText.EnemyDamageHintLevel >= DamageHintLevel.BATTLE and parent ~= nil
         and parent:getVisible() and (parent.profile ~= nil or player:hasItem(self.requiredItemID))
         and (not parent.page or parent.page.texture ~= "")
@@ -120,7 +121,15 @@ function EnemyDamageText:onTick(_deltaTime)
         damage = battleResult.data.damage
     end
     local damageText = damage == nil and "????" or tostring(NumberFormat.ToShortNumber(damage))
-    local criticalText = damage == 0 and "" or EnemyText.FormatCritical(MotaBattleAbility.CalculateCriticalValue(parent, player))
+    local criticalText = ""
+    if damage ~= 0 then
+        local needed = tonumber(EnemyText.FormatCritical(MotaBattleAbility.CalculateCriticalValue(parent, player)))
+        if needed and needed > player.attributes.ATK then
+            criticalText = tostring(needed - player.attributes.ATK)
+        elseif damage == nil then
+            criticalText = tostring(math.max(1, parent.attributes.DEF + 1 - player.attributes.ATK))
+        end
+    end
     local playerHP = player.attributes.HP
     ---@cast playerHP integer
     if self:_setOverlayText(damageText, criticalText, EnemyDamageText.GetDamageColor(damage, playerHP), width, height) then
@@ -219,11 +228,11 @@ end
 ---@param renderTexture sf.RenderTexture
 ---@param text          string
 ---@param fillColor     sf.Color
----@param width         integer
----@param height        integer
----@param padding       integer
+---@param _width        integer
+---@param _height       integer
+---@param _padding      integer
 ---@param bottomAligned boolean
-function EnemyDamageText:_drawText(renderTexture, text, fillColor, width, height, padding, bottomAligned)
+function EnemyDamageText:_drawText(renderTexture, text, fillColor, _width, _height, _padding, bottomAligned)
     if not bool(text) or self._text == nil then
         return
     end

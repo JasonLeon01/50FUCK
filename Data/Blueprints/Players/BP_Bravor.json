@@ -5,7 +5,7 @@
     "materialParameters": {
       "lightBlock": 0.4
     },
-    "speed": 160,
+    "speed": 343,
     "texturePath": "/Game/Assets/Characters/Tower/011-Braver01.png",
     "ID": "Bravor",
     "tag": ""

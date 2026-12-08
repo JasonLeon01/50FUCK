@@ -42,9 +42,15 @@ local function resolveDefense(defender, attacker, attackerATK)
 end
 
 local function resolveHitCount(attacker, defender)
-    return dispatchValue(attacker:getAbilitySystemComponent(), GameplayConstants.COMBAT_RESOLVE_HIT_COUNT_EVENT, attacker, defender, {
-        value = 1
-    })
+    return dispatchValue(
+        attacker:getAbilitySystemComponent(),
+        GameplayConstants.COMBAT_RESOLVE_HIT_COUNT_EVENT,
+        attacker,
+        defender,
+        {
+            value = 1
+        }
+    )
 end
 
 function MotaBattleAbility:init()
@@ -77,8 +83,8 @@ local function calculateCounterRounds(enemyMAXHP, attackDamage, vampireHealing)
     return math.max(0, math.ceil((enemyMAXHP - attackDamage) / (attackDamage - vampireHealing)))
 end
 
-function MotaBattleAbility.CalculateDamagePerRound(attacker, defender)
-    local attackerATK = resolveAttack(attacker, defender)
+function MotaBattleAbility.CalculateDamagePerRound(attacker, defender, attackScale)
+    local attackerATK = math.floor(resolveAttack(attacker, defender) * (attackScale or 1.0))
     local defenderDEF = resolveDefense(defender, attacker, attackerATK)
     local payload = { attackerATK = attackerATK, defenderDEF = defenderDEF }
     attacker:getAbilitySystemComponent():handleGameplayEvent(GameplayEventData.new(
@@ -101,8 +107,13 @@ end
 function MotaBattleAbility:calculate(abilitySystem, eventData)
     local enemy = abilitySystem:getOwner()
     local player = assert(eventData.target, "Mota Battle requires a target")
-    local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(player, enemy)
-    local counterDamage, enemyAttack = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
+    local options = eventData.payload or {}
+    local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(
+        player, enemy, options.playerAttackScale
+    )
+    local counterDamage, enemyAttack = MotaBattleAbility.CalculateDamagePerRound(
+        enemy, player, options.enemyAttackScale
+    )
     local battleRules = resolveBattleRules(enemy, player, counterDamage)
     local counterRounds = calculateCounterRounds(enemy.attributes.MAXHP, attackDamage, battleRules.vampireHealing)
     local firstStrikeDamage = battleRules.firstStrike and counterDamage or 0

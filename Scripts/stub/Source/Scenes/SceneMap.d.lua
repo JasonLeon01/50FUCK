@@ -1,6 +1,12 @@
 ---@meta Source.Scenes.SceneMap
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
+---@field towerOpening                              boolean
+---@field towerOwner                                Engine.Actor?
+---@field towerTransfer                             table?
+---@field towerCountdown                            number?
+---@field towerDefeat                               boolean?
+---@field towerEnding                               Engine.AsyncOperation?
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
 ---@field inst                                      Source.GameInstance.GameInstance
 ---@field player                                    Source.MapActors.Player.Player
@@ -170,6 +176,9 @@ function Scene:openSaveUI() end
 function Scene:openLoadUI() end
 
 ---@brief Open the item window without the menu.
+---@return boolean
+function Scene:openClues() end
+
 ---@return boolean
 function Scene:openItemUI() end
 

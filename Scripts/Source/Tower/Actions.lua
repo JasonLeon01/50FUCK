@@ -5,10 +5,19 @@ local Motion = require("Source.Tower.Motion")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local Constants = require("Source.Configs.GameplayConstants")
 local Audio = GlobalCore.AudioManager
+---@class (partial) Source.Tower.Actions
 local Actions = {}
 
+---@return Source.Scenes.SceneMap.SceneMap
 local function sceneOf(actor)
     return actor:getMap():getScene()
+end
+
+local function isTowerActor(actor)
+    local TowerEvent = require("Source.MapActors.TowerEvent")
+    local TowerEnemy = require("Source.MapActors.TowerEnemy")
+
+    return Class.isInstance(actor, TowerEvent) or Class.isInstance(actor, TowerEnemy)
 end
 
 local function instance(actor)
@@ -49,7 +58,7 @@ function Actions:setLocal(key, enabled)
 end
 
 function Actions:testRequirement(test, amount)
-    local player = self:getMap():getPlayer()
+    local player = sceneOf(self):getPlayer()
     if test == "A" then
         return instance(self):getVariable(self.localPrefix .. "A") == 1
     end
@@ -60,7 +69,7 @@ function Actions:testRequirement(test, amount)
 end
 
 function Actions:changeStat(stat, delta)
-    local player = self:getMap():getPlayer()
+    local player = sceneOf(self):getPlayer()
     player:setAttr(stat, math.max(0, player:getAttr(stat, true) + delta))
     if stat == "HP" then
         self:getMap():addDamageText(tostring(-delta), player:getPosition(), player)
@@ -74,7 +83,7 @@ function Actions:collectStat(stat, amount)
 end
 
 function Actions:giveItem(item, count)
-    local player = self:getMap():getPlayer()
+    local player = sceneOf(self):getPlayer()
     if count < 0 then
         player:removeItem(item, -count)
     else
@@ -98,16 +107,18 @@ function Actions:collectItem(item)
 end
 
 function Actions:weaken(percent)
-    local player = self:getMap():getPlayer()
+    local player = sceneOf(self):getPlayer()
     for _, key in ipairs({ "ATK", "DEF" }) do
         player:setAttr(key, math.floor(player:getAttr(key, true) * percent / 100))
     end
 end
 
+---@diagnostic disable-next-line: unused, Blueprint receiver
 function Actions:playSound(file, volume, pitch)
     Audio.playSound(file, Engine.SoundFilter.new({ volume = volume, pitch = pitch or 1.0 }))
 end
 
+---@diagnostic disable-next-line: unused, Blueprint receiver
 function Actions:stopSound()
     Audio.stopSound()
 end
@@ -148,7 +159,7 @@ end
 
 function Actions:rememberPositions()
     for _, actor in ipairs(self:getMap():getAllActors()) do
-        if actor.profile and actor.page then
+        if isTowerActor(actor) then
             sceneOf(self):recordActorPosition(actor, actor:getMapPosition())
         end
     end
@@ -156,7 +167,7 @@ end
 
 function Actions:openGate(key)
     self:playSound("/Game/Assets/Sounds/door.wav", 80)
-    if key ~= "" and not self:getMap():getPlayer():removeItem(key, 1) then
+    if key ~= "" and not sceneOf(self):getPlayer():removeItem(key, 1) then
         return finished()
     end
     self:startRoute(0, "faceLeft,faceLeft,faceLeft,faceRight,faceRight,faceRight,faceUp,faceUp,faceUp")
@@ -169,11 +180,20 @@ function Actions:openGate(key)
 end
 
 function Actions:fight()
-    local player = self:getMap():getPlayer()
-    local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, { commit = true })
-    local result = self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event)
+    local player = sceneOf(self):getPlayer()
+    -- XP Enemy_property applies these item effects at combat time. Keep
+    -- database values and the Enemy Book's non-committing previews unchanged.
+    local monster = assert(self.page).monster
+    local cross = (monster == 11 or monster == 18 or monster == 19) and player:hasItem("Cross")
+    local dagger = monster == 33 and player:hasItem("Dagger")
+    local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, {
+        commit = false,
+        playerAttackScale = dagger and 0.5 or 1.0,
+        enemyAttackScale = cross and 2.0 or 1.0
+    })
+    local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event))
     local scene = sceneOf(self)
-    player:playAttackAnimationAt(scene, self:getPosition())
+    local attack = player:playAttackAnimationAt(scene, self:getPosition())
     self:getMap():addDamageText(tostring(result.data.damage), player:getPosition(), player)
     if result.code ~= BattleResultCode.WIN then
         player:setAttr("HP", 0)
@@ -184,9 +204,13 @@ function Actions:fight()
     if player:hasItem("UnluckyCoin") then
         gold = gold // 2
     end
-    player:addAttr("GOLD", gold)
-    self:setLocal("A", true)
-    return scene:addTimer(0.15, function () end, false)
+    local duration = attack and attack:getVisualDuration() or 0.15
+    return scene:addTimer(duration, function ()
+        -- Save restoration must never see the payout while the enemy is still alive.
+        MotaBattleAbility.CommitResult(result)
+        player:addAttr("GOLD", gold)
+        self:setLocal("A", true)
+    end, false)
 end
 
 function Actions:playEffect(event, animation)
@@ -230,7 +254,8 @@ function Actions:explode(radius, animation)
         return math.abs(other.x - pos.x) <= radius and math.abs(other.y - pos.y) <= radius
     end
     for _, actor in ipairs(map:getAllActors()) do
-        if actor.profile and near(actor:getMapPosition()) then
+        if isTowerActor(actor) and near(actor:getMapPosition()) then
+            ---@cast actor Source.MapActors.TowerEvent
             actor:setLocal("A", true)
         end
     end
@@ -243,7 +268,7 @@ function Actions:explode(radius, animation)
     for _, layer in ipairs({ "default", "upper" }) do
         map:setTerrainTiles(layer, positions, nil)
     end
-    local hit = near(map:getPlayer():getMapPosition())
+    local hit = near(sceneOf(self):getPlayer():getMapPosition())
     self:playEffect(hit and -1 or 0, animation)
     if hit then
         self:defeat()
@@ -251,7 +276,7 @@ function Actions:explode(radius, animation)
 end
 
 function Actions:checkDefeat()
-    if self:getMap():getPlayer().attributes.HP <= 0 then
+    if sceneOf(self):getPlayer().attributes.HP <= 0 then
         self:defeat()
     end
 end
@@ -263,13 +288,24 @@ end
 function Actions:spawnCopies(event, count, x, y)
     local Data = require("Global.Data")
     local source = target(self, event)
+    if source.ID and count > 1 then
+        local Wave = require("Source.Tower.Wave")
+        Wave.Schedule(source, count, x, y)
+        return
+    end
     local scene = sceneOf(self)
     local map = self:getMap()
     local inst = instance(self)
     for _ = 1, count do
         local serial = (inst:getVariable("SpawnSerial") or 0) + 1
         inst:setVariable("SpawnSerial", serial)
-        local actor = Data.GenActorFromClassPath("Data.Blueprints.Tower." .. source.profile, nil, source.ID and { ID = source.ID } or nil)
+        local actor = assert(Data.GenActorFromClassPath(
+                "Data.Blueprints.Tower." .. source.profile, nil,
+                source.ID
+                    and {
+                        ID = source.ID
+                    } or nil
+            ))
         actor:setMapTag("Spawn" .. serial)
         actor:setMapPosition(x < 0 and source:getMapPosition() or sf.Vector2i.new(x, y))
         map:spawnActor(actor, "default")
@@ -282,7 +318,8 @@ function Actions:fillWithKeys(event)
     for x = 7, 17 do
         for y = 2, 12 do
             local pos = sf.Vector2i.new(x, y)
-            if map:isPassable(map:getPlayer(), pos) and #map:getOverlapsAt(x, y, map:getPlayer()) == 0 then
+            if map:isPassable(sceneOf(self):getPlayer(), pos)
+                and #map:getOverlapsAt(x, y, sceneOf(self):getPlayer()) == 0 then
                 self:spawnCopies(event, 1, x, y)
             end
         end
@@ -299,6 +336,7 @@ function Actions:changeMonster(event, id)
     local actor = target(self, event)
     local Data = require("Source.Data")
     local data = Data.GetGeneralEnemyData(id)
+    instance(self):setVariable(actor.localPrefix .. "Monster", id)
     actor.ID = id
     for _, key in ipairs({ "MAXHP", "ATK", "DEF", "GOLD", "EXP" }) do
         actor:setAttr(key, data[key])
@@ -310,16 +348,8 @@ function Actions:refreshDamage()
 end
 
 function Actions:openShop()
-    local inst = instance(self)
-    local ref = {
-        get = function () return inst:getVariable("ShopPrice") end,
-        set = function (_, value)
-            local count = inst:getVariable("V29") + 1
-            inst:setVariable("V29", count)
-            inst:setVariable("ShopPrice", value + count * 20)
-        end
-    }
-    return sceneOf(self):openAttrShop(self, "{TOWER_SHOP}", "{TOWER_PRICE}", { ATK = 2, DEF = 4, HP = 400 }, ref, 0, "GOLD")
+    local Shop = require("Source.Tower.Shop")
+    return Shop.Open(sceneOf(self), self)
 end
 
 function Actions:eraseUntilExit()

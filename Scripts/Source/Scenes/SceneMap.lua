@@ -15,8 +15,8 @@ local Environment = require("Source.Scenes.SceneMap.Environment")
 local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Controller")
 local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
-
 local Progress = require("Source.Tower.Progress")
+local TowerEvents = require("Source.Tower.Events")
 
 local Display = GlobalCore.Display
 local Graphics = GlobalCore.Graphics
@@ -80,6 +80,7 @@ function Scene:onCreate()
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
+            clues = bindSceneShortcut(sceneRef, Scene.openClues),
             save = bindSceneShortcut(sceneRef, Scene.openSaveUI),
             load = bindSceneShortcut(sceneRef, Scene.openLoadUI)
         }
@@ -202,6 +203,7 @@ function Scene:onTick(deltaTime)
     self:_updateVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick)
     local gameMap = self:getGameMap()
     gameMap:onTick(deltaTime)
+    TowerEvents.UpdateWave(self, deltaTime)
     gameMap:updateAutoTileAnimation(deltaTime)
     self._environment:updateWorld(self:getGameMap(), self.player, deltaTime)
     self._regionTitleUI:update(deltaTime)
@@ -275,8 +277,7 @@ function Scene:_renderHandle(deltaTime)
 end
 
 function Scene.IsMenuOpenTriggered()
-    return Input.isMouseButtonTriggered(sf.Mouse.Button.Right, true)
-        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getMenu(), true)
+    return Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getMenu(), true)
 end
 
 function Scene.ConsumeMapClickMoveInput()
@@ -476,7 +477,16 @@ function Scene:showFloorTeleporter()
 end
 
 function Scene:showShopRecords()
-    return self._windows:showShopRecords()
+    if not self._windows:canOpenMenu() then
+        return false
+    end
+    if self.inst:getVariable("V196") == 0 then
+        self:showMessage("", "{TOWER_NO_SHOP}")
+    else
+        local Shop = require("Source.Tower.Shop")
+        Shop.Open(self, nil)
+    end
+    return true
 end
 
 function Scene:openMenu()
@@ -489,6 +499,10 @@ end
 
 function Scene:openLoadUI()
     return self._windows:openLoadUI()
+end
+
+function Scene:openClues()
+    return self._windows:openClues()
 end
 
 function Scene:openItemUI()

@@ -348,6 +348,17 @@ function Windows:init(scene)
         window:mount(manager)
         return window
     end)
+    self._clues = LazyWindow.new(function ()
+        local WindowClues = require("Source.Windows.WindowClues")
+
+        local window = WindowClues.new(function ()
+            restoreMovement(self, self._clueMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
+            self._clueMovement = nil
+        end)
+        window:setZOrder(MENU_Z_ORDER + 1)
+        window:mount(manager)
+        return window
+    end)
     self._windowMenu = LazyWindow.new(function ()
         local WindowMenu = require("Source.Windows.WindowMenu")
 
@@ -376,13 +387,14 @@ function Windows:init(scene)
     self._blockingWindows = {
         self._windowShop, self._windowAttrShop, self._windowEnemyBook, self._windowEnemyEncyclopedia,
         self._windowFloorTeleporter, self._windowPlayerName, self._windowItem, self._windowEquip, self._windowSaveLoad,
-        self._configWindow, self._windowShopRecords
+        self._configWindow, self._windowShopRecords, self._clues
     }
 end
 
 function Windows:canOpenMenu()
-    return not self._scene.towerOpening and not self._scene.towerOwner and not self._scene:isTutorialBlocking() and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil
-        and self._quickSave == nil and not self:isBlocking() and not self._scene:isDialogueBlocking()
+    return not self._scene.towerOpening and not self._scene.towerOwner and not self._scene:isTutorialBlocking()
+        and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil and self._quickSave == nil
+        and not self:isBlocking() and not self._scene:isDialogueBlocking()
 end
 
 function Windows:canOpenItemOverlay()
@@ -435,6 +447,18 @@ end
 
 function Windows:openLoadUI()
     return self:openSaveLoadUI(SaveLoadMode.LOAD)
+end
+
+function Windows:openClues()
+    local player = self._scene:getPlayer()
+    if not player:hasItem("DialogueBook") or not self:canOpenMenu() then
+        return false
+    end
+    self._clueMovement = createMovement(player, player:getMoveEnabled())
+    player:setMoveEnabled(false)
+    self._clues:get():open()
+    self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
+    return true
 end
 
 function Windows:openItemUI()
@@ -593,6 +617,13 @@ function Windows:showFloorTeleporter()
     if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
         return false
     end
+    local Teleporter = require("Source.MapActors.Teleporter")
+    local map = self._scene:getGameMap()
+    if not Teleporter.IsAsideOrOverlapping(map:getAllActors(), self._scene:getPlayer():getMapPosition()) then
+        self._scene:showMessage("", "{TOWER_STAIRS}")
+        return false
+    end
+    self._scene:clearFloorMapPreviewCache()
     local window = self._windowFloorTeleporter:get()
     local wasVisible = window:getVisible()
     local player = self._scene:getPlayer()
@@ -665,11 +696,17 @@ function Windows:onShopRecordConfirm(mapPath, tag)
             return
         end
         self:onShopRecordsClose()
-        Engine.Actor.BlueprintEvent(actor, Engine.Actor, "onCollision", { other = { self._scene:getPlayer() } }, function ()
-            if self._remoteShopActor == actor then
-                releaseRemoteShop(self)
+        Engine.Actor.BlueprintEvent(
+            actor,
+            Engine.Actor,
+            "onCollision",
+            { other = { self._scene:getPlayer() } },
+            function ()
+                if self._remoteShopActor == actor then
+                    releaseRemoteShop(self)
+                end
             end
-        end)
+        )
     end)
 end
 
@@ -894,7 +931,7 @@ function Windows:dispose()
     local windows = {
         self._windowMenu, self._windowItem, self._windowEquip, self._windowAttrShop, self._windowEnemyBook,
         self._windowEnemyEncyclopedia, self._windowSaveLoad, self._windowShop, self._windowFloorTeleporter,
-        self._configWindow, self._windowPlayerName, self._windowShopRecords
+        self._configWindow, self._windowPlayerName, self._windowShopRecords, self._clues
     }
     for _, window in ipairs(windows) do
         window:dispose()

@@ -5,11 +5,11 @@
     "tickable": true,
     "collisionEnabled": false,
     "tag": "",
-    "texturePath": "/Game/Assets/Tilesets/Tower.png",
+    "texturePath": "/Game/Assets/Characters/Tower/Trigger.png",
     "defaultRect": [
       [
-        128,
-        960,
+        0,
+        0,
         32,
         32
       ]

@@ -13,7 +13,10 @@
     "name": "Root",
     "controlId": "Engine.Canvas",
     "properties": {
-      "size": [160, 32]
+      "size": [
+        160,
+        32
+      ]
     },
     "editor": {},
     "children": [
@@ -26,16 +29,25 @@
         },
         "slot": {
           "anchors": {
-            "min": [0.5, 0.5],
-            "max": [0.5, 0.5]
+            "min": [
+              0.5,
+              0.5
+            ],
+            "max": [
+              0.5,
+              0.5
+            ]
           },
           "offsets": {
-            "left": 0.0,
+            "left": 0,
             "top": 0.0,
             "right": 0.0,
             "bottom": 0.0
           },
-          "alignment": [0.5, 0.5],
+          "alignment": [
+            0.5,
+            0.5
+          ],
           "autoSize": true,
           "zOrder": 0
         },

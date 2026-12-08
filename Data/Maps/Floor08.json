@@ -2792,14 +2792,14 @@
   "BPClassVarChanged": {
     "E01": {
       "Offset": [
-        0,
+        1,
         0
       ]
     },
     "E02": {
       "Offset": [
         0,
-        0
+        1
       ]
     }
   },

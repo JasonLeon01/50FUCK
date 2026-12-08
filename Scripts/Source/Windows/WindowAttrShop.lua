@@ -131,6 +131,9 @@ function Controller:refreshPriceText()
         self:setText("Description", Engine.ApplyStringMappingFormat(LOC("TOWER_PRICE"), { ShopPrice = priceValue }))
     end
     self.view:reflow()
+    if self._avatarRect then
+        self.ui.controls.Avatar:setTextureRect(self._avatarRect)
+    end
 end
 
 function Controller:refreshItems()
@@ -202,7 +205,7 @@ function Controller:refreshAvatar(shopActor)
     end
     self._avatarTexture = texture
     self._avatarRect = textureRect
-    self._avatarAnimatable = shopActor:getAnimatable() and shopActor.profile == nil
+    self._avatarAnimatable = shopActor:getAnimatable() and not shopActor.texturePath:find("/Tilesets/", 1, true)
     self._avatarSwitchInterval = shopActor.switchInterval
     self.ui.controls["Avatar"]:setTexture(texture, false)
     self.ui.controls["Avatar"]:setTextureRect(textureRect)

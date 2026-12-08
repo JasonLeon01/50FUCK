@@ -390,7 +390,7 @@ function SceneMapBuilder:applyPersistentState(gameMap, inst, mapFile)
 end
 
 function SceneMapBuilder:buildFloorMapPreview(
-    inst, currentMap, mapKey, telepoint, previewSize, previewScale, showTelepointMarker, activeMap
+    inst, currentMap, mapKey, telepoint, previewSize, _previewScale, showTelepointMarker, activeMap
 )
     self:getFloorMapPreviewConditionRevision(inst)
     local mapPath = self:resolveMapPath(mapKey, currentMap)
@@ -427,6 +427,8 @@ function SceneMapBuilder:buildFloorMapPreview(
             tilemap = tilemap
                 or SceneMapBuilder.GenerateTilemap(mapData.layers, mapData.layerOrder, mapData.width, mapData.height)
             local content = FloorMapPreview.new(tilemap, mapData, {
+                mapPath = mapPath,
+                variables = inst:getVariables(),
                 addedActors = inst:getAddedActors(mapPath),
                 actorPositions = inst:getActorPositions(mapPath),
                 destroyedActors = inst:getDestroyedActors(mapPath),
@@ -447,32 +449,14 @@ function SceneMapBuilder:buildFloorMapPreview(
             }
         end
     end
-    local scale = previewScale > 0.0 and previewScale or 1.0
+    local scale = previewSize / (13 * Engine.GetCellSize())
     local targetSize = sf.Vector2u.new(previewSize, previewSize)
     ---@cast targetSize sf.Vector2u
     local target = sf.RenderTexture.new(targetSize)
     target:clear(sf.Color.Transparent)
     local viewSize = sf.Vector2f.new(previewSize / scale, previewSize / scale)
-    local mapPixelSize = sf.Vector2f.new(
-        self._floorMapPreviews[mapPath].mapData.width * Engine.GetCellSize(),
-        self._floorMapPreviews[mapPath].mapData.height * Engine.GetCellSize()
-    )
-    local centre = sf.Vector2f.new(
-        mapPixelSize.x >= viewSize.x and viewSize.x / 2.0 or mapPixelSize.x / 2.0,
-        mapPixelSize.y >= viewSize.y and viewSize.y / 2.0 or mapPixelSize.y / 2.0
-    )
-    local telepointCentre = sf.Vector2f.new(
-        (telepoint.x + 0.5) * Engine.GetCellSize(), (telepoint.y + 0.5) * Engine.GetCellSize()
-    )
+    local centre = sf.Vector2f.new(400, 240)
     local halfView = viewSize / 2.0
-    if telepointCentre.x < centre.x - halfView.x or telepointCentre.x > centre.x + halfView.x
-        or telepointCentre.y < centre.y - halfView.y or telepointCentre.y > centre.y + halfView.y then
-        centre = telepointCentre
-    end
-    centre.x = mapPixelSize.x >= viewSize.x and math.clamp(centre.x, halfView.x, mapPixelSize.x - halfView.x)
-        or mapPixelSize.x / 2.0
-    centre.y = mapPixelSize.y >= viewSize.y and math.clamp(centre.y, halfView.y, mapPixelSize.y - halfView.y)
-        or mapPixelSize.y / 2.0
     target:setView(sf.View.new(centre, viewSize))
     local states = Engine.CanvasRenderStates()
     local preview = self._floorMapPreviews[mapPath]

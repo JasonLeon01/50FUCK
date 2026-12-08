@@ -3,6 +3,7 @@ local GlobalCore = require("GlobalCore")
 local Pages = require("Source.Configs.TowerPages")
 local Actions = require("Source.Tower.Actions")
 local Motion = require("Source.Tower.Motion")
+local Wave = require("Source.Tower.Wave")
 
 local Actor = Engine.Actor
 local Events = {}
@@ -17,23 +18,27 @@ local function matches(page, variables, prefix)
     return true
 end
 
+function Events.Resolve(profile, variables, prefix)
+    local pages = Pages[profile]
+    for index = #pages, 1, -1 do
+        if matches(pages[index], variables, prefix) then
+            return pages[index], index
+        end
+    end
+    return nil, 0
+end
+
 local function refresh(actor)
     local instance = actor:getMap():getScene():getGameInstance()
-    local pages = Pages[actor.profile]
-    local index = 0
-    if not actor.erased then
-        for i = #pages, 1, -1 do
-            if matches(pages[i], instance:getVariables(), actor.localPrefix) then
-                index = i
-                break
-            end
-        end
+    local current, index = Events.Resolve(actor.profile, instance:getVariables(), actor.localPrefix)
+    if actor.erased then
+        current, index = nil, 0
     end
     if index == actor.pageIndex then
         return
     end
     actor.pageIndex = index
-    actor.page = pages[index]
+    actor.page = current
     actor.patrol = nil
     actor.frameClock = 0
     local page = actor.page
@@ -43,12 +48,14 @@ local function refresh(actor)
     if not visible then
         return
     end
-    if page.texture ~= "" then
-        actor:setTexture(GlobalCore.TextureManager.load(page.texture), false)
-        actor:setTextureRect(sf.IntRect.new(table.unpack(page.rect)))
-    end
+    local texture = page.texture ~= "" and page.texture or "/Game/Assets/Characters/Tower/Trigger.png"
+    actor:setTexture(GlobalCore.TextureManager.load(texture), false)
+    actor:setTextureRect(sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4]))
     actor:setColor(sf.Color.new(255, 255, 255, page.texture == "" and 0 or page.opacity))
-    if page.patrol then
+    if page.charge then
+        actor.speed = 10 * 2 ^ page.speed
+        Wave.Join(actor)
+    elseif page.patrol then
         actor.patrol = Motion.Create(page.patrol, page)
     end
 end
@@ -56,6 +63,9 @@ end
 local function begin(actor)
     local page = actor.page
     if not page or actor.executing or actor.erased or actor:getMap():getScene().towerDefeat then
+        return
+    end
+    if page.charge and not Wave.IsLeader(actor) then
         return
     end
     local scene = actor:getMap():getScene()
@@ -101,8 +111,16 @@ function Events.Install(definition, base)
     end
     function definition:onCreate()
         base.onCreate(self)
-        self.localPrefix = self:getMap():getScene():getGameInstance():getCurrentMapPath() .. "_" .. self:getMapTag() .. "_"
+        self.localPrefix = self:getMap():getScene():getGameInstance():getCurrentMapPath() .. "_"
+            .. self:getMapTag() .. "_"
         refresh(self)
+        if self.ID then
+            local id = self:getMap():getScene():getGameInstance():getVariable(self.localPrefix .. "Monster") or self.ID
+            local Data = require("Source.Data")
+            if self.attributes.name ~= Data.GetGeneralEnemyData(id).name then
+                self:changeMonster(0, id)
+            end
+        end
     end
     function definition:onTick(delta)
         refresh(self)
@@ -114,15 +132,21 @@ function Events.Install(definition, base)
             self.frameClock = self.frameClock + delta
             local r = page.rect
             local x = (math.floor(self.frameClock * 6) * r[3] + r[1]) % (4 * r[3])
-            self:setTextureRect(sf.IntRect.new(x, r[2], r[3], r[4]))
+            self:setTextureRect(sf.IntRect.new(math.floor(x), r[2], r[3], r[4]))
         end
-        Motion.Update(self, delta, begin)
+        if not page.charge or self.route then
+            Motion.Update(self, delta, begin)
+        end
         if page.trigger == "auto" or page.trigger == "parallel" then
             begin(self)
         end
     end
     definition.onCollision = contact
     definition.onOverlap = contact
+end
+
+function Events.UpdateWave(scene, delta)
+    Wave.Update(scene, delta, begin)
 end
 
 return Events
