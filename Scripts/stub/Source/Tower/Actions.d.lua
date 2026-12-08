@@ -18,6 +18,8 @@
 ---@field profile                   string
 ---@field executing                 boolean?
 ---@field route                     table?
+---@field patrol                    table?
+---@field wave                      table?
 ---@field attributes                Source.Configs.GeneralDataTypes.EnemyAttributeSet
 ---@field getMap                    fun(self: Source.Tower.Actions): GameMap
 ---@field getPosition               fun(self: Source.Tower.Actions): sf.Vector2f

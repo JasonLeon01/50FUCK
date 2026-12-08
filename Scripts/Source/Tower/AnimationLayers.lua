@@ -73,6 +73,9 @@ function AnimationLayers.Draw(animation, position)
                 sprite:setOrigin(sf.Vector2f.new(size.x / 2, size.y / 2))
                 sprite:setScale(sf.Vector2f.new(cell.sx, cell.sy))
                 sprite:setRotation(sf.degrees(cell.rotation))
+                -- sf.Sprite borrows the texture. The desktop texture manager
+                -- keeps only a weak reference once the load request finishes.
+                cell.texture = texture
                 cell.sprite = sprite
             end
             cell.sprite:setPosition(sf.Vector2f.new(position.x + cell.x, position.y + cell.y))

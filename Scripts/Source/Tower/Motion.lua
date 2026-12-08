@@ -21,6 +21,26 @@ function Motion.Create(sequence, page)
     return { commands = commands, index = 1, time = 0, page = page }
 end
 
+-- Only a completed tile is a save point. A jump's interpolated screen
+-- coordinates may correspond to a different, impassable tile.
+function Motion.Land(actor, position)
+    actor:setMapPosition(position)
+    local map = actor:getMap()
+    map:updateActorOccupancy(actor)
+    if actor.profile then
+        map:getScene():recordActorPosition(actor, position)
+    end
+end
+
+function Motion.ResumePatrol(actor, page, instance)
+    local route = Motion.Create(page.patrol, page)
+    local state = instance:getVariable(actor.localPrefix .. "Patrol")
+    if state and state.page == actor.pageIndex then
+        route.index = state.nextCommand
+    end
+    return route
+end
+
 local function direction(name, position, player)
     if name == "random" then
         return steps[cardinal[math.random(4)]]
@@ -51,9 +71,12 @@ function Motion.Update(actor, delta, contact)
         return
     end
     if route.from then
-        actor:setMapPosition(route.target)
-        if not route.page and actor.profile then
-            actor:getMap():getScene():recordActorPosition(actor, actor:getMapPosition())
+        Motion.Land(actor, route.target)
+        if route.page then
+            local instance = actor:getMap():getScene():getGameInstance()
+            instance:setVariable(actor.localPrefix .. "Patrol", {
+                page = actor.pageIndex, nextCommand = route.index
+            })
         end
         route.from = nil
     end
@@ -94,6 +117,7 @@ function Motion.Update(actor, delta, contact)
             route.time = 0.1
             return
         end
+        route.origin = pos
         route.from = actor:getPosition()
         route.target = target
         route.jump = name == "jump"

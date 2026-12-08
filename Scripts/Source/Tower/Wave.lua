@@ -1,4 +1,5 @@
 local Data = require("Global.Data")
+local Motion = require("Source.Tower.Motion")
 
 local Wave = {}
 local groups = setmetatable({}, { __mode = "k" })
@@ -89,7 +90,7 @@ local function advance(queue, map, player, contact)
     queue.step = { rows = rows, elapsed = 0.0, duration = 32 / first.speed }
 end
 
-local function moveLine(scene, queue, delta)
+local function moveLine(queue, delta)
     local step = queue.step
     step.elapsed = step.elapsed + delta
     local t = math.min(step.elapsed / step.duration, 1.0)
@@ -100,9 +101,7 @@ local function moveLine(scene, queue, delta)
     end
     for _, row in ipairs(step.rows) do
         if t == 1 then
-            row.actor:setMapPosition(row.to)
-            scene:getGameMap():updateActorOccupancy(row.actor)
-            scene:recordActorPosition(row.actor, row.to)
+            Motion.Land(row.actor, row.to)
         else
             local x = row.from.x + (row.to.x - row.from.x) * t
             local y = row.from.y + (row.to.y - row.from.y) * t
@@ -127,7 +126,7 @@ function Wave.Update(scene, delta, contact)
     end
     queue = queue or {}
     if queue.step then
-        moveLine(scene, queue, delta)
+        moveLine(queue, delta)
         return
     end
     for i = #queue, 1, -1 do

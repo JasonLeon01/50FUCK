@@ -8,6 +8,7 @@
 ---@field sx number
 ---@field sy number
 ---@field rotation number
+---@field texture sf.Texture?
 ---@field sprite sf.Sprite?
 
 local AnimationLayers = {}

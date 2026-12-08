@@ -134,8 +134,7 @@ end
 
 function Actions:placeActor(event, x, y)
     local actor = target(self, event)
-    actor:setMapPosition(sf.Vector2i.new(x, y))
-    sceneOf(self):recordActorPosition(actor, actor:getMapPosition())
+    Motion.Land(actor, sf.Vector2i.new(x, y))
 end
 
 function Actions:startRoute(event, route)
@@ -161,7 +160,13 @@ end
 function Actions:rememberPositions()
     for _, actor in ipairs(self:getMap():getAllActors()) do
         if isTowerActor(actor) then
-            sceneOf(self):recordActorPosition(actor, actor:getMapPosition())
+            ---@cast actor Source.MapActors.TowerEvent | Source.MapActors.TowerEnemy
+            -- The movement system already persists each landing. Never
+            -- overwrite it with an in-between snapshot from a parallel event.
+            local route = actor.route or actor.patrol
+            if not (route and route.from) and not (actor.wave and actor.wave.step) then
+                sceneOf(self):recordActorPosition(actor, actor:getMapPosition())
+            end
         end
     end
 end
