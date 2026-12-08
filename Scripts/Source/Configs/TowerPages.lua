@@ -273,8 +273,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F04_E36 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 992, 32, 32 }, animated = true, opacity = 255 },
-        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 992, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "", animated = false, opacity = 255, interactionOnly = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "", animated = false, opacity = 255, interactionOnly = true },
     },
     F04_E38 = {
         { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/002-npc02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255 },

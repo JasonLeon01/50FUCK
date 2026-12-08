@@ -4,7 +4,8 @@
 ---@field charge    boolean?
 ---@field monster   integer?
 ---@field texture   string
----@field rect      integer[]
+---@field interactionOnly boolean?
+---@field rect      integer[]?
 ---@field solid     boolean
 ---@field animated  boolean
 ---@field trigger   string

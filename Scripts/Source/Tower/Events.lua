@@ -52,7 +52,7 @@ local function refresh(actor)
     local visible = page ~= nil and (page.texture ~= "" or page.trigger ~= "action")
     actor:setVisible(visible, false)
     actor:setCollisionEnabled(page ~= nil and page.solid)
-    if not visible then
+    if not visible or page.interactionOnly then
         return
     end
     local texture = page.texture ~= "" and page.texture or "/Game/Assets/Characters/Tower/Trigger.png"

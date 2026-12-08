@@ -52,8 +52,19 @@ shared = {}
 counts = Counter()
 
 
-def blueprint(n, e):
+def blueprint(n, e, map_tile):
     pages = list(map(page_info, e["pages"]))
+    # The shop facade already lives in the terrain. Only its interaction
+    # belongs to the event, including on the repeat-visit page.
+    tile_shop = map_tile is not None and all(
+        page["graphic"]["tile_id"] == map_tile + 384
+        and any(c["code"] == 117 and c["parameters"] == [14] for c in page["list"])
+        for page in e["pages"]
+    )
+    if tile_shop:
+        for page in pages:
+            page.update(texture="", animated=False, interactionOnly=True)
+            del page["rect"]
     if e["name"] == "暗墙":
         for info in pages:
             info["breakable"] = True
@@ -103,7 +114,9 @@ def blueprint(n, e):
     # The editor and the runtime must both start on the active page. Do not
     # borrow a later wall's sprite for a currently empty trigger.
     base = next((page for page in reversed(pages) if not page["requires"]), None)
-    if base and base["texture"]:
+    if tile_shop:
+        attrs.update(tickable=False, animatable=False, texturePath="")
+    elif base and base["texture"]:
         attrs.update(texturePath=base["texture"], defaultRect=[base["rect"]])
     else:
         attrs.update(
@@ -187,7 +200,7 @@ def generate(n, name):
         ):
             continue
         else:
-            bp = blueprint(n, e)
+            bp = blueprint(n, e, layers["default"]["tiles"][e["y"]][e["x"]])
         if bp:
             actors["default"].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
     write(
