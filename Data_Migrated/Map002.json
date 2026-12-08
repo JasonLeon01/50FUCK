@@ -1,0 +1,2004 @@
+{
+  "class": "RPG::Map",
+  "bgm": {
+    "class": "RPG::AudioFile",
+    "volume": 100,
+    "name": "",
+    "pitch": 100
+  },
+  "tileset_id": 1,
+  "events": {
+    "1": {
+      "class": "RPG::Event",
+      "pages": [
+        {
+          "class": "RPG::Event::Page",
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                10,
+                10,
+                1
+              ],
+              "indent": 0,
+              "code": 121
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                1,
+                1
+              ],
+              "indent": 0,
+              "code": 104
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "从前有一个神秘人，他的名字叫盐铁捅子。"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "在1919年8月10日，这黑暗的一天，"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "他夺取了马桶之国的大元帅之位，"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "开始了长达114514年的邪恶统治。"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "他手下有四大元帅，统领八百大将和亿万大军，"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "一时间所向披靡。"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "这四人分别是盐铜桶子，盐银桶子，盐金桶子，"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "还有最强大的盐钛合金桶子。"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "为了终结他的邪恶统治，"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "盐铁桶子将要进攻盐铁捅子的府邸，"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "然后亲手杀死盐铁捅子！"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "可是盐铁捅子早有准备，盐铁桶子发现这元帅府"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "已经变成了50层魔塔的形状；"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "然而，这儿似乎又和50层魔塔不太一样……"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "盐铁捅子已经发话了，"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "今天一定要把盐铁桶子整到死！！！"
+              ],
+              "indent": 0,
+              "code": 401
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "只有真正的盐铁桶1才能进入1层！"
+              ],
+              "indent": 0,
+              "code": 101
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                2,
+                0
+              ],
+              "indent": 0,
+              "code": 104
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                10
+              ],
+              "indent": 0,
+              "code": 106
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                0,
+                15
+              ],
+              "indent": 0,
+              "code": 124
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "C",
+                0
+              ],
+              "indent": 0,
+              "code": 123
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上面可作为初始剧情来设计"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "move_type": 0,
+          "direction_fix": false,
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "A",
+            "switch1_id": 1,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": false,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 3,
+          "step_anime": false,
+          "move_frequency": 3,
+          "always_on_top": false,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "",
+            "pattern": 0,
+            "tile_id": 0,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "walk_anime": true,
+          "move_speed": 3,
+          "through": false
+        },
+        {
+          "class": "RPG::Event::Page",
+          "move_type": 0,
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                10,
+                10,
+                1
+              ],
+              "indent": 0,
+              "code": 121
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                12,
+                "Kboard.press?($R_Key_1)"
+              ],
+              "indent": 0,
+              "code": 111
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                1
+              ],
+              "indent": 1,
+              "code": 124
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "B",
+                0
+              ],
+              "indent": 1,
+              "code": 123
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 1,
+              "code": 0
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 412
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                3,
+                0,
+                1
+              ],
+              "indent": 0,
+              "code": 111
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "Color",
+                  "red": 255.0,
+                  "green": 255.0,
+                  "blue": 255.0,
+                  "alpha": 255.0
+                },
+                10
+              ],
+              "indent": 1,
+              "code": 224
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                19,
+                19,
+                0,
+                0,
+                1
+              ],
+              "indent": 1,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                12
+              ],
+              "indent": 1,
+              "code": 117
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 1,
+              "code": 0
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 412
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上面可作为初始剧情来设计"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "C",
+            "switch1_id": 1,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": true,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "direction_fix": false,
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 4,
+          "step_anime": false,
+          "move_frequency": 3,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "",
+            "pattern": 0,
+            "tile_id": 0,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "always_on_top": false,
+          "walk_anime": true,
+          "move_speed": 3,
+          "through": false
+        },
+        {
+          "class": "RPG::Event::Page",
+          "move_type": 0,
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                21
+              ],
+              "indent": 0,
+              "code": 117
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "怪物能力的定义在公共事件-“每层的并行处理内"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "容”中。"
+              ],
+              "indent": 0,
+              "code": 408
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[77]={}#记录被神者之剑击中"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[76]=[]"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[76]=\\"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "    [\"怪物030\",  \"031-Monster01\",  2]"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                ""
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第一个为变成的怪物编号"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第二个为怪物的行走图名称,"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第三个为行走图的位置，从上至下(2、4、6、8)"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上一条是神者之剑宝物功效"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "可以自行修改为指定的怪物"
+              ],
+              "indent": 0,
+              "code": 408
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[123]={}#记录被随意门处理"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[122]=[]"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[122]=\\"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "    [\"黄门\",  \"202-Other02\",  0]"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                ""
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第一个为变成的门名字，默认为“黄门”"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第二个为门的行走图名称,"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#第三个为行走图的动画编号，从左到右（0、1、"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#2、3）。"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上一条是随意门的功效"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "可以自行修改为指定的门"
+              ],
+              "indent": 0,
+              "code": 408
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[124]={}#记录再生怪物"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[125]={}#记录再生怪物"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[133]={}#记录掉宝"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[134]={}#记录掉宝"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_actors[$game_variables[1]+1].hp=1000"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_actors[$game_variables[1]+1].str=100"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_actors[$game_variables[1]+1].dex=100"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_actors[$game_variables[1]+1].int=0"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "#最大值999999,99999,99999,99999"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上一条脚本用来修改主角的攻防数值"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                61,
+                61,
+                0,
+                0,
+                100
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                62,
+                62,
+                0,
+                0,
+                200
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                63,
+                63,
+                0,
+                0,
+                500
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                64,
+                64,
+                0,
+                0,
+                1000
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                65,
+                65,
+                0,
+                0,
+                1
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                66,
+                66,
+                0,
+                0,
+                1
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                67,
+                67,
+                0,
+                0,
+                10
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                68,
+                68,
+                0,
+                0,
+                1
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "以上为血瓶宝石初始设置"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                34,
+                34,
+                1
+              ],
+              "indent": 0,
+              "code": 121
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                2,
+                2,
+                0,
+                0,
+                1
+              ],
+              "indent": 0,
+              "code": 122
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                37,
+                37,
+                1
+              ],
+              "indent": 0,
+              "code": 121
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                33,
+                33,
+                0
+              ],
+              "indent": 0,
+              "code": 121
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "A",
+                0
+              ],
+              "indent": 0,
+              "code": 123
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_variables[18][$game_variables[3]\\"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "].push(1)"
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                0,
+                17,
+                12,
+                12,
+                2,
+                1
+              ],
+              "indent": 0,
+              "code": 201
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "上一句指定勇士出现的地点"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "B",
+            "switch1_id": 3,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": true,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "direction_fix": false,
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 3,
+          "step_anime": false,
+          "move_frequency": 3,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "",
+            "pattern": 0,
+            "tile_id": 0,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "always_on_top": false,
+          "walk_anime": true,
+          "move_speed": 3,
+          "through": false
+        },
+        {
+          "class": "RPG::Event::Page",
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "move_type": 0,
+          "direction_fix": false,
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "A",
+            "switch1_id": 1,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": true,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 1,
+          "step_anime": false,
+          "move_frequency": 3,
+          "always_on_top": false,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "",
+            "pattern": 0,
+            "tile_id": 0,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "walk_anime": true,
+          "move_speed": 3,
+          "through": false
+        }
+      ],
+      "name": "EV001",
+      "y": 5,
+      "x": 8,
+      "id": 1
+    },
+    "3": {
+      "class": "RPG::Event",
+      "pages": [
+        {
+          "class": "RPG::Event::Page",
+          "move_type": 0,
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "防止出错的事件，放着别动"
+              ],
+              "indent": 0,
+              "code": 108
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "A",
+            "switch1_id": 1,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": false,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "direction_fix": false,
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 0,
+          "step_anime": false,
+          "move_frequency": 3,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "",
+            "pattern": 0,
+            "tile_id": 0,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "always_on_top": false,
+          "walk_anime": false,
+          "move_speed": 3,
+          "through": false
+        }
+      ],
+      "name": "EV003",
+      "y": 0,
+      "x": 0,
+      "id": 3
+    }
+  },
+  "bgs": {
+    "class": "RPG::AudioFile",
+    "volume": 80,
+    "name": "",
+    "pitch": 100
+  },
+  "autoplay_bgm": false,
+  "data": {
+    "class": "Table",
+    "dim": 3,
+    "xsize": 20,
+    "ysize": 15,
+    "zsize": 3,
+    "data": [
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      420,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "autoplay_bgs": false,
+  "height": 15,
+  "encounter_step": 30,
+  "width": 20,
+  "encounter_list": []
+}

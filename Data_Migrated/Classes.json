@@ -1,0 +1,125 @@
+[
+  null,
+  {
+    "class": "RPG::Class",
+    "name": "勇士",
+    "armor_set": [
+      1
+    ],
+    "learnings": [],
+    "weapon_set": [
+      1
+    ],
+    "state_ranks": {
+      "class": "Table",
+      "dim": 1,
+      "xsize": 2,
+      "ysize": 1,
+      "zsize": 1,
+      "data": [
+        0,
+        3
+      ]
+    },
+    "position": 0,
+    "id": 1,
+    "element_ranks": {
+      "class": "Table",
+      "dim": 1,
+      "xsize": 28,
+      "ysize": 1,
+      "zsize": 1,
+      "data": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  {
+    "class": "RPG::Class",
+    "name": "女子",
+    "armor_set": [
+      2
+    ],
+    "learnings": [],
+    "weapon_set": [
+      2
+    ],
+    "state_ranks": {
+      "class": "Table",
+      "dim": 1,
+      "xsize": 2,
+      "ysize": 1,
+      "zsize": 1,
+      "data": [
+        0,
+        3
+      ]
+    },
+    "position": 0,
+    "id": 2,
+    "element_ranks": {
+      "class": "Table",
+      "dim": 1,
+      "xsize": 28,
+      "ysize": 1,
+      "zsize": 1,
+      "data": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  }
+]

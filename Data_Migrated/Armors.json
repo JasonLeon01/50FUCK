@@ -1,0 +1,41 @@
+[
+  null,
+  {
+    "class": "RPG::Armor",
+    "eva": 0,
+    "int_plus": 5,
+    "icon_name": "104-09Shield",
+    "mdef": 0,
+    "name": "铁盾",
+    "auto_state_id": 0,
+    "price": 0,
+    "agi_plus": 0,
+    "pdef": 0,
+    "guard_state_set": [],
+    "kind": 0,
+    "dex_plus": 5,
+    "guard_element_set": [],
+    "description": "最常见的盾(装备物品) @装备类",
+    "str_plus": 0,
+    "id": 1
+  },
+  {
+    "class": "RPG::Armor",
+    "int_plus": 5,
+    "eva": 0,
+    "mdef": 0,
+    "icon_name": "106-16Armor",
+    "name": "女款铠甲",
+    "agi_plus": 0,
+    "price": 0,
+    "auto_state_id": 0,
+    "pdef": 0,
+    "guard_state_set": [],
+    "dex_plus": 10,
+    "kind": 2,
+    "guard_element_set": [],
+    "str_plus": 0,
+    "description": "女性常穿的铠甲(装备物品) @装备类",
+    "id": 2
+  }
+]

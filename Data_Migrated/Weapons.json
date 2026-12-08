@@ -1,0 +1,43 @@
+[
+  null,
+  {
+    "class": "RPG::Weapon",
+    "animation1_id": 2,
+    "int_plus": 0,
+    "icon_name": "104-01Weapon",
+    "mdef": 0,
+    "minus_state_set": [],
+    "name": "铁剑",
+    "price": 0,
+    "agi_plus": 0,
+    "pdef": 0,
+    "plus_state_set": [],
+    "dex_plus": 0,
+    "atk": 0,
+    "element_set": [],
+    "animation2_id": 0,
+    "description": "最常见的剑(装备物品) @装备类",
+    "str_plus": 10,
+    "id": 1
+  },
+  {
+    "class": "RPG::Weapon",
+    "int_plus": 0,
+    "animation1_id": 4,
+    "minus_state_set": [],
+    "mdef": 0,
+    "icon_name": "106-07Weapon",
+    "name": "黄金短剑",
+    "agi_plus": 0,
+    "price": 0,
+    "plus_state_set": [],
+    "pdef": 0,
+    "dex_plus": 0,
+    "element_set": [],
+    "atk": 0,
+    "animation2_id": 0,
+    "str_plus": 10,
+    "description": "女性常用的防身用品(装备物品) @装备类",
+    "id": 2
+  }
+]
