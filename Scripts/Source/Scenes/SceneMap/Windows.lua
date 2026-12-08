@@ -392,7 +392,7 @@ function Windows:init(scene)
 end
 
 function Windows:canOpenMenu()
-    return not self._scene.towerOpening and not self._scene.towerOwner and not self._scene:isTutorialBlocking()
+    return not self._scene.towerOpening and not self._scene.towerMoveLock and not self._scene:isTutorialBlocking()
         and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil and self._quickSave == nil
         and not self:isBlocking() and not self._scene:isDialogueBlocking()
 end

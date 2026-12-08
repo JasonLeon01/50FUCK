@@ -112,11 +112,34 @@ def script(add, s):
         raise ValueError(s)
 
 
+# Cutscene controllers are often invisible and several cells away from
+# the speaker. Resolve these at import time so every reference stays editable.
+SPEAKERS = {
+    (24, 38): 39,  # 3F audience with the ruler
+    (25, 40): 26,  # moving slime
+    (26, 38): 30,  # disguised captain
+    (31, 34): 30,  # captain's ambush
+    (31, 53): 52,  # thief after the battle
+    (31, 57): 30,  # captain's second encounter
+}
+
+
+def speaker_tag(map_id, event_id, speaker):
+    if not speaker:
+        return ""
+    # The protagonist and the ruler have deliberately different spellings.
+    if speaker == "盐铁桶子":
+        return "PLAYER"
+    # Off-screen voices use their own source event as the sound origin.
+    return f"E{SPEAKERS.get((map_id, event_id), event_id):02}"
+
+
 def compile_page(n, e, pid, p):
     f = Flow()
     add = f.add
     cmds = p["list"]
     texts = dict(messages(cmds))
+    speaker = ""
     pending = {}
     stack = []
     for i, c in enumerate(cmds):
@@ -128,18 +151,19 @@ def compile_page(n, e, pid, p):
         if code in (0, 108, 408, 401, 509, 655, 104, 115):
             continue
         if code == 101:
+            speaker = speaker_tag(n, e["id"], texts[i][0])
             add(
                 "GlobalFunctions.Scene.ShowMessageByTag",
                 "{" + key + "_NAME}" if texts[i][0] else "",
                 "{" + key + "}",
-                "",
+                speaker,
             )
         elif code == 102:
             idx = add(
                 "GlobalFunctions.Scene.ShowSelection",
                 "",
                 ["{" + key + f"_OPT{j}" + "}" for j in range(len(a[0]))],
-                "",
+                speaker,
                 True,
             )
             stack.append([idx, [], f.col, f.row, a[1], False])

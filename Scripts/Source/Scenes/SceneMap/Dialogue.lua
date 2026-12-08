@@ -85,6 +85,7 @@ local function release(self)
     self._voice = nil
     self._restoreMovement = nil
     self._localeSource = nil
+    self._speaker = nil
     if released.voice ~= nil then
         released.voice:stop()
     end
@@ -128,6 +129,7 @@ end
 
 function Dialogue:showMessage(name, message, refActor, localeArgs, localVars)
     self:cancel()
+    self._speaker = refActor
     local refPosition = nil
     if refActor ~= nil then
         refPosition = self._scene:getGameMap():worldToUIScreenPosition(refActor:getPosition())
@@ -181,6 +183,7 @@ end
 
 function Dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars)
     self:cancel()
+    self._speaker = refActor
     if allowCancel == nil then
         allowCancel = true
     end
@@ -222,6 +225,12 @@ function Dialogue:isBlocking()
 end
 
 function Dialogue:update()
+    if self._speaker and not self._speaker:isDestroyed() and self:isBlocking() then
+        local map = self._scene:getGameMap()
+        if self._speaker:getMap() == map then
+            self._window:get():updateWindowPosition(map:worldToUIScreenPosition(self._speaker:getPosition()))
+        end
+    end
     if self._pollVoice ~= nil then
         self._pollVoice()
     end

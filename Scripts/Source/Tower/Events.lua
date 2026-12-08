@@ -4,6 +4,7 @@ local Pages = require("Source.Configs.TowerPages")
 local Actions = require("Source.Tower.Actions")
 local Motion = require("Source.Tower.Motion")
 local Wave = require("Source.Tower.Wave")
+local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
 
 local Actor = Engine.Actor
 local Events = {}
@@ -60,6 +61,45 @@ local function refresh(actor)
     end
 end
 
+local function lockMovement(scene)
+    local player = scene:getPlayer()
+    if not scene.towerMoveLock then
+        scene.towerMoveLock = {
+            enabled = player:getMoveEnabled(),
+            forbidden = player:getForbiddenMoving()
+        }
+    end
+    scene.towerMoveLock.releasing = false
+    player:setForbiddenMoving(true)
+
+    -- Stop at the last cell actually entered. Native stop() otherwise
+    -- rounds a partial step to the nearest cell and may fire another trigger.
+    local map = scene:getGameMap()
+    if player:isMoving() then
+        player:setMapPosition(player:getMapPosition())
+    end
+    MapClickAutoPath.CancelForMap(map)
+    player:setMoveEnabled(false)
+    map:updateActorOccupancy(player)
+end
+
+-- A touch event may finish synchronously after enabling another actor's
+-- autorun page. Leave the lock in place through one full map update.
+function Events.AfterTick(scene)
+    local lock = scene.towerMoveLock
+    if not lock or scene.towerOwner or scene.towerTransfer or scene.towerDefeat
+        or scene.player.route or scene:isDialogueBlocking() or scene._windows:isBlocking() then
+        return
+    end
+    if not lock.releasing then
+        lock.releasing = true
+        return
+    end
+    scene.towerMoveLock = nil
+    scene.player:setForbiddenMoving(lock.forbidden)
+    scene.player:setMoveEnabled(lock.enabled)
+end
+
 local function begin(actor)
     local page = actor.page
     if not page or actor.executing or actor.erased or actor:getMap():getScene().towerDefeat then
@@ -79,14 +119,13 @@ local function begin(actor)
     end
     if blocking then
         scene.towerOwner = actor
-        scene:getPlayer():setForbiddenMoving(true)
+        lockMovement(scene)
     end
     actor.executing = true
     Actor.BlueprintEvent(actor, Actor, key, {}, function ()
         actor.executing = false
         if scene.towerOwner == actor then
             scene.towerOwner = nil
-            scene:getPlayer():setForbiddenMoving(false)
         end
         if not actor:isDestroyed() and actor:getMap() == scene:getGameMap() then
             refresh(actor)

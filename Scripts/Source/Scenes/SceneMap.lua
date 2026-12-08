@@ -161,7 +161,7 @@ function Scene:onFixedTick(fixedDelta)
 end
 
 function Scene:onInput()
-    if self.towerOpening or self.towerOwner then
+    if self.towerOpening or self.towerMoveLock then
         return
     end
     if not (Input.isKeyPressed() or Input.isKeyReleased()) or self._maps:isTransferInProgress() or self:isInputBlocked() then
@@ -205,6 +205,7 @@ function Scene:onTick(deltaTime)
     local gameMap = self:getGameMap()
     gameMap:onTick(deltaTime)
     TowerEvents.UpdateWave(self, deltaTime)
+    TowerEvents.AfterTick(self)
     gameMap:updateAutoTileAnimation(deltaTime)
     self._environment:updateWorld(self:getGameMap(), self.player, deltaTime)
     self._regionTitleUI:update(deltaTime)
@@ -290,7 +291,7 @@ function Scene.ConsumeMapClickMoveInput()
 end
 
 function Scene:_isMapClickMoveBlocked()
-    return self.towerOpening or self.towerOwner ~= nil or self:isTutorialBlocking() or self:isDialogueBlocking()
+    return self.towerOpening or self.towerMoveLock ~= nil or self:isTutorialBlocking() or self:isDialogueBlocking()
         or self._windows:isBlocking() or self._mapInputBlockFrames > 0
 end
 

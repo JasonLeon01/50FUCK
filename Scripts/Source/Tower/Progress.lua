@@ -8,6 +8,7 @@ local Progress = {}
 
 function Progress.Enter(scene, file)
     scene.towerOwner = nil
+    scene.towerMoveLock = nil
     scene.towerTransfer = nil
     scene.towerDefeat = nil
     scene.towerCountdown = nil

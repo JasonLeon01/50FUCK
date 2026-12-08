@@ -101,7 +101,8 @@ function Actions:collectItem(item)
         inst:setVariable(key, true)
         local Data = require("Source.Data")
         local data = Data.GetGeneralItemData(item)
-        return sceneOf(self):showMessage(data.name, data.desc)
+        ---@cast self Source.MapActors.TowerEvent
+        return sceneOf(self):showMessage(data.name, data.desc, self)
     end
     return finished()
 end

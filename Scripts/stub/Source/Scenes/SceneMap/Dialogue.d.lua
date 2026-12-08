@@ -20,6 +20,7 @@
 ---@field new              fun(scene: Source.Scenes.SceneMap.SceneMap): Source.Scenes.SceneMap.Dialogue
 ---@field _scene           Source.Scenes.SceneMap.SceneMap
 ---@field _window          Internal.UIBase.LazyWindow<Source.Windows.WindowMessage>
+---@field _speaker          Engine.Actor?
 ---@field _operation       Engine.AsyncOperation | nil
 ---@field _voice           sf.Sound | nil
 ---@field _pollVoice       (fun()) | nil

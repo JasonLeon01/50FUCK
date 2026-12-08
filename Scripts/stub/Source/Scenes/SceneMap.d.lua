@@ -3,6 +3,7 @@
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 ---@field towerOpening                              boolean
 ---@field towerOwner                                Engine.Actor?
+---@field towerMoveLock { enabled: boolean, forbidden: boolean, releasing: boolean }?
 ---@field towerTransfer                             table?
 ---@field towerCountdown                            number?
 ---@field towerDefeat                               boolean?
