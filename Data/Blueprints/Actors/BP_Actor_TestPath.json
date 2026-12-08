@@ -1,0 +1,129 @@
+{
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "animatable": true,
+    "material": "Data/Materials/Rainbow.json",
+    "materialParameters": {
+      "lightBlock": 0.4
+    },
+    "collisionEnabled": true,
+    "tickable": false,
+    "texturePath": "/Game/Assets/Characters/enemies/classic-enemies-01-slime-single.png",
+    "defaultRect": [
+      [
+        0,
+        224,
+        32,
+        32
+      ]
+    ],
+    "tag": ""
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Utils.SELF",
+            "params": [],
+            "pos": [
+              -720.0,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Movement.SetAutoPathToDestination",
+            "params": [
+              null,
+              [
+                9,
+                9
+              ]
+            ],
+            "pos": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.Print",
+            "params": [
+              "Start path!"
+            ],
+            "pos": [
+              720.0,
+              -160
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.Print",
+            "params": [
+              "End path"
+            ],
+            "pos": [
+              720.0,
+              160
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 3,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCollision": 1,
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  },
+  "type": "blueprint"
+}

@@ -1,0 +1,68 @@
+local GlobalCore = require("GlobalCore")
+local TerrainOperations = require("Global.GameMap.TerrainOperations")
+local TerrainEditing = require("Global.GameMap.TerrainEditing")
+
+local GameMapBase = GlobalCore.GameMapBase
+
+local GameMapTerrain = {}
+
+---@param self GameMapImplState
+function GameMapTerrain.GetTerrainTile(self, layerName, position)
+    return TerrainOperations.GetTile(self._tilemap, layerName, position)
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.GetTerrainTilePositions(self, layerName, tileID)
+    return TerrainOperations.GetTilePositions(self._tilemap, layerName, tileID)
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.SetTerrainTile(self, layerName, position, tileID)
+    return bool(self:setTerrainTiles(layerName, { position }, tileID))
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.SetTerrainTiles(self, layerName, positions, tileID)
+    return TerrainEditing.SetTiles(self, layerName, positions, tileID)
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.ApplyTerrainDestructions(self, terrainDestructions)
+    TerrainEditing.ApplyDestructions(self, terrainDestructions)
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.MarkPassabilityDirty(self)
+    self._materialDirty = true
+    self._materialRevision = self._materialRevision + 1
+    self:invalidatePassabilityCache()
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.UpdateActorOccupancy(self, actor)
+    GameMapBase.updateActorOccupancy(self, actor)
+end
+
+---@param _layerName          string
+---@param layer               Engine.TileLayer
+---@param layerData           Engine.TileLayerData
+---@param autoTileTextures    sf.Texture[]
+---@param autoTileFrameCounts integer[]
+---@param self                GameMapImplState
+function GameMapTerrain.ReplaceTerrainLayer(self, _layerName, layer, layerData, autoTileTextures, autoTileFrameCounts)
+    self:_resetTransparentTiles()
+    local newLayer = layer:rebuild(layerData, autoTileTextures, autoTileFrameCounts)
+    self._tilemap:addLayer(newLayer)
+    self._layersTopFirst = {}
+    for index = #self._layerNames, 1, -1 do
+        self._layersTopFirst[#self._layersTopFirst + 1] = self._tilemap:getLayer(self._layerNames[index])
+    end
+end
+
+---@param self GameMapImplState
+function GameMapTerrain.RebuildPassabilityCache(self)
+    local size = self._tilemap:getSize()
+    self._tilePassableGrid = self:rebuildPassabilityCache(size)
+end
+
+return GameMapTerrain

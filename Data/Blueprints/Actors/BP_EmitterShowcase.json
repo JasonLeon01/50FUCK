@@ -1,0 +1,135 @@
+{
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "animatable": true,
+    "collisionEnabled": true,
+    "tickable": false,
+    "texturePath": "/Game/Assets/Characters/npcs/classic-npcs-50F-single.png",
+    "defaultRect": [
+      [
+        0,
+        192,
+        32,
+        32
+      ]
+    ],
+    "emitterComp": {
+      "resource": "ResidentAura",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "scale": [
+        0.6,
+        0.6
+      ],
+      "beforeActor": false
+    },
+    "billboardComp": {
+      "items": [
+        {
+          "kind": "image",
+          "image": "/Game/Assets/Icons/classic-equips-0-0.png"
+        },
+        {
+          "kind": "text",
+          "text": "EmitterShowcase",
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "showRange": 128
+    },
+    "tag": "",
+    "lightComp": {
+      "lightColour": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "lightRadius": 48,
+      "lightOffset": [
+        0,
+        0
+      ]
+    }
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Container.ForEach",
+            "params": [
+              {
+                "$type": {
+                  "list": "any"
+                },
+                "$value": [
+                  "Map01Menu",
+                  "Map01Stairs",
+                  "Map01Enemy",
+                  "Map01Door",
+                  "Map01KeyDoor",
+                  "Map01Key",
+                  "Map01Potion",
+                  "Map01Gem",
+                  "Map01Equipment",
+                  "Map01Recovery",
+                  "Map01EnemyBook",
+                  "Map01FloorTeleporter",
+                  "Map01ObstacleTool",
+                  "Map01Flight",
+                  "Map01AttributeShop",
+                  "Map01Dialogue",
+                  "Map01PlayerName",
+                  "Map01Documentation",
+                  "Map01Particles"
+                ]
+              }
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowTutorial",
+            "params": [
+              ""
+            ],
+            "pos": [
+              720,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onCollision": 0
+    }
+  },
+  "type": "blueprint"
+}

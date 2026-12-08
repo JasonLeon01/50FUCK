@@ -1,0 +1,62 @@
+{
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "scriptMixin": true,
+    "scriptPath": "Consumables/Gem.lua",
+    "material": "Data/Materials/Global/Standard.json",
+    "materialParameters": {
+      "lightBlock": 0.16
+    },
+    "collisionEnabled": true,
+    "texturePath": "/Game/Assets/Characters/items/classic-gems.png",
+    "ATTR_key": "ATK",
+    "plus": 1,
+    "lightComp": {
+      "lightColour": [
+        255,
+        96,
+        96,
+        128
+      ],
+      "lightRadius": 16.0
+    },
+    "tag": ""
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCreate": {
+        "nodes": [],
+        "links": []
+      },
+      "onDestroy": {
+        "nodes": [],
+        "links": []
+      },
+      "onFixedTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onLateTick": {
+        "nodes": [],
+        "links": []
+      },
+      "onOverlap": {
+        "nodes": [],
+        "links": []
+      },
+      "onTick": {
+        "nodes": [],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onCreate": null,
+      "onDestroy": null,
+      "onFixedTick": null,
+      "onLateTick": null,
+      "onOverlap": null,
+      "onTick": null
+    }
+  },
+  "type": "blueprint"
+}

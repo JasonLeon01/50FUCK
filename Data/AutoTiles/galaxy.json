@@ -1,0 +1,7 @@
+{
+    "name": "galaxy",
+    "fileName": "/Game/Assets/Autotiles/102-CF_Lava02.png",
+    "passable": false,
+    "material": "Data/Materials/Surfaces/Block100_Mirror50.json",
+    "type": "autoTile"
+}

@@ -1,0 +1,79 @@
+#include "GpuShaders.hpp"
+#include "GpuParticleLayout.hpp"
+#include "GpuParticleRandom.hpp"
+#include <LudorkGenerated/Shaders/Emitter.hpp>
+#include <Runtime/Graphics/EmitterTrackParameters.hpp>
+#include <Runtime/Graphics/GpuEmitterCurveLayout.hpp>
+#include <Runtime/Graphics/SceneLighting.hpp>
+#include <Runtime/Graphics/ShaderTemplate.hpp>
+
+#include <tuple>
+
+namespace ludork::runtime::graphics {
+namespace {
+
+std::string particleAttributes(bool draw) {
+    std::string result;
+    for (const char* name : gpu_particle_layout::StateAttributeNames) {
+        result += "IN vec4 " + std::string(name) + ";\n";
+    }
+    result += std::string(draw ? "IN vec2 " : "IN float ") +
+              std::string(gpu_particle_layout::CornerAttributeName) + ";\n";
+    return result;
+}
+
+std::string commonVertex(bool draw) {
+    const auto shape = [](EmitterTrackParameters::Shape value) {
+        return std::to_string(static_cast<int>(value));
+    };
+    return expandShader(
+        generated::shaders::Emitter::CommonVertex,
+        {{"LUDORK_SAMPLE_COUNT",
+          std::to_string(emitter_curve_layout::SampleCount)},
+         {"LUDORK_ROW_COUNT",
+          std::to_string(emitter_curve_layout::TextureRowCount)},
+         {"LUDORK_SEED_MODULUS",
+          std::to_string(gpu_particle_random::SeedModulus)},
+         {"LUDORK_SHAPE_LINE", shape(EmitterTrackParameters::Shape::Line)},
+         {"LUDORK_SHAPE_RECTANGLE",
+          shape(EmitterTrackParameters::Shape::Rectangle)},
+         {"LUDORK_SHAPE_DISK", shape(EmitterTrackParameters::Shape::Disk)},
+         {"LUDORK_SHAPE_RING", shape(EmitterTrackParameters::Shape::Ring)},
+         {"// LUDORK_ATTRIBUTES", particleAttributes(draw)}});
+}
+
+std::string particleOutputs() {
+    std::string result;
+    for (const char* name : gpu_particle_layout::FeedbackNames) {
+        result += "OUT vec4 " + std::string(name) + ";\n";
+    }
+    return result;
+}
+
+}  // namespace
+
+std::string emitterUpdateShader() {
+    return expandShader(
+        generated::shaders::Emitter::UpdateVertex,
+        {{"// LUDORK_COMMON\n", commonVertex(false)},
+         {"// LUDORK_OUTPUTS\n", particleOutputs()},
+         {"LUDORK_TRACK_COUNT",
+          std::to_string(
+              std::tuple_size_v<gpu_particle_layout::TrackUniforms>)}});
+}
+
+std::string emitterDrawShader() {
+    return expandShader(generated::shaders::Emitter::DrawVertex,
+                        {{"// LUDORK_COMMON\n", commonVertex(true)}});
+}
+
+std::string emitterFragmentShader(bool textured) {
+    if (!textured) {
+        return generated::shaders::Emitter::UpdateFragment;
+    }
+    return expandShader(
+        generated::shaders::Emitter::DrawFragment,
+        {{"// LUDORK_SCENE_LIGHTING\n", sceneLightingGlsl("TEX")}});
+}
+
+}  // namespace ludork::runtime::graphics

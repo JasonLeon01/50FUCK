@@ -1,0 +1,7 @@
+{
+    "name": "grass",
+    "fileName": "/Game/Assets/Autotiles/autotile.jpg",
+    "passable": true,
+    "material": "",
+    "type": "autoTile"
+}
