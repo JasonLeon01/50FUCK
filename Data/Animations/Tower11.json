@@ -1,6 +1,6 @@
 {
   "name": "Tower11",
-  "frameRate": 20,
+  "frameRate": 30,
   "assets": [
     "/Game/Assets/Animations/Tower/Tower11/4_255_1.png",
     "/Game/Assets/Animations/Tower/Tower11/5_255_1.png",
@@ -482,7 +482,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.05,
+            "time": 1.2146031746031747,
             "position": [
               0,
               0
@@ -492,11 +492,17 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.2146031746031747
         }
       ]
     }
   ],
-  "timeTags": [],
+  "timeTags": [
+    {
+      "tag": "RMAdd:Tower11",
+      "time": 0
+    }
+  ],
   "type": "animation"
 }

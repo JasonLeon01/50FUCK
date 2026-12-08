@@ -1,6 +1,6 @@
 {
   "name": "Tower07",
-  "frameRate": 20,
+  "frameRate": 30,
   "assets": [
     "/Game/Assets/Animations/Tower/Tower07/0_255_1.png",
     "/Game/Assets/Animations/Tower/Tower07/5_255_1.png",
@@ -1387,7 +1387,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.05,
+            "time": 1.1,
             "position": [
               0,
               0
@@ -1397,7 +1397,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.1
         }
       ]
     },
@@ -1419,7 +1420,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.35,
+            "time": 1.4000000000000001,
             "position": [
               0,
               0
@@ -1429,7 +1430,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.1
         }
       ]
     },
@@ -1451,7 +1453,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.65,
+            "time": 1.7000000000000002,
             "position": [
               0,
               0
@@ -1461,7 +1463,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.1
         }
       ]
     },
@@ -1483,7 +1486,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.9500000000000001,
+            "time": 2.0,
             "position": [
               0,
               0
@@ -1493,11 +1496,17 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 1.1
         }
       ]
     }
   ],
-  "timeTags": [],
+  "timeTags": [
+    {
+      "tag": "RMAdd:Tower07",
+      "time": 0
+    }
+  ],
   "type": "animation"
 }

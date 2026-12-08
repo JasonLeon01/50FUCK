@@ -7,6 +7,7 @@ local BlueprintFiles = require("Global.Data.BlueprintFiles")
 local AnimationCache = require("Source.Utils.AnimationCache")
 local WebAnimationCache = require("Source.Utils.WebAnimationCache")
 local SceneInitController = require("Source.Scenes.SceneInit.Controller")
+local AnimationLayers = require("Source.Tower.AnimationLayers")
 
 local Display = GlobalCore.Display
 local SceneManager = GlobalCore.SceneManager
@@ -295,6 +296,7 @@ function Scene:_planAnimationSource(item, payload, sourceRoot, cacheRoot)
     assert(not self._animationSourceKeys[sourceKey], "Duplicate animation source key: " .. sourceKey)
     assert(payload.type == "animation", "Animation source has invalid type: " .. relativePath)
     self._animationSourceKeys[sourceKey] = true
+    AnimationLayers.Register(payload)
 
     local sourceRelativePath = encryptedSource and sourceKey .. ResourceFileConstants.ENCRYPTED_DATA_EXTENSION
         or relativePath

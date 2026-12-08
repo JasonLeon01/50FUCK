@@ -1,6 +1,6 @@
 {
   "name": "Tower05",
-  "frameRate": 20,
+  "frameRate": 30,
   "assets": [
     "/Game/Assets/Animations/Tower/Tower05/3_255_0.png",
     "/Game/Assets/Animations/Tower/Tower05/4_255_0.png",
@@ -870,7 +870,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.45,
+            "time": 2.9,
             "position": [
               0,
               0
@@ -880,7 +880,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 2.5
         }
       ]
     },
@@ -902,7 +903,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.65,
+            "time": 1.4445124716553288,
             "position": [
               0,
               0
@@ -912,7 +913,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.8445124716553288
         }
       ]
     }

@@ -17,6 +17,7 @@ local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 local Progress = require("Source.Tower.Progress")
 local TowerEvents = require("Source.Tower.Events")
+local AnimationLayers = require("Source.Tower.AnimationLayers")
 
 local Display = GlobalCore.Display
 local Graphics = GlobalCore.Graphics
@@ -252,9 +253,11 @@ function Scene:_drawSceneAnims()
     for _, anim in ipairs(animSnapshot) do
         local worldPosition = anim:getPosition()
         local drawPosition = gameMap:worldToMapViewPosition(worldPosition)
-        anim:setPosition(drawPosition)
-        Graphics.draw(anim)
-        anim:setPosition(worldPosition)
+        if not AnimationLayers.Draw(anim, drawPosition) then
+            anim:setPosition(drawPosition)
+            Graphics.draw(anim)
+            anim:setPosition(worldPosition)
+        end
     end
     Graphics.setWindowDefaultView()
 end

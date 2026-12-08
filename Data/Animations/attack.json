@@ -1,6 +1,6 @@
 {
   "name": "attack",
-  "frameRate": 20,
+  "frameRate": 30,
   "assets": [
     "/Game/Assets/Animations/Tower/attack/0_120_1.png",
     "/Game/Assets/Animations/Tower/attack/0_255_1.png",
@@ -199,7 +199,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.05,
+            "time": 0.3014739229024943,
             "position": [
               0,
               0
@@ -209,7 +209,8 @@
               1,
               1
             ]
-          }
+          },
+          "originalDuration": 0.3014739229024943
         }
       ]
     }
@@ -218,6 +219,10 @@
     {
       "tag": "dmg",
       "time": 0.1
+    },
+    {
+      "tag": "RMAdd:attack",
+      "time": 0
     }
   ],
   "type": "animation"
