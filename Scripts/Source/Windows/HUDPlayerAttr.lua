@@ -158,7 +158,7 @@ function Controller:refresh()
 end
 
 function Controller:inspectEnemy()
-    local mouse = Input.isMouseButtonTriggered(sf.Mouse.Button.Right, false)
+    local mouse = Input.isMouseButtonTriggered(sf.Mouse.Button.Middle, false)
     local touch = Input.isTouchLongPressed(false)
     if not mouse and not touch then
         if Input.isMouseButtonTriggered(sf.Mouse.Button.Left, false) or Input.isTouchTap(false) then
@@ -168,7 +168,7 @@ function Controller:inspectEnemy()
         return false
     end
     if mouse then
-        Input.isMouseButtonTriggered(sf.Mouse.Button.Right, true)
+        Input.isMouseButtonTriggered(sf.Mouse.Button.Middle, true)
     else
         Input.isTouchLongPressed(true)
     end

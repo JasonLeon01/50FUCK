@@ -71,7 +71,7 @@ end
 function Actions:changeStat(stat, delta)
     local player = sceneOf(self):getPlayer()
     player:setAttr(stat, math.max(0, player:getAttr(stat, true) + delta))
-    if stat == "HP" then
+    if stat == "HP" and delta < 0 then
         self:getMap():addDamageText(tostring(-delta), player:getPosition(), player)
     end
 end

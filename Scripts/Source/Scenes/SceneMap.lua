@@ -281,7 +281,8 @@ function Scene:_renderHandle(deltaTime)
 end
 
 function Scene.IsMenuOpenTriggered()
-    return Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getMenu(), true)
+    return Input.isMouseButtonTriggered(sf.Mouse.Button.Right, true)
+        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getMenu(), true)
 end
 
 function Scene.ConsumeMapClickMoveInput()

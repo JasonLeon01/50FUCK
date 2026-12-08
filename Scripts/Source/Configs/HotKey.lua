@@ -26,6 +26,11 @@ local HotKey = {
         Filter = { "casual" },
         FunctionWhenPressed = SceneMap.openMenu
     },
+    [sf.Keyboard.Key.D] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.showEnemyBook
+    },
     [sf.Keyboard.Key.H] = {
         Scene = SceneMap,
         Filter = { "casual" },
