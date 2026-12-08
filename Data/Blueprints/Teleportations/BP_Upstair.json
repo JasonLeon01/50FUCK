@@ -6,11 +6,11 @@
     "materialParameters": {
       "lightBlock": 0.16
     },
-    "texturePath": "/Game/Assets/Characters/blocks/stairs.png",
+    "texturePath": "/Game/Assets/Tilesets/Tower.png",
     "defaultRect": [
       [
         32,
-        0,
+        992,
         32,
         32
       ]

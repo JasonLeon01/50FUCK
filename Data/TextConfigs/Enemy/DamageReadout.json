@@ -2,7 +2,7 @@
   "type": "plainTextConfig",
   "name": "DamageReadout",
   "font": "",
-  "characterSize": 8,
+  "characterSize": 11,
   "style": {
     "bold": true,
     "italic": false,

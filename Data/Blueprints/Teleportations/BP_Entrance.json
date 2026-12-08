@@ -1,0 +1,17 @@
+{
+  "parent": "Source.MapActors.Teleporter.Teleporter",
+  "attrs": {
+    "stairDirection": "Down",
+    "material": "Data/Materials/Global/Standard.json",
+    "materialParameters": {
+      "lightBlock": 0.16
+    },
+    "tag": "",
+    "transitionName": ""
+  },
+  "graph": {
+    "nodeGraph": {},
+    "startNodes": {}
+  },
+  "type": "blueprint"
+}

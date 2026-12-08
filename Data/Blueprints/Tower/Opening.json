@@ -1,0 +1,184 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": false,
+    "tag": "",
+    "profile": "Opening"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_02}",
+              ""
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_06}",
+              ""
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_08}",
+              ""
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_10}",
+              ""
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_13}",
+              ""
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_16}",
+              ""
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "params": [
+              "",
+              "{M002_E01_P1_18}",
+              ""
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.5,
+              false
+            ],
+            "pos": [
+              3640,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startCountdown",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              4160,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

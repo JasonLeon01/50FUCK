@@ -52,12 +52,6 @@ local HotKey = {
         FunctionWhenPressed = SceneMap.openItemUI,
         FunctionWhenReleased = nil
     },
-    [sf.Keyboard.Key.E] = {
-        Scene = SceneMap,
-        Filter = { "casual" },
-        FunctionWhenPressed = SceneMap.openEquipUI,
-        FunctionWhenReleased = nil
-    },
     [sf.Keyboard.Key.LBracket] = {
         Scene = SceneMap,
         Filter = { "casual" },

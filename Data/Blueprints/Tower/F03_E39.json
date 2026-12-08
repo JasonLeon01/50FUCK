@@ -1,0 +1,23 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/038-Monster08.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F03_E39"
+  },
+  "graph": {
+    "nodeGraph": {},
+    "startNodes": {}
+  }
+}

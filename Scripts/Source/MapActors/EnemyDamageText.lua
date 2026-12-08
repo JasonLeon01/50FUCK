@@ -1,6 +1,5 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
-local GlobalFunctions = require("GlobalFunctions")
 local BattleResultCode = require("Enums.BattleResultCode")
 local DamageHintLevel = require("Enums.DamageHintLevel")
 local Item = require("Enums.GeneralData.Item")
@@ -12,7 +11,6 @@ local NumberFormat = require("Source.Utils.NumberFormat")
 local GameplayEventData = GlobalCore.GameplayEventData
 local Actor = Engine.Actor
 local PlainText = Engine.PlainText
-local UIFunctions = GlobalFunctions.UI
 
 ---@type function
 local getParentSize
@@ -93,7 +91,8 @@ function EnemyDamageText:onTick(_deltaTime)
     end
     local parent = self:getParent()
     local visible = EnemyDamageText.EnemyDamageHintLevel >= DamageHintLevel.BATTLE and parent ~= nil
-        and parent:getVisible() and player:hasItem(self.requiredItemID)
+        and parent:getVisible() and (parent.profile ~= nil or player:hasItem(self.requiredItemID))
+        and (not parent.page or parent.page.texture ~= "")
     self:_setOverlayVisible(visible)
     if not visible then
         return
@@ -120,8 +119,8 @@ function EnemyDamageText:onTick(_deltaTime)
     if battleResult.code ~= BattleResultCode.CANNOT_DAMAGE then
         damage = battleResult.data.damage
     end
-    local damageText = damage == nil and "???" or tostring(NumberFormat.ToShortNumber(damage))
-    local criticalText = EnemyText.FormatCritical(MotaBattleAbility.CalculateCriticalValue(parent, player))
+    local damageText = damage == nil and "????" or tostring(NumberFormat.ToShortNumber(damage))
+    local criticalText = damage == 0 and "" or EnemyText.FormatCritical(MotaBattleAbility.CalculateCriticalValue(parent, player))
     local playerHP = player.attributes.HP
     ---@cast playerHP integer
     if self:_setOverlayText(damageText, criticalText, EnemyDamageText.GetDamageColor(damage, playerHP), width, height) then
@@ -230,8 +229,8 @@ function EnemyDamageText:_drawText(renderTexture, text, fillColor, width, height
     end
     self._text:setString(text)
     local bounds = self._text:getLocalBounds()
-    local x = width - padding - bounds.size.x - bounds.position.x
-    local y = bottomAligned and height - padding - bounds.size.y - bounds.position.y or padding - bounds.position.y
+    local x = 1 - bounds.position.x
+    local y = (bottomAligned and 22 or 14) - bounds.position.y
     local basePosition = sf.Vector2f.new(x, y)
     self._text:setColour(fillColor)
     self._text:setPosition(basePosition)
@@ -313,25 +312,16 @@ end
 ---@param playerHP integer
 ---@return sf.Color
 function EnemyDamageText.GetDamageColor(damage, playerHP)
-    if damage == nil then
-        return UIFunctions.GetDimGrey()
+    if damage == nil or damage >= playerHP and damage > 0 then
+        return sf.Color.new(255, 32, 32)
+    elseif damage == 0 or damage < playerHP // 25 then
+        return sf.Color.new(128, 255, 255)
+    elseif damage < playerHP // 8 then
+        return sf.Color.new(128, 255, 96)
+    elseif damage < playerHP // 3 then
+        return sf.Color.new(255, 255, 128)
     end
-    damage = math.max(0, damage)
-    playerHP = math.max(0, playerHP)
-    if damage == 0 then
-        return sf.Color.Green
-    elseif playerHP <= 0 then
-        return UIFunctions.GetDimGrey()
-    elseif damage < playerHP / EnemyDamageText._LOW_DAMAGE_HP_DIVISOR then
-        return sf.Color.White
-    elseif damage < playerHP / EnemyDamageText._MODERATE_DAMAGE_HP_DIVISOR then
-        return sf.Color.Yellow
-    elseif damage < playerHP * EnemyDamageText._HIGH_DAMAGE_HP_NUMERATOR / EnemyDamageText._HIGH_DAMAGE_HP_DENOMINATOR then
-        return UIFunctions.GetCopper()
-    elseif damage < playerHP then
-        return sf.Color.Red
-    end
-    return UIFunctions.GetDimGrey()
+    return sf.Color.new(255, 185, 25)
 end
 
 ---@return sf.Texture

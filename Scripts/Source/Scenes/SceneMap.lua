@@ -16,6 +16,8 @@ local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Contro
 local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 
+local Progress = require("Source.Tower.Progress")
+
 local Display = GlobalCore.Display
 local Graphics = GlobalCore.Graphics
 local SceneManager = GlobalCore.SceneManager
@@ -77,7 +79,9 @@ function Scene:onCreate()
         {
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
-            shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords)
+            shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
+            save = bindSceneShortcut(sceneRef, Scene.openSaveUI),
+            load = bindSceneShortcut(sceneRef, Scene.openLoadUI)
         }
     )
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
@@ -155,6 +159,9 @@ function Scene:onFixedTick(fixedDelta)
 end
 
 function Scene:onInput()
+    if self.towerOpening or self.towerOwner then
+        return
+    end
     if not (Input.isKeyPressed() or Input.isKeyReleased()) or self._maps:isTransferInProgress() or self:isInputBlocked() then
         return
     end
@@ -183,8 +190,9 @@ function Scene:onTick(deltaTime)
     self._tutorials:update()
     self._environment:updateAudio(deltaTime)
     self._dialogue:update()
-    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
-        self._playerHUD:setVirtualJoystickBounds(Input.getVirtualJoystickBounds())
+    Progress.Update(self, deltaTime)
+    if not self.towerOpening and self._windows:canOpenMenu() and self._playerHUD:updateMarkers() then
+        self:blockMapInput(1)
     end
     if self._maps:isTransferInProgress() then
         self:_updateVirtualJoystickMovement(false)
@@ -225,10 +233,8 @@ function Scene:loadMap(mapPath, initialPosition)
     local startTime = perfCounter()
     local mapFile, mapData = self._maps:replaceMap(mapPath, initialPosition)
     self._environment:applyMap(self:getGameMap(), mapData)
-    local region = self._maps:updateRegion()
-    if region ~= nil then
-        Scene.ShowRegionTitle(region)
-    end
+    self._maps:updateRegion()
+    Progress.Enter(self, mapFile)
     Engine.publish(EventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     Logging.info("Loaded map %s in %.3fs", mapFile, perfCounter() - startTime)
     return mapFile
@@ -280,7 +286,7 @@ function Scene.ConsumeMapClickMoveInput()
 end
 
 function Scene:_isMapClickMoveBlocked()
-    return self:isTutorialBlocking() or self:isDialogueBlocking()
+    return self.towerOpening or self.towerOwner ~= nil or self:isTutorialBlocking() or self:isDialogueBlocking()
         or self._windows:isBlocking() or self._mapInputBlockFrames > 0
 end
 

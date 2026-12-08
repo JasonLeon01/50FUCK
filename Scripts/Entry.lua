@@ -1,6 +1,6 @@
 local Engine = require("Engine")
 
-local APP_NAME = "LudorkSample"
+local APP_NAME = "50FUCK"
 Engine.setAppName(APP_NAME)
 
 local GlobalCore = require("GlobalCore")

@@ -1,12 +1,12 @@
 {
   "title": {
     "type": "string",
-    "value": "LudorkSample"
+    "value": "50FUCK"
   },
   "gameSize": {
     "type": "int[2]",
     "value": [
-      640,
+      768,
       480
     ]
   },
@@ -41,7 +41,7 @@
     "type": "file",
     "base": "System",
     "ext": ".png",
-    "value": "/Game/Assets/System/GrassBackground.png"
+    "value": "/Game/Assets/System/TowerTitle.png"
   },
   "windowskinName": {
     "type": "file",
@@ -60,7 +60,7 @@
     "ext": [
       ".json"
     ],
-    "value": "Map_01.json"
+    "value": "Opening.json"
   },
   "startPlayerBlueprint": {
     "type": "file",
@@ -78,8 +78,8 @@
   "startPos": {
     "type": "int[2]",
     "value": [
-      6,
-      12
+      9,
+      5
     ]
   },
   "type": "system"

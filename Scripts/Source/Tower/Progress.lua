@@ -1,0 +1,82 @@
+local History = require("Source.Tower.History")
+local Engine = require("Engine")
+local GlobalCore = require("GlobalCore")
+local Motion = require("Source.Tower.Motion")
+
+local Input = Engine.Input
+local Progress = {}
+
+function Progress.Enter(scene, file)
+    scene.towerOwner = nil
+    scene.towerTransfer = nil
+    scene.towerDefeat = nil
+    scene.towerCountdown = nil
+    scene.towerEnding = nil
+    local floor = tonumber(file:match("Floor(%d+)"))
+    scene.towerOpening = floor == nil
+    scene.player:setVisible(not scene.towerOpening)
+    scene.player:setForbiddenMoving(scene.towerOpening)
+    scene.player:setMoveEnabled(not scene.towerOpening)
+    scene._playerHUD:setCountdown(nil)
+    scene._playerHUD:setVisible(not scene.towerOpening)
+    scene.inst:setVariable("V2", floor or 0)
+end
+
+local function enteredOne()
+    return Input.getKeyPressed(sf.Keyboard.Key.Num1, true) or Input.getKeyPressed(sf.Keyboard.Key.Numpad1, true)
+        or Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true)
+        or Input.isTouchTap(true) or Input.isMouseButtonTriggered(sf.Mouse.Button.Left, true)
+end
+
+function Progress.Update(scene, delta)
+    if scene.player.route then
+        Motion.Update(scene.player, delta)
+    end
+    if scene.towerCountdown then
+        scene.towerCountdown = scene.towerCountdown - delta
+        scene._playerHUD:setCountdown(scene.towerCountdown)
+        scene._playerHUD:setVisible(true)
+        if enteredOne() then
+            scene.towerCountdown = nil
+            scene.inst:setVariable("OpeningStage", 1)
+            scene.inst:setVariable("S33", 1)
+            scene.towerTransfer = { "Floor01", 12, 12 }
+        elseif scene.towerCountdown <= 0 then
+            scene.towerCountdown = nil
+            scene._playerHUD:setVisible(false)
+            GlobalCore.ScreenEffects.flashScreen(sf.Color.White, 0.5)
+            scene.towerDefeat = true
+        end
+    end
+    if scene.towerDefeat and not scene.towerEnding then
+        local p = scene.player.attributes
+        History.RecordFailure()
+        scene.inst:setVariable("Score", math.max(0, p.HP * 10 + p.EXP * 5 + p.GOLD * 5 + p.ATK + p.DEF))
+        scene.player:setForbiddenMoving(true)
+        GlobalCore.ScreenEffects.changeScreenTone(-51, -51, -51, 255, 1.0)
+        scene.towerEnding = scene:addTimer(1.5, function ()
+            scene.towerEnding = scene:showMessage("", "{TOWER_DEFEAT}")
+        end)
+    end
+    if scene.towerEnding and scene.towerEnding:getStatus() ~= Engine.AsyncOperation.PENDING then
+        local Title = require("Source.Scenes.SceneTitle")
+
+        GlobalCore.ScreenEffects.clearScreenTone(0)
+        GlobalCore.SceneManager.setScene(Title.new())
+        return
+    end
+    if scene.towerTransfer then
+        local t = scene.towerTransfer
+        scene.towerTransfer = nil
+        scene:gotoMapAndPos(t[1] .. ".json", sf.Vector2i.new(t[2], t[3]), true)
+        if t[4] then
+            scene.player:setForbiddenMoving(true)
+            scene:addTimer(1, function ()
+                GlobalCore.ScreenEffects.clearScreenTone(0.75)
+                scene.player:setForbiddenMoving(false)
+            end)
+        end
+    end
+end
+
+return Progress

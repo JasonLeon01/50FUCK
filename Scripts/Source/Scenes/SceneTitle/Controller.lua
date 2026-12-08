@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local SourceSystem = require("Source.System")
+local Locale = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
 local WindowCommand = require("Source.Windows.WindowCommand")
 local Ui = require("Internal.UIBase.Ui")
@@ -25,20 +26,12 @@ function SceneTitleController:bind()
             end
         },
         {
-            localeKey = "TITLE_CONFIG",
-            callback = function ()
-                self.model:toggleConfig()
-            end
-        }
-    }
-    if not LUDORK_MOBILE and PLATFORM ~= "web" then
-        self._commandModels[#self._commandModels + 1] = {
             localeKey = "TITLE_EXIT",
             callback = function ()
                 self.model:exitGame()
             end
         }
-    end
+    }
     self._windowCommand = self:createChild("CommandPanel", WindowCommand, self._commandModels)
     local savePath = Engine.getSavePath()
     self._windowCommand:selectIndex(os.path.isdir(savePath) and bool(os.listdir(savePath)) and 1 or 0)
@@ -46,6 +39,9 @@ end
 
 function SceneTitleController:refresh()
     self:setProperty("Background", "texture", SourceSystem.GetTitleBackgroundFile())
+    self:setText("TowerName", Locale.LOC("TOWER_TITLE"))
+    self:setText("Theme", Locale.LOC("TOWER_THEME"))
+    self:setText("Sponsor", Locale.LOC("TOWER_SPONSOR"))
     self._windowCommand:refreshRows()
 end
 

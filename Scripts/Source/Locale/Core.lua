@@ -6,7 +6,7 @@ local Core = {}
 local LOCALE_MODULE_PREFIX = "Source.Locale."
 local dataDict = {}
 
-Core.DEFAULT_LANGUAGE = "en_GB"
+Core.DEFAULT_LANGUAGE = "zh_CN"
 Core.LANGUAGE = Core.DEFAULT_LANGUAGE
 
 function Core.GetLocaleKeys()

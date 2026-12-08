@@ -12,17 +12,17 @@
     },
     "MAXHP": {
       "type": "int",
-      "comment": "The enemy\u0027s maximum HP.",
+      "comment": "The enemy's maximum HP.",
       "defaultValue": 0
     },
     "ATK": {
       "type": "int",
-      "comment": "The enemy\u0027s attack value.",
+      "comment": "The enemy's attack value.",
       "defaultValue": 0
     },
     "DEF": {
       "type": "int",
-      "comment": "The enemy\u0027s defence value.",
+      "comment": "The enemy's defence value.",
       "defaultValue": 0
     },
     "EXP": {
@@ -63,32 +63,27 @@
   },
   "members": {
     "Skeleton": {
-      "name": "{SKELETON_SODIER}",
-      "desc": "{SKELETON_SODIER_DESC}",
-      "MAXHP": 100,
-      "ATK": 70,
-      "DEF": 0,
-      "EXP": 1,
-      "GOLD": 2,
+      "name": "{MON_012}",
+      "desc": "",
+      "MAXHP": 50,
+      "ATK": 42,
+      "DEF": 6,
+      "GOLD": 6,
+      "EXP": 0,
+      "special": {},
       "drops": {},
-      "special": {
-        "Poisoning": 1,
-        "First": ""
-      },
       "ANIMATION_KEY": "attack"
     },
     "Slime": {
-      "name": "{SLIME}",
-      "desc": "{SLIME_DESC}",
-      "MAXHP": 60,
-      "ATK": 15,
-      "DEF": 2,
-      "EXP": 1000,
-      "GOLD": 1000,
+      "name": "{MON_003}",
+      "desc": "",
+      "MAXHP": 35,
+      "ATK": 18,
+      "DEF": 1,
+      "GOLD": 1,
+      "EXP": 0,
+      "special": {},
       "drops": {},
-      "special": {
-        "Weaken": 2
-      },
       "ANIMATION_KEY": "attack"
     },
     "Rock": {
@@ -106,31 +101,27 @@
       "ANIMATION_KEY": "attack"
     },
     "Mage": {
-      "name": "{MAGE}",
-      "desc": "{MAGE_DESC}",
-      "MAXHP": 100,
-      "ATK": 10,
-      "DEF": 12,
-      "EXP": 3,
-      "GOLD": 3,
+      "name": "{MON_016}",
+      "desc": "",
+      "MAXHP": 60,
+      "ATK": 32,
+      "DEF": 8,
+      "GOLD": 5,
+      "EXP": 0,
+      "special": {},
       "drops": {},
-      "special": {
-        "Magic": ""
-      },
-      "ANIMATION_KEY": "waterspread"
+      "ANIMATION_KEY": "attack"
     },
     "Bat": {
-      "name": "{BAT}",
-      "desc": "{BAT_DESC}",
-      "MAXHP": 100,
-      "ATK": 20,
-      "DEF": 5,
-      "EXP": 4,
-      "GOLD": 4,
+      "name": "{MON_008}",
+      "desc": "",
+      "MAXHP": 35,
+      "ATK": 38,
+      "DEF": 3,
+      "GOLD": 3,
+      "EXP": 0,
+      "special": {},
       "drops": {},
-      "special": {
-        "Vampire": 0.1
-      },
       "ANIMATION_KEY": "attack"
     },
     "Knight": {
@@ -229,6 +220,70 @@
       "special": {
         "Reborn": "Data.Blueprints.Enemies.BP_Enemy_Skeleton_01"
       },
+      "ANIMATION_KEY": "attack"
+    },
+    "RedSlime": {
+      "name": "{MON_004}",
+      "desc": "",
+      "MAXHP": 45,
+      "ATK": 20,
+      "DEF": 2,
+      "GOLD": 2,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SkeletonSoldier": {
+      "name": "{MON_013}",
+      "desc": "",
+      "MAXHP": 55,
+      "ATK": 52,
+      "DEF": 12,
+      "GOLD": 8,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Captain": {
+      "name": "{MON_014}",
+      "desc": "",
+      "MAXHP": 100,
+      "ATK": 65,
+      "DEF": 15,
+      "GOLD": 30,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Guard": {
+      "name": "{MON_020}",
+      "desc": "",
+      "MAXHP": 50,
+      "ATK": 48,
+      "DEF": 22,
+      "GOLD": 12,
+      "EXP": 0,
+      "special": {
+        "Hard": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SeniorGuard": {
+      "name": "{MON_021}",
+      "desc": "",
+      "MAXHP": 100,
+      "ATK": 190,
+      "DEF": 110,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {
+        "Hard": ""
+      },
+      "drops": {},
       "ANIMATION_KEY": "attack"
     }
   }

@@ -2,7 +2,7 @@
 
 ---@enum Enums.GeneralData.Class
 local Class = {
-    Warrior = "Warrior"
+    Warrior = "Warrior",
 }
 
 return Class

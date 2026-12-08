@@ -4,15 +4,20 @@
 local Enemy = {
     Bat = "Bat",
     BigWizard = "BigWizard",
+    Captain = "Captain",
     GhostSoldier = "GhostSoldier",
     GreatIron = "GreatIron",
+    Guard = "Guard",
     Knight = "Knight",
     Mage = "Mage",
+    RedSlime = "RedSlime",
     Rock = "Rock",
+    SeniorGuard = "SeniorGuard",
     Skeleton = "Skeleton",
+    SkeletonSoldier = "SkeletonSoldier",
     Slime = "Slime",
     WhiteKing = "WhiteKing",
-    Wizard = "Wizard"
+    Wizard = "Wizard",
 }
 
 return Enemy

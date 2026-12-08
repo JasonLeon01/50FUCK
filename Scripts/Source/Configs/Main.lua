@@ -16,7 +16,7 @@ local DEFAULT_MAIN_ITEMS = {
     { "voicevolume", "100.00" }
 }
 
-MainConfig.SupportedLanguages = { Locale.DEFAULT_LANGUAGE, "zh_CN" }
+MainConfig.SupportedLanguages = { Locale.DEFAULT_LANGUAGE }
 
 local function isSupportedLanguage(language)
     return table.contains(MainConfig.SupportedLanguages, language)

@@ -1,3 +1,4 @@
+local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
 local Logging = require("Global.Utils.Logging")
@@ -74,7 +75,7 @@ function Scene:onCreate()
     self._titleBGM = nil
     local titleBGMFile = SourceSystem.GetTitleBGM()
     if bool(titleBGMFile) then
-        self._titleBGM = AudioManager.playMusic("BGM", titleBGMFile)
+        self._titleBGM = AudioManager.playMusic("BGM", titleBGMFile, Engine.MusicFilter.new({ volume = 65, pitch = 1.0 }))
         if self._titleBGM ~= nil then
             self._titleBGM:setLooping(true)
         end
@@ -100,7 +101,13 @@ function Scene:startGame()
 end
 
 function Scene:openLoad()
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
+    local Save = require("Source.Save")
+
+    if Save.FindLatestSlot(100) == nil then
+        return
+    end
+    self:_stopTitleMusic()
+    AudioManager.playSound("/Game/Assets/Sounds/直接进行一个.wav", Engine.SoundFilter.new({ volume = 80, pitch = 1.0 }))
     self._windowCommand:setActive(false)
     self._windowSaveLoad:get():open()
 end
@@ -134,7 +141,7 @@ function Scene:_startMapEntry(inst)
     if self._mapEntryTask ~= nil then
         return
     end
-    local cue = inst == nil and AudioManager.playSound(SourceSystem.GetDecisionSE()) or nil
+    local cue = inst == nil and AudioManager.playSound("/Game/Assets/Sounds/开始游戏.wav", Engine.SoundFilter.new({ volume = 80, pitch = 1.0 })) or nil
     self:_stopTitleMusic()
     if PLATFORM ~= "web" then
         SceneManager.setScene(createMapScene(inst))

@@ -1,0 +1,58 @@
+from source import *
+def messages(cmds):
+    for index,c in enumerate(cmds):
+        args=c['parameters']
+        if c['code']==101:
+            lines=[args[0]]
+            for line in cmds[index+1:]:
+                if line['code']!=401:break
+                lines.append(line['parameters'][0])
+            full='\n'.join(lines)
+            match=re.match(r'\\m\[([^]]+)\]',full)
+            yield index,(match[1] if match else '',full[match.end():] if match else full)
+        if c['code']==102:
+            yield index,args[0]
+def prefix(n,e,p,c):
+    return f'M{n:03}_E{e:02}_P{p}_{c:02}'
+def extract():
+    ui=dict(BRAVOR='盐铁桶子',BRAVOR_DESC='马桶之国的勇士',TITLE_START='新游戏',TITLE_CONTINUE='继续',TITLE_EXIT='退出',
+        TOWER_TITLE='50层魔塔',TOWER_THEME='但是要把盐铁桶子整到死',TOWER_SPONSOR='金牌赞助：骑士队长',TOWER_OPEN='序章',
+        TOWER_FLOOR='魔塔 第 %d 层',TOWER_FAILURE='FUCKED×%d',TOWER_SWORD='铁剑',TOWER_SHIELD='铁盾',
+        TOWER_DEFEAT='结局一：失败\n勇士被击败了\n您的分数为{Score}',TOWER_ONE='1',TOWER_SHOP='商店',
+        TOWER_PRICE='花{ShopPrice}枚金币，您可以：',TOWER_TIME='%02d:%02d',TOWER_STAIRS='必须在楼梯口才能使用楼层传送器！',TOWER_NO_SHOP='没有到达过任何商店！',TOWER_NORMAL='普通',TOWER_HARD='坚固',TOWER_DAMAGE='伤害',TOWER_CRITICAL='临界',TOWER_PREV='上一页对话',TOWER_NEXT='下一页对话',TOWER_NO_GOLD='您的金币不足{ShopPrice}枚,无法交易！')
+    for i in range(11):ui[f'TOWER_{i:02}']=f'魔塔 第 {i} 层'
+    for i in ITEMS:
+        data=xp('Items')[i]
+        ui[f'ITEM_{i:03}']=data['name']
+        ui[f'ITEM_{i:03}_DESC']=data['description']
+    for i in ENEMIES:ui[f'MON_{i:03}']=xp('Enemies')[i]['name']
+    story={}
+    switches=set()
+    variables=set()
+    for n in [2,*FLOORS]:
+        for e in sorted(source_map(n)['events'].values(),key=lambda e:e['id']):
+            for page,p in enumerate(e['pages'],1):
+                for i,entry in messages(p['list']):
+                    k=prefix(n,e['id'],page,i)
+                    if isinstance(entry,list):
+                        for j,opt in enumerate(entry):story[k+f'_OPT{j}']=opt
+                    else:
+                        if entry[0]:story[k+'_NAME']=entry[0]
+                        story[k]=entry[1]
+                cond=p['condition']
+                for key in ['switch1','switch2','variable']:
+                    if cond[key+'_valid']:(switches if key!='variable' else variables).add(cond[key+'_id'])
+                for c in p['list']:
+                    if c['code'] in [121,122]:
+                        a,b=c['parameters'][:2]
+                        (switches if c['code']==121 else variables).update(range(a,b+1))
+    system=xp('System')
+    v={f'S{i}':[0,system['switches'][i] or ''] for i in sorted(switches)}
+    v.update({f'V{i}':[0,system['variables'][i] or ''] for i in sorted(variables|{196,28,29})})
+    v.update(ShopPrice=[20,'商店本次价格'],Score=[0,'结局分数'],OpeningStage=[0,'序章进度'])
+    return ui,story,v
+if __name__=='__main__':
+    target=Path('/tmp/fifty-export')
+    ui,story,v=extract()
+    for name,data in [('ui',ui),('story',story),('variables',v)]:
+        (target/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False))

@@ -54,41 +54,11 @@ local function onHPChange(_old, _new, change, player)
     local base = player:getAttr("HP", true)
     if base < 0 then
         player:setAttr("HP", 0)
-    elseif base > player.attributes.MAXHP then
-        player:setAttr("HP", player.attributes.MAXHP)
     end
 end
 
----@param _old   integer | Class.MissingValue
----@param _new   integer | Class.MissingValue
----@param change { attribute: string, source: string, oldBase: number, newBase: number }
----@param player Source.MapActors.Player.Player
-local function onMAXHPChange(_old, _new, change, player)
-    if player == nil then
-        return
-    end
-    if change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
-        return
-    end
-    if player:getAttr("HP", true) > player.attributes.MAXHP then
-        player:setAttr("HP", player.attributes.MAXHP)
-    end
-    if not player:getLoading() then
-        local oldBase = change.oldBase == Class.MISSING and 0 or change.oldBase
-        local newBase = change.newBase
-        ---@cast oldBase integer
-        ---@cast newBase integer
-        local delta = newBase - oldBase
-        ---@cast delta integer
-        if delta > 0 then
-            player:addAttr("HP", delta)
-        end
-    end
-end
-
-local function constrainHP(value, abilitySystem, resolvedValues)
-    local maxHP = resolvedValues.MAXHP or abilitySystem:getNumericAttribute("MAXHP")
-    return math.max(0, math.min(value, maxHP))
+local function constrainHP(value)
+    return math.max(0, value)
 end
 
 ---@return GlobalCore.GameplayEventData
@@ -118,7 +88,6 @@ function Player:init(texture, tag)
     local listenerParams = setmetatable({ self }, { __mode = "v" })
     abilitySystem:setNumericAttributeConstraint("HP", constrainHP)
     abilitySystem:addAttributeChangeListener("HP", onHPChange, listenerParams)
-    abilitySystem:addAttributeChangeListener("MAXHP", onMAXHPChange, listenerParams)
     abilitySystem:addAttributeChangeListener("LEVEL", function (_old, _new, change)
         if self._loading or change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
             return
@@ -390,6 +359,33 @@ function Player:removeItem(itemID, count)
 end
 
 function Player:activateItem(itemID)
+    if itemID == "BreakWall" and self:hasItem(itemID) then
+        local map = self:getMap()
+        local scene = map:getScene()
+        local pos = self:getMapPosition()
+        local broken = {}
+        local used = false
+        for _, offset in ipairs({ { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } }) do
+            local cell = sf.Vector2i.new(pos.x + offset[1], pos.y + offset[2])
+            local tile = map:getTerrainTile("default", cell)
+            if tile == 5 or tile == 6 or tile == 7 then
+                broken[#broken + 1] = cell
+                used = true
+            end
+            for _, actor in ipairs(map:getAllActors()) do
+                if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapPosition() == cell then
+                    actor:setLocal("A", true)
+                    used = true
+                end
+            end
+        end
+        if used then
+            local changed = map:setTerrainTiles("default", broken, nil)
+            scene:recordTerrainDestructions("default", changed)
+            self:removeItem(itemID, 1)
+        end
+        return GlobalCore.GameplayAbilityResult.Success("BreakWall", {})
+    end
     return self
         :getAbilitySystemComponent()
         :tryActivateAbility("GeneralData.Item." .. itemID .. ".onUse", createPlayerEvent(

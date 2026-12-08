@@ -1,7 +1,7 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 640,
+    "width": 768,
     "height": 480
   },
   "palette": {
@@ -14,7 +14,7 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        640,
+        768,
         480
       ]
     },
@@ -24,7 +24,7 @@
         "name": "Background",
         "controlId": "Engine.Image",
         "properties": {
-          "texture": "/Game/Assets/System/GrassBackground.png"
+          "texture": "/Game/Assets/System/TowerTitle.png"
         },
         "slot": {
           "anchors": {
@@ -70,7 +70,7 @@
           },
           "offsets": {
             "left": 0,
-            "top": 0,
+            "top": 48,
             "right": 0,
             "bottom": 0
           },
@@ -83,6 +83,153 @@
         },
         "editor": {},
         "children": []
+      },
+      {
+        "name": "TowerName",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "characterSize": 64,
+          "text": "",
+          "fillColor": [
+            155,
+            155,
+            155,
+            255
+          ],
+          "outlineColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "outlineThickness": 1,
+          "bold": true,
+          "italic": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 320,
+            "top": 140,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0.5
+          ],
+          "autoSize": true,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "Theme",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "characterSize": 36,
+          "text": "",
+          "fillColor": [
+            35,
+            35,
+            35,
+            255
+          ],
+          "outlineColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "outlineThickness": 1,
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 520,
+            "top": 190,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0.5
+          ],
+          "autoSize": true,
+          "zOrder": 3
+        }
+      },
+      {
+        "name": "Sponsor",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "characterSize": 24,
+          "text": "",
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "outlineThickness": 1,
+          "bold": true,
+          "italic": true
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 766,
+            "top": 463,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0.5
+          ],
+          "autoSize": true,
+          "zOrder": 3
+        }
       }
     ]
   }

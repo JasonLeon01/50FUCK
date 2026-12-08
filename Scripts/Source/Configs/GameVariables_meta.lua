@@ -3,14 +3,538 @@
 local _METADATA = {
     GameVariables = {
         attrs = {
-            "MTExample",
+            "OpeningStage",
+            "S10",
+            "S100",
+            "S101",
+            "S102",
+            "S129",
+            "S130",
+            "S160",
+            "S2",
+            "S33",
+            "S34",
+            "S37",
+            "S69",
+            "S73",
+            "S76",
+            "S77",
+            "S78",
+            "S79",
+            "S80",
+            "S81",
+            "S82",
+            "S83",
+            "S84",
+            "S85",
+            "S86",
+            "S87",
+            "S88",
+            "S89",
+            "S90",
+            "S91",
+            "S92",
+            "S93",
+            "S94",
+            "S95",
+            "S96",
+            "S97",
+            "S98",
+            "S99",
+            "Score",
             "ShopPrice",
+            "V11",
+            "V137",
+            "V138",
+            "V156",
+            "V157",
+            "V158",
+            "V159",
+            "V161",
+            "V165",
+            "V189",
+            "V19",
+            "V191",
+            "V192",
+            "V196",
+            "V2",
+            "V20",
+            "V201",
+            "V202",
+            "V203",
+            "V204",
+            "V205",
+            "V206",
+            "V225",
+            "V229",
+            "V28",
+            "V29",
+            "V61",
+            "V62",
+            "V63",
+            "V64",
+            "V65",
+            "V66",
+            "V67",
+            "V68",
+            "V78",
+            "V9",
         },
-        ["MTExample"] = {
+        ["OpeningStage"] = {
             type = "int",
+            Meta = {
+                Remark = "序章进度",
+            },
+        },
+        ["S10"] = {
+            type = "int",
+            Meta = {
+                Remark = "快捷键是否有效",
+            },
+        },
+        ["S100"] = {
+            type = "int",
+            Meta = {
+                Remark = "10F 1",
+            },
+        },
+        ["S101"] = {
+            type = "int",
+            Meta = {
+                Remark = "10F 2",
+            },
+        },
+        ["S102"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 7",
+            },
+        },
+        ["S129"] = {
+            type = "int",
+            Meta = {
+                Remark = "7F改",
+            },
+        },
+        ["S130"] = {
+            type = "int",
+            Meta = {
+                Remark = "6F改",
+            },
+        },
+        ["S160"] = {
+            type = "int",
+            Meta = {
+                Remark = "0F",
+            },
+        },
+        ["S2"] = {
+            type = "int",
+            Meta = {
+                Remark = "是否下楼",
+            },
+        },
+        ["S33"] = {
+            type = "int",
+            Meta = {
+                Remark = "是否在楼梯旁才能传送",
+            },
+        },
+        ["S34"] = {
+            type = "int",
+            Meta = {
+                Remark = "上下楼后出现在楼梯旁",
+            },
+        },
+        ["S37"] = {
+            type = "int",
+            Meta = {
+                Remark = "是否能传送到0层",
+            },
+        },
+        ["S69"] = {
+            type = "int",
+            Meta = {
+                Remark = "FUCK商店",
+            },
+        },
+        ["S73"] = {
+            type = "int",
+            Meta = {
+                Remark = "HUSHUO",
+            },
+        },
+        ["S76"] = {
+            type = "int",
+            Meta = {
+                Remark = "1F 1",
+            },
+        },
+        ["S77"] = {
+            type = "int",
+            Meta = {
+                Remark = "1F 2",
+            },
+        },
+        ["S78"] = {
+            type = "int",
+            Meta = {
+                Remark = "3F 1",
+            },
+        },
+        ["S79"] = {
+            type = "int",
+            Meta = {
+                Remark = "3F 2",
+            },
+        },
+        ["S80"] = {
+            type = "int",
+            Meta = {
+                Remark = "3F 3",
+            },
+        },
+        ["S81"] = {
+            type = "int",
+            Meta = {
+                Remark = "4F 1",
+            },
+        },
+        ["S82"] = {
+            type = "int",
+            Meta = {
+                Remark = "4F 2",
+            },
+        },
+        ["S83"] = {
+            type = "int",
+            Meta = {
+                Remark = "2F 1",
+            },
+        },
+        ["S84"] = {
+            type = "int",
+            Meta = {
+                Remark = "4F 3",
+            },
+        },
+        ["S85"] = {
+            type = "int",
+            Meta = {
+                Remark = "5F 1",
+            },
+        },
+        ["S86"] = {
+            type = "int",
+            Meta = {
+                Remark = "5F 2",
+            },
+        },
+        ["S87"] = {
+            type = "int",
+            Meta = {
+                Remark = "5F 3",
+            },
+        },
+        ["S88"] = {
+            type = "int",
+            Meta = {
+                Remark = "1F 3",
+            },
+        },
+        ["S89"] = {
+            type = "int",
+            Meta = {
+                Remark = "7F 1",
+            },
+        },
+        ["S90"] = {
+            type = "int",
+            Meta = {
+                Remark = "7F 2",
+            },
+        },
+        ["S91"] = {
+            type = "int",
+            Meta = {
+                Remark = "7F 3",
+            },
+        },
+        ["S92"] = {
+            type = "int",
+            Meta = {
+                Remark = "8F 1",
+            },
+        },
+        ["S93"] = {
+            type = "int",
+            Meta = {
+                Remark = "8F 2",
+            },
+        },
+        ["S94"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 1",
+            },
+        },
+        ["S95"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 2",
+            },
+        },
+        ["S96"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 3",
+            },
+        },
+        ["S97"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 4 GG",
+            },
+        },
+        ["S98"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 5",
+            },
+        },
+        ["S99"] = {
+            type = "int",
+            Meta = {
+                Remark = "9F 6",
+            },
+        },
+        ["Score"] = {
+            type = "int",
+            Meta = {
+                Remark = "结局分数",
+            },
         },
         ["ShopPrice"] = {
             type = "int",
+            Meta = {
+                Remark = "商店本次价格",
+            },
+        },
+        ["V11"] = {
+            type = "int",
+            Meta = {
+                Remark = "增减攻防编号",
+            },
+        },
+        ["V137"] = {
+            type = "int",
+            Meta = {
+                Remark = "02 F 监狱",
+            },
+        },
+        ["V138"] = {
+            type = "int",
+            Meta = {
+                Remark = "08 F 红钥匙",
+            },
+        },
+        ["V156"] = {
+            type = "int",
+            Meta = {
+                Remark = "02 F 监狱逃脱剧情",
+            },
+        },
+        ["V157"] = {
+            type = "int",
+            Meta = {
+                Remark = "03 F 什么？",
+            },
+        },
+        ["V158"] = {
+            type = "int",
+            Meta = {
+                Remark = "10 F 哈罠上",
+            },
+        },
+        ["V159"] = {
+            type = "int",
+            Meta = {
+                Remark = "10 F 战斗计数",
+            },
+        },
+        ["V161"] = {
+            type = "int",
+            Meta = {
+                Remark = "29 F 暗道",
+            },
+        },
+        ["V165"] = {
+            type = "int",
+            Meta = {
+                Remark = "35 F 魔龙暗道",
+            },
+        },
+        ["V189"] = {
+            type = "int",
+            Meta = {
+                Remark = "10 F 小偷剧情",
+            },
+        },
+        ["V19"] = {
+            type = "int",
+            Meta = {
+                Remark = "结局编号",
+            },
+        },
+        ["V191"] = {
+            type = "int",
+            Meta = {
+                Remark = "最近捡到的武器",
+            },
+        },
+        ["V192"] = {
+            type = "int",
+            Meta = {
+                Remark = "最近捡到的防具",
+            },
+        },
+        ["V196"] = {
+            type = "int",
+            Meta = {
+                Remark = "最大商店",
+            },
+        },
+        ["V2"] = {
+            type = "int",
+            Meta = {
+                Remark = "当前楼层",
+            },
+        },
+        ["V20"] = {
+            type = "int",
+            Meta = {
+                Remark = "物品编号",
+            },
+        },
+        ["V201"] = {
+            type = "int",
+            Meta = {
+                Remark = "4F V1",
+            },
+        },
+        ["V202"] = {
+            type = "int",
+            Meta = {
+                Remark = "5F V1",
+            },
+        },
+        ["V203"] = {
+            type = "int",
+            Meta = {
+                Remark = "6F V1",
+            },
+        },
+        ["V204"] = {
+            type = "int",
+            Meta = {
+                Remark = "7F V1",
+            },
+        },
+        ["V205"] = {
+            type = "int",
+            Meta = {
+                Remark = "10F V1",
+            },
+        },
+        ["V206"] = {
+            type = "int",
+            Meta = {
+                Remark = "10F DANCE",
+            },
+        },
+        ["V225"] = {
+            type = "int",
+            Meta = {
+                Remark = "5F+ 1",
+            },
+        },
+        ["V229"] = {
+            type = "int",
+            Meta = {
+                Remark = "3F+ 1",
+            },
+        },
+        ["V28"] = {
+            type = "int",
+            Meta = {
+                Remark = "50层商店上次购买价",
+            },
+        },
+        ["V29"] = {
+            type = "int",
+            Meta = {
+                Remark = "50层商店购买次数",
+            },
+        },
+        ["V61"] = {
+            type = "int",
+            Meta = {
+                Remark = "红血瓶的效果",
+            },
+        },
+        ["V62"] = {
+            type = "int",
+            Meta = {
+                Remark = "蓝血瓶的效果",
+            },
+        },
+        ["V63"] = {
+            type = "int",
+            Meta = {
+                Remark = "黄血瓶的效果",
+            },
+        },
+        ["V64"] = {
+            type = "int",
+            Meta = {
+                Remark = "绿血瓶的效果",
+            },
+        },
+        ["V65"] = {
+            type = "int",
+            Meta = {
+                Remark = "红宝石的效果",
+            },
+        },
+        ["V66"] = {
+            type = "int",
+            Meta = {
+                Remark = "蓝宝石的效果",
+            },
+        },
+        ["V67"] = {
+            type = "int",
+            Meta = {
+                Remark = "绿宝石的效果",
+            },
+        },
+        ["V68"] = {
+            type = "int",
+            Meta = {
+                Remark = "黄宝石的效果",
+            },
+        },
+        ["V78"] = {
+            type = "int",
+            Meta = {
+                Remark = "物品类别(物品1、武器2、防具3)",
+            },
+        },
+        ["V9"] = {
+            type = "int",
+            Meta = {
+                Remark = "血瓶编号",
+            },
         },
     },
 }

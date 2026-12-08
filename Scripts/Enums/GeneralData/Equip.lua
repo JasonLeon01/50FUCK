@@ -3,7 +3,7 @@
 ---@enum Enums.GeneralData.Equip
 local Equip = {
     Shield_A = "Shield_A",
-    Sword_A = "Sword_A"
+    Sword_A = "Sword_A",
 }
 
 return Equip

@@ -27,7 +27,7 @@ end
 
 ---@class Source.Windows.WindowMenu.Controller
 local Controller = {
-    _MENU_INDEX = { ITEM = 0, EQUIP = 1, SAVE = 2 },
+    _MENU_INDEX = { ITEM = 0, SAVE = 1 },
     _SUB_MENU = { ITEM = "item", EQUIP = "equip", SAVE = "save", CONFIG = "config" }
 }
 
@@ -206,12 +206,6 @@ function Controller.CreateCommands(owner)
             end
         },
         {
-            localeKey = "MENU_EQUIP",
-            callback = function ()
-                owner:openEquipment()
-            end
-        },
-        {
             localeKey = "MENU_SAVE_FILE",
             callback = function ()
                 owner:openSaveLoad()
@@ -303,11 +297,6 @@ function Controller:_getCurrentSubMenuFocusTarget()
         local window = self._windowItem:peek()
         if window ~= nil and window:getVisible() then
             return window
-        end
-    elseif self.host.index == Controller._MENU_INDEX.EQUIP then
-        local window = self._windowEquip:peek()
-        if window ~= nil and window:getVisible() then
-            return window:getSlotFocusTarget()
         end
     elseif self.host.index == Controller._MENU_INDEX.SAVE then
         local window = self._windowSaveLoad:peek()

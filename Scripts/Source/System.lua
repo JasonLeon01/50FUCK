@@ -109,6 +109,7 @@ function System.Init()
     Engine.DefaultFontSize = systemState.fontSize
     Engine.DefaultWindowskinName = systemState.windowskinName
     GameMap.DefaultCoverAlpha = coverOpaqueAlpha
+    GameMap.MapViewRect = sf.IntRect.new(0, 0, 768, 480)
     local audioData = Engine.loadData("./Data/Configs/Audio.json")
     systemState.audioConfigValues = extractConfigValues(audioData)
     systemState.cursorSE = preloadSound(systemState.audioConfigValues.cursorSE)

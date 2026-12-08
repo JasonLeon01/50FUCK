@@ -14,7 +14,7 @@ local Special = {
     Poisoning = "Poisoning",
     Reborn = "Reborn",
     Vampire = "Vampire",
-    Weaken = "Weaken"
+    Weaken = "Weaken",
 }
 
 return Special

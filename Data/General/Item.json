@@ -28,16 +28,16 @@
     },
     "cost": {
       "type": "bool",
-      "comment": "Whether the inventory displays this item\u0027s stack count.",
+      "comment": "Whether the inventory displays this item's stack count.",
       "defaultValue": true
     }
   },
   "members": {
     "KEY_Y": {
-      "name": "{KEY_Y}",
-      "desc": "{KEY_Y_DESC}",
+      "name": "{ITEM_001}",
+      "desc": "{ITEM_001_DESC}",
       "usable": false,
-      "price": 20,
+      "price": 15,
       "_graph": {
         "nodeGraph": {
           "onUse": {
@@ -49,15 +49,15 @@
           "onUse": null
         }
       },
-      "icon": "/Game/Assets/Icons/classic-keys-0-0.png",
+      "icon": "/Game/Assets/Icons/Tower/001.png",
       "cost": true
     },
     "KEY_B": {
-      "name": "{KEY_B}",
-      "desc": "{KEY_B_DESC}",
+      "name": "{ITEM_002}",
+      "desc": "{ITEM_002_DESC}",
       "usable": false,
-      "price": 80,
-      "icon": "/Game/Assets/Icons/classic-keys-0-1.png",
+      "price": 50,
+      "icon": "/Game/Assets/Icons/Tower/002.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -72,11 +72,11 @@
       }
     },
     "KEY_R": {
-      "name": "{KEY_R}",
-      "desc": "{KEY_R_DESC}",
+      "name": "{ITEM_003}",
+      "desc": "{ITEM_003_DESC}",
       "usable": false,
-      "price": 500,
-      "icon": "/Game/Assets/Icons/classic-keys-0-2.png",
+      "price": 110,
+      "icon": "/Game/Assets/Icons/Tower/003.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -91,11 +91,11 @@
       }
     },
     "EnemyBook": {
-      "name": "{ENEMY_BOOK}",
-      "desc": "{ENEMY_BOOK_DESC}",
+      "name": "{ITEM_004}",
+      "desc": "{ITEM_004_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-6.png",
+      "icon": "/Game/Assets/Icons/Tower/004.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -119,11 +119,11 @@
       }
     },
     "Teleport": {
-      "name": "{FLY_FLOOR}",
-      "desc": "{FLY_FLOOR_DESC}",
+      "name": "{ITEM_012}",
+      "desc": "{ITEM_012_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-5-6.png",
+      "icon": "/Game/Assets/Icons/Tower/012.png",
       "cost": false,
       "_graph": {
         "nodeGraph": {
@@ -147,11 +147,11 @@
       }
     },
     "UpFly": {
-      "name": "{UPFLY}",
-      "desc": "{UPFLY_DESC}",
+      "name": "{ITEM_022}",
+      "desc": "{ITEM_022_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-2.png",
+      "icon": "/Game/Assets/Icons/Tower/022.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -194,11 +194,11 @@
       }
     },
     "DownFly": {
-      "name": "{DOWNFLY}",
-      "desc": "{DOWNFLY_DESC}",
+      "name": "{ITEM_021}",
+      "desc": "{ITEM_021_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-1-2.png",
+      "icon": "/Game/Assets/Icons/Tower/021.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -241,11 +241,11 @@
       }
     },
     "CentreFly": {
-      "name": "{CENTREFLY}",
-      "desc": "{CENTREFLY_DESC}",
+      "name": "{ITEM_013}",
+      "desc": "{ITEM_013_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-2.png",
+      "icon": "/Game/Assets/Icons/Tower/013.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -288,11 +288,11 @@
       }
     },
     "BreakWall": {
-      "name": "{BREAK_WALL}",
-      "desc": "{BREAK_WALL_DESC}",
+      "name": "{ITEM_009}",
+      "desc": "{ITEM_009_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-0-0.png",
+      "icon": "/Game/Assets/Icons/Tower/009.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -429,11 +429,11 @@
       }
     },
     "ClearWall": {
-      "name": "{CLEAR_WALL}",
-      "desc": "{CLEAR_WALL_DESC}",
+      "name": "{ITEM_008}",
+      "desc": "{ITEM_008_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-1-6.png",
+      "icon": "/Game/Assets/Icons/Tower/008.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -643,11 +643,11 @@
       }
     },
     "BreakLava": {
-      "name": "{BREAK_LAVA}",
-      "desc": "{BREAK_LAVA_DESC}",
+      "name": "{ITEM_006}",
+      "desc": "{ITEM_006_DESC}",
       "usable": true,
       "price": 0,
-      "icon": "/Game/Assets/Icons/classic-items-2-0.png",
+      "icon": "/Game/Assets/Icons/Tower/006.png",
       "cost": true,
       "_graph": {
         "nodeGraph": {
@@ -1123,6 +1123,139 @@
           "onUse": 0
         }
       }
+    },
+    "DialogueBook": {
+      "name": "{ITEM_005}",
+      "desc": "{ITEM_005_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/005.png",
+      "cost": true
+    },
+    "YellowMaster": {
+      "name": "{ITEM_016}",
+      "desc": "{ITEM_016_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/016.png",
+      "cost": true
+    },
+    "Bomb": {
+      "name": "{ITEM_019}",
+      "desc": "{ITEM_019_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/019.png",
+      "cost": true
+    },
+    "UnluckyCoin": {
+      "name": "{ITEM_020}",
+      "desc": "{ITEM_020_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/020.png",
+      "cost": true
+    },
+    "Cross": {
+      "name": "{ITEM_049}",
+      "desc": "{ITEM_049_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/049.png",
+      "cost": true
+    },
+    "Dagger": {
+      "name": "{ITEM_050}",
+      "desc": "{ITEM_050_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/050.png",
+      "cost": true
+    },
+    "HolyWater": {
+      "name": "{ITEM_051}",
+      "desc": "{ITEM_051_DESC}",
+      "usable": false,
+      "price": 0,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/051.png",
+      "cost": true
     }
   },
   "events": [

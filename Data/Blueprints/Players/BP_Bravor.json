@@ -6,17 +6,8 @@
       "lightBlock": 0.4
     },
     "speed": 160,
-    "texturePath": "/Game/Assets/Characters/actors/classic-cha-braver01.png",
+    "texturePath": "/Game/Assets/Characters/Tower/011-Braver01.png",
     "ID": "Bravor",
-    "lightComp": {
-      "lightColour": [
-        255,
-        255,
-        255,
-        255
-      ],
-      "lightRadius": 64.0
-    },
     "tag": ""
   },
   "graph": {

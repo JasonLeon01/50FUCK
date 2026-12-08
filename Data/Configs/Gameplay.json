@@ -7,7 +7,7 @@
       "module": "Source.MapActors.EnemyDamageText",
       "field": "EnemyDamageText.EnemyDamageHintLevel"
     },
-    "value": null
+    "value": 2
   },
   "enemyDefeatShatterEffectEnabled": {
     "type": "bool",
@@ -16,7 +16,7 @@
       "module": "Source.MapActors.Enemy",
       "field": "Enemy.DefeatShatterEffectEnabled"
     },
-    "value": null
+    "value": false
   },
   "hideDisconnectedRegions": {
     "type": "bool",
@@ -25,7 +25,7 @@
       "module": "Global.GameMap",
       "field": "GameMap.HideDisconnectedRegions"
     },
-    "value": null
+    "value": false
   },
   "enableShopRecord": {
     "type": "bool",

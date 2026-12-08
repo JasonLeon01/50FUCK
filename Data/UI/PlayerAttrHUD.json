@@ -1,7 +1,7 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 160,
+    "width": 768,
     "height": 480
   },
   "palette": {
@@ -14,21 +14,4287 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        160,
+        768,
         480
       ]
     },
     "editor": {},
     "children": [
       {
-        "name": "HUDContent",
+        "name": "Status",
         "controlId": "Engine.Canvas",
         "properties": {
           "size": [
-            144,
-            464
+            768,
+            480
           ]
         },
+        "editor": {},
+        "children": [
+          {
+            "name": "Backdrop",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusBackground.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 768,
+                "bottom": 480
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Floor",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 18,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 96,
+                "top": 70,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Failures",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 36,
+                "top": 434,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "HP",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 17,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 160,
+                "top": 108,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "ATK",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 17,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 160,
+                "top": 136,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "DEF",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 17,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 160,
+                "top": 164,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "GOLD",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 17,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 160,
+                "top": 192,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Sword",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 20,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 666,
+                "top": 70,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "SwordIcon",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/104-01Weapon.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 704,
+                "top": 56,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Shield",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 20,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 666,
+                "top": 128,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "ShieldIcon",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/104-09Shield.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 704,
+                "top": 114,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key1",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key2",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key3",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key4",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key5",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key6",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key7",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key8",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 167,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key9",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key10",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key11",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key12",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key13",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key14",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key15",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key16",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 186,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key17",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key18",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key19",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key20",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key21",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key22",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key23",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key24",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 205,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key25",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key26",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key27",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key28",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key29",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key30",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key31",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key32",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 224,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key33",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key34",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key35",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key36",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key37",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key38",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key39",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key40",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 243,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key41",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key42",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key43",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key44",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key45",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key46",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key47",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key48",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 262,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key49",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key50",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 645,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key51",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 659,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key52",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 673,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key53",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key54",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 701,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key55",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 715,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Key56",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/statusKeys.png",
+              "textureRect": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 729,
+                "top": 281,
+                "right": 16,
+                "bottom": 16
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Slot1",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/004.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 39,
+                "top": 227,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count1",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 254,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot2",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/005.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 227,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count2",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 254,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot3",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/012.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 119,
+                "top": 227,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count3",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 156,
+                "top": 254,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot4",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/049.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 39,
+                "top": 263,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count4",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 290,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot5",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/051.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 263,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count5",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 290,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot6",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/009.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 119,
+                "top": 263,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count6",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 156,
+                "top": 290,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot7",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/019.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 39,
+                "top": 299,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count7",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 326,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot8",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/013.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 299,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count8",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 326,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot9",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/021.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 119,
+                "top": 299,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count9",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 156,
+                "top": 326,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot10",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/022.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 39,
+                "top": 335,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count10",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 362,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot11",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/050.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 335,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count11",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 362,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot12",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/006.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 119,
+                "top": 335,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count12",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 156,
+                "top": 362,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot13",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/016.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 39,
+                "top": 371,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count13",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 398,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot14",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/008.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 371,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count14",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 398,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Slot15",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/Icons/Tower/020.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 119,
+                "top": 371,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Count15",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 16,
+              "text": "",
+              "outlineThickness": 1,
+              "outlineColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 156,
+                "top": 398,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "ItemName",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 18,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 687,
+                "top": 310,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "ItemDetail",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "characterSize": 15,
+              "text": ""
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 631,
+                "top": 363,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0.5
+              ],
+              "autoSize": true,
+              "zOrder": 3
+            }
+          },
+          {
+            "name": "Selection",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/MotaMapIndex.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Mark",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/marking_btn.png",
+              "textureRect": [
+                0,
+                0,
+                38,
+                24
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 121,
+                "top": 422,
+                "right": 38,
+                "bottom": 24
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker1",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker2",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker3",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker4",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker5",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker6",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker7",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker8",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker9",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Marker10",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/marker.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Shop",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/statusBackground.png",
+              "textureRect": [
+                640,
+                417,
+                26,
+                24
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 640,
+                "top": 417,
+                "right": 26,
+                "bottom": 24
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Save",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/statusBackground.png",
+              "textureRect": [
+                674,
+                415,
+                28,
+                28
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 674,
+                "top": 415,
+                "right": 28,
+                "bottom": 28
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          },
+          {
+            "name": "Load",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/statusBackground.png",
+              "textureRect": [
+                708,
+                415,
+                28,
+                28
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 708,
+                "top": 415,
+                "right": 28,
+                "bottom": 28
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 1
+            }
+          }
+        ],
         "slot": {
           "anchors": {
             "min": [
@@ -41,921 +4307,52 @@
             ]
           },
           "offsets": {
-            "left": 16,
-            "top": 16,
-            "right": 144,
-            "bottom": 464
+            "left": 0,
+            "top": 0,
+            "right": 768,
+            "bottom": 480
           },
           "alignment": [
             0,
             0
           ],
           "autoSize": false,
-          "zOrder": 0
+          "zOrder": 1
+        }
+      },
+      {
+        "name": "Countdown",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "characterSize": 32,
+          "text": ""
         },
         "editor": {},
-        "children": [
-          {
-            "name": "Avatar",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/Characters/actors/classic-cha-braver01.png",
-              "textureRect": [
-                0,
-                0,
-                32,
-                32
-              ],
-              "visible": true,
-              "hoverColour": [
-                238,
-                246,
-                255,
-                255
-              ],
-              "pressedColour": [
-                205,
-                220,
-                238,
-                255
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 0.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            },
-            "editor": {},
-            "children": []
-          },
-          {
-            "name": "MapName",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 22,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 32.0,
-                "top": 0.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 1
-            },
-            "editor": {
-              "previewText": "Map Name"
-            },
-            "children": []
-          },
-          {
-            "name": "PlayerName",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 32,
-                "right": 144,
-                "bottom": 24
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 22
-            },
-            "editor": {
-              "previewText": "Player Name"
-            },
-            "children": []
-          },
-          {
-            "name": "Level",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 64.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 2
-            },
-            "editor": {
-              "previewText": "Lv. 1"
-            },
-            "children": []
-          },
-          {
-            "name": "StateHost",
-            "controlId": "Engine.Canvas",
-            "properties": {
-              "size": [
-                144,
-                24
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  1.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 96.0,
-                "right": 0.0,
-                "bottom": 24.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 21
-            },
-            "editor": {},
-            "children": [
-              {
-                "name": "StateItem1",
-                "controlId": "Project:Parts/PlayerAttrHUD/PlayerStateRow",
-                "properties": {},
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0.0,
-                      0.0
-                    ],
-                    "max": [
-                      0.0,
-                      0.0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 0.0,
-                    "top": 0.0,
-                    "right": 128.0,
-                    "bottom": 24.0
-                  },
-                  "alignment": [
-                    0.0,
-                    0.0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                },
-                "editor": {},
-                "children": []
-              }
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
             ]
           },
-          {
-            "name": "HpBar",
-            "controlId": "Engine.ProgressBar",
-            "properties": {
-              "size": [
-                144.0,
-                8.0
-              ],
-              "progress": 1.0,
-              "backgroundColor": [
-                24,
-                24,
-                24,
-                220
-              ],
-              "fillColor": [
-                0,
-                192,
-                0,
-                255
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  1.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 140.0,
-                "right": 0.0,
-                "bottom": 8.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 4
-            },
-            "editor": {},
-            "children": []
+          "offsets": {
+            "left": 596,
+            "top": 24,
+            "right": 0,
+            "bottom": 0
           },
-          {
-            "name": "HpLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 132.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 6
-            },
-            "editor": {
-              "previewText": "HP"
-            },
-            "children": []
-          },
-          {
-            "name": "HpValue",
-            "controlId": "Engine.RichText",
-            "properties": {
-              "textConfig": "HUD/HP",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 138,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.5
-              ],
-              "autoSize": true,
-              "zOrder": 7
-            },
-            "editor": {
-              "previewText": "#default#100/#max#100#default#"
-            },
-            "children": []
-          },
-          {
-            "name": "HpPoison",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                0,
-                192,
-                0,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 132.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 8
-            },
-            "editor": {
-              "previewText": "(2)"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 9
-            },
-            "editor": {
-              "previewText": "ATK"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 10
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkDebuff",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                150,
-                0,
-                220,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 11
-            },
-            "editor": {
-              "previewText": "(-1)"
-            },
-            "children": []
-          },
-          {
-            "name": "DefLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 12
-            },
-            "editor": {
-              "previewText": "DEF"
-            },
-            "children": []
-          },
-          {
-            "name": "DefValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 13
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "DefDebuff",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                150,
-                0,
-                220,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 14
-            },
-            "editor": {
-              "previewText": "(-1)"
-            },
-            "children": []
-          },
-          {
-            "name": "ExpLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 256.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 15
-            },
-            "editor": {
-              "previewText": "EXP"
-            },
-            "children": []
-          },
-          {
-            "name": "ExpValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 256.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 16
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "GoldLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 288.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 17
-            },
-            "editor": {
-              "previewText": "GOLD"
-            },
-            "children": []
-          },
-          {
-            "name": "GoldValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 288.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 18
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "KeyIcon",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Keys.png"
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 352.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 19
-            },
-            "editor": {},
-            "children": []
-          },
-          {
-            "name": "ItemCounts",
-            "controlId": "Engine.RichText",
-            "properties": {
-              "textConfig": "HUD/Items",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 368,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.5
-              ],
-              "autoSize": true,
-              "zOrder": 20
-            },
-            "editor": {
-              "previewText": "#Yellow#01#default#  #Blue#02#default#  #Red#03#default#"
-            },
-            "children": []
-          },
-          {
-            "name": "Shortcuts",
-            "controlId": "Engine.WrapBox",
-            "properties": {
-              "size": [
-                144,
-                72
-              ],
-              "count": 0,
-              "spacing": [
-                8,
-                8
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  1,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 392,
-                "right": 0,
-                "bottom": 72
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            },
-            "editor": {},
-            "children": [
-              {
-                "name": "ShortcutButton",
-                "controlId": "Engine.Button",
-                "properties": {
-                  "texture": "/Game/Assets/System/shop.png",
-                  "hoverColour": [
-                    238,
-                    246,
-                    255,
-                    255
-                  ],
-                  "pressedColour": [
-                    205,
-                    220,
-                    238,
-                    255
-                  ]
-                },
-                "slot": {},
-                "editor": {},
-                "children": []
-              }
-            ]
-          }
-        ]
+          "alignment": [
+            0.5,
+            0.5
+          ],
+          "autoSize": true,
+          "zOrder": 3
+        }
       }
     ]
   }

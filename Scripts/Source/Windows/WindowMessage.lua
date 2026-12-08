@@ -127,7 +127,7 @@ function Controller:isAwaitingMessageConfirm()
 end
 
 function Controller:confirmMessage()
-    if not self:isAwaitingMessageConfirm() then
+    if not self.host:getActive() or not self:isAwaitingMessageConfirm() then
         return false
     end
     if self._messageAdvancer ~= nil then

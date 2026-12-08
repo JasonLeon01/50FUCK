@@ -2,7 +2,7 @@
 
 ---@enum Enums.GeneralData.Player
 local Player = {
-    Bravor = "Bravor"
+    Bravor = "Bravor",
 }
 
 return Player

@@ -2,22 +2,29 @@
 
 ---@enum Enums.GeneralData.Item
 local Item = {
+    Bomb = "Bomb",
     BreakIce = "BreakIce",
     BreakLava = "BreakLava",
     BreakWall = "BreakWall",
     CentreFly = "CentreFly",
     ClearWall = "ClearWall",
+    Cross = "Cross",
+    Dagger = "Dagger",
+    DialogueBook = "DialogueBook",
     DownFly = "DownFly",
     EnemyBook = "EnemyBook",
+    HolyWater = "HolyWater",
     KEY_B = "KEY_B",
     KEY_R = "KEY_R",
     KEY_Y = "KEY_Y",
     PoisonedEase = "PoisonedEase",
     PoisonedRelease = "PoisonedRelease",
     Teleport = "Teleport",
+    UnluckyCoin = "UnluckyCoin",
     UpFly = "UpFly",
     WeakEase = "WeakEase",
-    WeakRelease = "WeakRelease"
+    WeakRelease = "WeakRelease",
+    YellowMaster = "YellowMaster",
 }
 
 return Item
