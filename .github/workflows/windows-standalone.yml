@@ -1,0 +1,51 @@
+name: Windows Standalone
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  standalone:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Restore matching Ludork BuildTools and native dependencies
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+        run: python .github/scripts/ludork_windows.py
+
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: amd64
+      - name: Generate UI and build editable Standalone project
+        shell: pwsh
+        run: |
+          $tools = "$env:RUNNER_TEMP/ludork/BuildTools"
+          $out = "$env:RUNNER_TEMP/standalone"
+          & "$tools/Toolchain/ludork-assets.exe" ui-assets generate "$env:GITHUB_WORKSPACE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$tools/Toolchain/ludork-pack.exe" standalone-pack "$env:GITHUB_WORKSPACE" "$out" --tools-directory "$tools"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($file in 'Main.exe', 'Binaries/Main.exe', 'Main.proj', 'Scripts/Source/Locale/zh_CN.lua') {
+            if ((Get-Item -LiteralPath "$out/$file").Length -eq 0) { throw "Empty file: $file" }
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: 50FUCK-standalone-windows-x64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/standalone
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
