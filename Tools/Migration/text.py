@@ -24,6 +24,11 @@ def prefix(n, e, p, c):
     return f"M{n:03}_E{e:02}_P{p}_{c:02}"
 
 
+def description(text):
+    # XP stores the inventory category after the visible description.
+    return re.sub(r"\s*@(钥匙类|辅助类|宝物类|恢复类|宝石类|装备类|永久道具)\s*\Z", "", text)
+
+
 def extract():
     ui = dict(
         BRAVOR="盐铁桶子",
@@ -61,7 +66,7 @@ def extract():
     for i in ITEMS:
         data = xp("Items")[i]
         ui[f"ITEM_{i:03}"] = data["name"]
-        ui[f"ITEM_{i:03}_DESC"] = data["description"]
+        ui[f"ITEM_{i:03}_DESC"] = description(data["description"])
     for i in ENEMIES:
         ui[f"MON_{i:03}"] = xp("Enemies")[i]["name"]
     ui.update(
