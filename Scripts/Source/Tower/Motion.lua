@@ -21,23 +21,29 @@ function Motion.Create(sequence, page, through)
     return { commands = commands, index = 1, time = 0, page = page, through = through }
 end
 
--- Only a completed tile is a save point. A jump's interpolated screen
--- coordinates may correspond to a different, impassable tile.
+-- XP sets event x/y when a step or jump starts. The sprite can still be in flight.
+function Motion.LogicalPosition(actor)
+    local route = actor.route or actor.patrol
+    if route and route.from then return route.target end
+    if actor.wave and actor.wave.step then
+        for _, row in ipairs(actor.wave.step.rows) do
+            if row.actor == actor then return row.to end
+        end
+    end
+    return actor:getMapPosition()
+end
+
 function Motion.Land(actor, position)
     if actor.route and actor.route.groundTranslation then
         actor:setTranslation(actor.route.groundTranslation)
         actor.route.groundTranslation = nil
     end
     actor:setMapPosition(position)
-    local map = actor:getMap()
-    map:updateActorOccupancy(actor)
-    if actor.profile then
-        map:getScene():recordActorPosition(actor, position)
-    end
+    actor:getMap():updateActorOccupancy(actor)
 end
 
 function Motion.Travel(actor, destination, jump)
-    local origin = actor.route and actor.route.target or actor:getMapPosition()
+    local origin = Motion.LogicalPosition(actor)
     Motion.Land(actor, origin)
     local dx = assert(math.tointeger(destination.x - origin.x))
     local dy = assert(math.tointeger(destination.y - origin.y))
@@ -53,9 +59,6 @@ function Motion.Travel(actor, destination, jump)
             origin = origin, from = actor:getPosition(), target = destination,
             to = sf.Vector2f.new(destination.x * 32, destination.y * 32)
         }
-        -- XP commits logical x/y on takeoff. Saving these together preserves
-        -- a swapping formation even when a short jump lands before a long one.
-        actor:getMap():getScene():recordActorPosition(actor, destination)
     else
         local sequence = string.rep(dx < 0 and "left," or "right,", math.abs(dx))
             .. string.rep(dy < 0 and "up," or "down,", math.abs(dy))
@@ -63,13 +66,10 @@ function Motion.Travel(actor, destination, jump)
     end
 end
 
-function Motion.ResumePatrol(actor, page, instance)
+function Motion.StartPatrol(page)
     local route = Motion.Create(page.patrol, page)
     route.time = page.moveInterval or 0
-    local state = instance:getVariable(actor.localPrefix .. "Patrol")
-    if state and state.page == actor.pageIndex then
-        route.index = state.nextCommand
-    elseif page.patrolStartDelay then
+    if page.patrolStartDelay then
         route.waitForControl = true
         route.time = page.patrolStartDelay
     end
@@ -120,12 +120,6 @@ function Motion.Update(actor, delta, contact)
     end
     if route.from then
         Motion.Land(actor, route.target)
-        if route.page then
-            local instance = actor:getMap():getScene():getGameInstance()
-            instance:setVariable(actor.localPrefix .. "Patrol", {
-                page = actor.pageIndex, nextCommand = route.index
-            })
-        end
         route.from = nil
         if route.scriptJump and contact and actor.page and actor.page.trigger == "contact"
             and actor:getMapPosition() == actor:getMap():getPlayer():getMapPosition() then

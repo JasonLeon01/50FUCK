@@ -2,6 +2,10 @@ local Data = require("Global.Data")
 local Motion = require("Source.Tower.Motion")
 
 local Wave = {}
+---@class Source.Tower.WaveQueue: Source.MapActors.TowerEnemy[]
+---@field waiting Source.MapActors.TowerEnemy[]
+---@field step table?
+---@type table<GameMap, Source.Tower.WaveQueue>
 local groups = setmetatable({}, { __mode = "k" })
 
 -- These encounters have a single entrance. Reserve enemies are data only.
@@ -19,12 +23,31 @@ function Wave.Schedule(source, count, x, y)
     })
 end
 
+local function queueFor(map)
+    local queue = groups[map]
+    if not queue then
+        queue = { waiting = {} }
+        groups[map] = queue
+    end
+    return queue
+end
+
 function Wave.Join(actor)
     local map = actor:getMap()
-    local queue = groups[map] or {}
-    groups[map] = queue
+    local queue = queueFor(map)
     actor.wave = queue
     actor.spawnOrder = tonumber(actor:getMapTag():match("^Spawn(%d+)$")) or 0
+    -- A reload rebuilds live copies at their original entrance. Admit them
+    -- one at a time, just like copies still in the reserve.
+    for _, active in ipairs(queue) do
+        if active:getMapPosition() == actor:getMapPosition() then
+            actor:setVisible(false, false)
+            actor:setCollisionEnabled(false)
+            table.insert(queue.waiting, actor)
+            table.sort(queue.waiting, function (a, b) return a.spawnOrder < b.spawnOrder end)
+            return
+        end
+    end
     local index = #queue + 1
     while index > 1 and queue[index - 1].spawnOrder > actor.spawnOrder do
         index = index - 1
@@ -124,25 +147,35 @@ function Wave.Update(scene, delta, contact)
     if scene.towerOwner or scene.towerDefeat or scene:isDialogueBlocking() or scene._windows:isBlocking() then
         return
     end
-    queue = queue or {}
+    queue = queue or queueFor(map)
     if queue.step then
         moveLine(queue, delta)
         return
     end
     for i = #queue, 1, -1 do
-        local actor = assert(queue[i])
-        ---@cast actor Source.MapActors.TowerEnemy
+        local actor = queue[i]
         if actor:isDestroyed() or not actor.page or not actor.page.charge then
             table.remove(queue, i)
         elseif actor.executing or actor:isMoving() or actor.route then
             return
         end
     end
-    if reserve and reserve.count > 0 then
+    if #queue.waiting > 0 then
+        local actor = queue.waiting[1]
+        if actor:isDestroyed() or not actor.page or not actor.page.charge then
+            table.remove(queue.waiting, 1)
+        elseif map:isPassable(scene:getPlayer(), actor:getMapPosition())
+            and actor:getMapPosition() ~= scene:getPlayer():getMapPosition() then
+            table.remove(queue.waiting, 1)
+            actor:setVisible(true, false)
+            actor:setCollisionEnabled(actor.page.solid)
+            table.insert(queue, actor)
+        end
+    elseif reserve and reserve.count > 0 then
         admit(scene, map, reserve)
-        queue = groups[map] or queue
     end
     if #queue == 0 then
+        if #queue.waiting > 0 then return end
         groups[map] = nil
         if reserve and reserve.count == 0 then
             inst:setVariable(reserveKey(scene), nil)

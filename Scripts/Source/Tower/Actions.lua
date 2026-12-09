@@ -177,17 +177,17 @@ function Actions:waitForRoutes()
 end
 
 function Actions:rememberPositions()
-    for _, actor in ipairs(self:getMap():getAllActors()) do
-        if isTowerActor(actor) then
-            ---@cast actor Source.MapActors.TowerEvent | Source.MapActors.TowerEnemy
-            -- The movement system already persists each landing. Never
-            -- overwrite it with an in-between snapshot from a parallel event.
-            local route = actor.route or actor.patrol
-            if not (route and route.from) and not (actor.wave and actor.wave.step) then
-                sceneOf(self):recordActorPosition(actor, actor:getMapPosition())
-            end
-        end
+    local inst = instance(self)
+    local event = math.tointeger(inst:getVariable("V117") or 0)
+    local actor = target(self, assert(event))
+    local pos = Motion.LogicalPosition(actor)
+    if pos.x ~= 0 and pos.y ~= 0 then
+        sceneOf(self):recordActorPosition(actor, pos)
+    else
+        -- Game_Event ignores either zero coordinate when rebuilding the map.
+        inst:getActorPositions(assert(inst:getCurrentMapPath()))[actor:getMapTag()] = nil
     end
+    inst:setVariable("V117", 0)
 end
 
 function Actions:openGate(key)
@@ -472,7 +472,7 @@ function Actions:cyclePositions(events, jump)
     for token in events:gmatch("%d+") do
         local actor = target(self, tonumber(token))
         actors[#actors + 1] = actor
-        positions[#positions + 1] = actor.route and actor.route.target or actor:getMapPosition()
+        positions[#positions + 1] = Motion.LogicalPosition(actor)
     end
     for i, actor in ipairs(actors) do
         Motion.Travel(actor, positions[i % #actors + 1], jump)

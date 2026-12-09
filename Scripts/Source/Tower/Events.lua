@@ -38,11 +38,8 @@ local function refresh(actor)
     if index == actor.pageIndex then
         return
     end
-    if actor.patrol then
-        if actor.patrol.from then
-            Motion.Land(actor, actor.patrol.origin)
-        end
-        instance:setVariable(actor.localPrefix .. "Patrol", nil)
+    if actor.patrol and actor.patrol.from then
+        Motion.Land(actor, actor.patrol.origin)
     end
     actor.pageIndex = index
     actor.page = current
@@ -64,7 +61,7 @@ local function refresh(actor)
         actor.speed = 10 * 2 ^ page.speed
         Wave.Join(actor)
     elseif page.patrol then
-        actor.patrol = Motion.ResumePatrol(actor, page, instance)
+        actor.patrol = Motion.StartPatrol(page)
     end
 end
 

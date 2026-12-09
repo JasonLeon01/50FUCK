@@ -166,6 +166,34 @@ local function normaliseActorPositions(actorPositions)
     return result
 end
 
+-- Releases through the first 20F port wrote every moving XP event into this
+-- bucket. Only these rewards actually called common event 22 after relocating
+-- themselves; switch B is set immediately afterwards. Other callers of 22
+-- stayed on their original square. Spawn records already carry their origins.
+local function migrateTowerPositions(positions, variables)
+    for path, bucket in pairs(positions) do
+        local floor = tonumber(path:match("^Floor(%d%d)%.json$"))
+        if path == "Opening.json" or (floor and floor <= 20) then
+            for tag in pairs(bucket) do
+                local id = tonumber(tag:match("^E(%d+)$"))
+                if id or tag:match("^Spawn%d+$") then
+                    local reward = floor == 10 and id and id >= 39 and id <= 50
+                        or floor == 20 and id == 49
+                    if not (reward and variables[path .. "_" .. tag .. "_B"] == 1) then
+                        bucket[tag] = nil
+                    end
+                end
+            end
+            if next(bucket) == nil then positions[path] = nil end
+        end
+    end
+    for key in pairs(variables) do
+        if key:match("^Floor%d%d%.json_E%d+_Patrol$") or key:match("^Floor%d%d%.json_Spawn%d+_Patrol$") then
+            variables[key] = nil
+        end
+    end
+end
+
 local function serialiseActorPositions(actorPositions)
     local result = {}
     for mapPath, records in pairs(actorPositions) do
@@ -376,6 +404,7 @@ function SaveCodec.Encode(state)
     local worldMovedActors = serialiseWorldMovedActors(state.worldMovedActors)
     local saveData = {
         version = SAVE_VERSION,
+        explicitTowerPositions = true,
         region = state.currentRegion,
         playerKeys = copy(state.playerKeys),
         players = players,
@@ -423,6 +452,10 @@ function SaveCodec.Decode(data)
     state.currentMaps = normalisePlayerMaps(data.map, state.playerKeys)
     state.addedActors = normaliseAddedActors(data.addedActors)
     state.actorPositions = normaliseActorPositions(data.actorPositions)
+    if not data.explicitTowerPositions then
+        state.variables = copy(state.variables)
+        migrateTowerPositions(state.actorPositions, state.variables)
+    end
     if data.worldMovedActors == nil then
         assert(not containsWorldManifest(state.currentMaps), "worldMovedActors must be an object for a world save")
         state.worldMovedActors = {}

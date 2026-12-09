@@ -44,6 +44,7 @@
 ---@field tileID   integer | string | lightuserdata
 
 ---@class Source.GameInstance.SaveData
+---@field explicitTowerPositions boolean?
 ---@field version            integer
 ---@field region             string
 ---@field playerKeys         string[]
