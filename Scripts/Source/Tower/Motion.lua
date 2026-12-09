@@ -37,6 +37,9 @@ function Motion.ResumePatrol(actor, page, instance)
     local state = instance:getVariable(actor.localPrefix .. "Patrol")
     if state and state.page == actor.pageIndex then
         route.index = state.nextCommand
+    elseif page.patrolStartDelay then
+        route.waitForControl = true
+        route.time = page.patrolStartDelay
     end
     return route
 end
@@ -59,6 +62,12 @@ function Motion.Update(actor, delta, contact)
     local route = actor.route or actor.patrol
     if not route or (not actor.route and actor.executing) then
         return
+    end
+    if route.waitForControl then
+        if actor:getMap():getScene().towerMoveLock then
+            return
+        end
+        route.waitForControl = false
     end
     route.time = route.time - delta
     if route.time > 0 then

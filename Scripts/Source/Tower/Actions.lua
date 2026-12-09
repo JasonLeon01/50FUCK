@@ -176,7 +176,9 @@ function Actions:openGate(key)
     if key ~= "" and not sceneOf(self):getPlayer():removeItem(key, 1) then
         return finished()
     end
-    self:startRoute(0, "faceLeft,faceLeft,faceLeft,faceRight,faceRight,faceRight,faceUp,faceUp,faceUp")
+    local frames = assert(self.page).quickOpen and "faceLeft,faceRight,faceUp"
+        or "faceLeft,faceLeft,faceLeft,faceRight,faceRight,faceRight,faceUp,faceUp,faceUp"
+    self:startRoute(0, frames)
     return Engine.AsyncOperation.new(function (op)
         if not self.route then
             self:setLocal("A", true)

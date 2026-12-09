@@ -11,6 +11,8 @@
 ---@field trigger   string
 ---@field opacity   integer
 ---@field breakable boolean?
+---@field quickOpen boolean?
+---@field patrolStartDelay number?
 ---@field requires  table<string, integer>
 
 ---@class Source.Tower.Actions

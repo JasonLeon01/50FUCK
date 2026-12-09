@@ -32,6 +32,18 @@
             ]
           },
           {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "A",
+              1
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
             "nodeFunction": "setFlag",
             "params": [
               "self",
@@ -39,7 +51,7 @@
               1
             ],
             "pos": [
-              520,
+              1040,
               0
             ]
           }
@@ -48,6 +60,13 @@
           {
             "left": 0,
             "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"

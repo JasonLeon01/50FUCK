@@ -199,6 +199,9 @@ def compile_page(n, e, pid, p):
         elif code == 106:
             add("GlobalFunctions.Scene.AddTimer", a[0] / 20, False)
         elif code == 121:
+            if (n, e["id"], a[0]) == (29, 11, 92):
+                # Arm the key trap only after openGate sets the door's self switch.
+                add("testRequirement", "A", 1)
             if a[0] != 10:
                 add("setFlag", "S" + str(a[0]), 1 - a[2])
         elif code == 122:

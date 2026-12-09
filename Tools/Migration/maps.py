@@ -56,6 +56,11 @@ counts = Counter()
 
 def blueprint(n, e, map_tile):
     pages = list(map(page_info, e["pages"]))
+    if n == 29:
+        if e["id"] == 11:
+            pages[0]["quickOpen"] = True
+        elif e["id"] in (15, 16, 17):
+            pages[1]["patrolStartDelay"] = 0.4
     # The shop facade already lives in the terrain. Only its interaction
     # belongs to the event, including on the repeat-visit page.
     tile_shop = map_tile is not None and all(
