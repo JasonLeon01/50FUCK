@@ -242,8 +242,10 @@ def compile_page(n, e, pid, p):
             stack.append([idx, [], f.col, f.row, 0, False])
         elif code == 106:
             if (n, e["id"], pid) == (35, 69, 1):
-                # RM command_106 doubles editor waits; the interpreter runs at 40 Hz.
-                # Keep the original beat across all eight launches at 30 or 60 FPS.
+                # Keep the opening cue. Give each launched arm another half
+                # second (20 XP frames), including before the sequence repeats.
+                if sequence_frames:
+                    sequence_frames += 20
                 sequence_frames += a[0] * 2
                 add("waitUntilFrame", sequence_frames)
             else:

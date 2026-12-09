@@ -13,16 +13,18 @@ def check_squid_sequence(actor, event):
     # Compare actual execution order, including the delay before the next cycle.
     expected = []
     frame = 0
+    launches = 0
     for command in event["pages"][0]["list"]:
         args = command["parameters"]
         if command["code"] == 106:
             frame += 2 * args[0]
-            expected.append(("waitUntilFrame", frame))
+            expected.append(("waitUntilFrame", frame + 20 * launches))
         elif command["code"] == 250:
             expected.append(("playSound", args[0]["name"]))
         elif command["code"] == 355:
             match = re.fullmatch(r"event_jump_to_you\((\d+)\)", args[0])
             expected.append(("jumpToPlayer", int(match[1])))
+            launches += 1
         elif command["code"] == 117:
             assert args == [22]
             expected.append(("rememberPositions", None))
