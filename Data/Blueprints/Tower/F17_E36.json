@@ -1,0 +1,136 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/202-other02.png",
+    "defaultRect": [
+      [
+        96,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F17_E36"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "addFlag",
+            "params": [
+              "self",
+              "V210",
+              1
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage3": {
+        "nodes": [
+          {
+            "nodeFunction": "addFlag",
+            "params": [
+              "self",
+              "V210",
+              1
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage4": {
+        "nodes": [
+          {
+            "nodeFunction": "addFlag",
+            "params": [
+              "self",
+              "V210",
+              -10
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage2": 0,
+      "onPage3": 0,
+      "onPage4": 0
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Tilesets/Tower.png",
+    "defaultRect": [
+      [
+        96,
+        992,
+        32,
+        32
+      ]
+    ],
+    "profile": "F12_E79"
+  },
+  "graph": {
+    "nodeGraph": {},
+    "startNodes": {}
+  }
+}

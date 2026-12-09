@@ -129,6 +129,7 @@ local function begin(actor)
         lockMovement(scene)
     end
     actor.executing = true
+    actor.sequenceStart = nil
     Actor.BlueprintEvent(actor, Actor, key, {}, function ()
         actor.executing = false
         if scene.towerOwner == actor then
@@ -163,6 +164,9 @@ function Events.Install(definition, base)
         if self.ID then
             local id = self:getMap():getScene():getGameInstance():getVariable(self.localPrefix .. "Monster") or self.ID
             local Data = require("Source.Data")
+            if id == "SilverBucket" then
+                self:addAttr("ATK", self:getMap():getScene():getGameInstance():getVariable("SilverAttackBonus") or 0)
+            end
             if self.attributes.name ~= Data.GetGeneralEnemyData(id).name then
                 self:changeMonster(0, id)
             end

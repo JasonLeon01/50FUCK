@@ -77,7 +77,43 @@ def script(add, s):
         args = list(map(int, re.findall(r"\d+", s[3:])))
         add("explode", args[0], args[1] if len(args) > 1 else 6)
     elif s.startswith("@addhp"):
-        add("changeStat", "HP", 1 if "-1" in s else -200)
+        amount = int(re.search(r"@addhp\s*=\s*(-?\d+)", s)[1])
+        add("changeStat", "HP", -amount)
+    elif s.startswith("do_boom_event"):
+        add("copyAround", 0, 2)
+    elif s.startswith("@a = $game_variables[18]"):
+        add("readHighestFloor", "V172")
+    elif s.startswith("event_jump_to_you"):
+        add("jumpToPlayer", int(re.search(r"\d+", s)[0]))
+    elif s.startswith(("jump_chain(", "set_move_transparent(")):
+        add(
+            "cyclePositions",
+            ",".join(re.findall(r"\d+", s)),
+            s.startswith("jump_chain"),
+        )
+    elif s.startswith("a = $data_enemies[11].atk"):
+        add("raiseSilverAttack")
+    elif s.startswith("$game_self_switches[[@map_id,32,"):
+        add("setEventSwitch", 32, "A", False)
+        add("fillWalls", 32)
+    elif s.startswith("for eid in 61..68") or re.fullmatch(
+        r'\$game_map\.events\[@event_id\]\.event\.name=\s*\\?\s*"怪物(?:011b|019|023|041)"',
+        s,
+    ):
+        # Combat IDs for these forms are compiled into their enemy blueprints.
+        pass
+    elif s.startswith("for i in 25..32") or s.startswith(
+        '$game_map.events[36].event.name="dead"'
+    ):
+        # The same variable removes these actors' active page.
+        pass
+    elif (
+        "$game_map.events[@event_id" in s
+        and ".event.name=" in s
+        and any(name in s for name in ('"暗墙"', '"黄门"', '"蓝门"'))
+    ):
+        key = "KEY_Y" if '"黄门"' in s else "KEY_B" if '"蓝门"' in s else ""
+        add("setGateKey", key)
     elif s.startswith("if $game_party"):
         add("checkDefeat")
     elif "hp-=600" in s:
@@ -101,12 +137,10 @@ def script(add, s):
     elif "make_enemy_alive" in s:
         pass  # setGroupActive also persists this change
     elif "x = $game_variables[196]" in s:
-        add("setFlag", "V196", 1)
+        add("visitShop", int(re.search(r"max\(x, (\d+)\)", s)[1]))
     elif "怪物016" in s:
         add("changeMonster", 0, "Mage")
-    elif "黄门" in s:
-        add("setLocal", "A", False)
-    elif "mapdamage_refresh" in s:
+    elif "mapdamage_refresh" in s or s == "$mapdamage_obj.refresh":
         add("refreshDamage")
     else:
         raise ValueError(s)
@@ -142,6 +176,7 @@ def compile_page(n, e, pid, p):
     speaker = ""
     pending = {}
     stack = []
+    sequence_frames = 0
     for i, c in enumerate(cmds):
         code = c["code"]
         a = c["parameters"]
@@ -188,16 +223,31 @@ def compile_page(n, e, pid, p):
                 [f.col] + [f.nodes[node]["pos"][0] // 520 + 1 for node, _ in f.tails]
             )
         elif code == 111:
-            if a[0] == 0:
+            if a[0] == 0 and a[1] == 9:
                 continue
-            idx = add(
-                "testRequirement",
-                {2: "A", 7: "GOLD", 8: "KEY_B"}[a[0]],
-                50 if a[0] == 7 else 1,
-            )
+            if a[0] == 0:
+                idx = add("testRequirement", "S" + str(a[1]), 1 - a[2])
+            elif a[0] == 6:
+                assert a == [6, -1, 4]
+                idx = add("testRequirement", "FacingLeft", 1)
+            elif a[0] == 1:
+                assert a == [1, 136, 1, 172, 1]
+                idx = add("testRequirement", "MerchantPrice", 1)
+            else:
+                idx = add(
+                    "testRequirement",
+                    {2: "A", 7: "GOLD", 8: "KEY_B"}[a[0]],
+                    a[1] if a[0] == 7 else 1 - a[2] if a[0] == 2 else 1,
+                )
             stack.append([idx, [], f.col, f.row, 0, False])
         elif code == 106:
-            add("GlobalFunctions.Scene.AddTimer", a[0] / 20, False)
+            if (n, e["id"], pid) == (35, 69, 1):
+                # RM command_106 doubles editor waits; the interpreter runs at 40 Hz.
+                # Keep the original beat across all eight launches at 30 or 60 FPS.
+                sequence_frames += a[0] * 2
+                add("waitUntilFrame", sequence_frames)
+            else:
+                add("GlobalFunctions.Scene.AddTimer", a[0] / 20, False)
         elif code == 121:
             if (n, e["id"], a[0]) == (29, 11, 92):
                 # Arm the key trap only after openGate sets the door's self switch.
@@ -205,14 +255,27 @@ def compile_page(n, e, pid, p):
             if a[0] != 10:
                 add("setFlag", "S" + str(a[0]), 1 - a[2])
         elif code == 122:
+            if a == [172, 172, 3, 0, 20]:
+                add("multiplyFlag", "V172", 20)
+                continue
+            if a == [136, 136, 0, 7, 2]:
+                add("readGold", "V136")
+                continue
             if a[0] in (9, 11, 20, 78):
                 pending[a[0]] = a[4]
             else:
-                add("setFlag" if a[2] == 0 else "addFlag", "V" + str(a[0]), a[4])
+                add(
+                    "setFlag" if a[2] == 0 else "addFlag",
+                    "V" + str(a[0]),
+                    a[4] * (-1 if a[2] == 2 else 1),
+                )
         elif code == 123:
             add("setLocal", a[0], a[1] == 0)
         elif code == 125:
-            add("changeStat", "GOLD", a[2] * (-1 if a[0] else 1))
+            if a[1] == 1:
+                add("payFromVariable", "V" + str(a[2]))
+            else:
+                add("changeStat", "GOLD", a[2] * (-1 if a[0] else 1))
         elif code == 126:
             add("giveItem", ITEMS[a[0]], a[3] * (-1 if a[1] else 1))
         elif code == 317:
@@ -226,14 +289,35 @@ def compile_page(n, e, pid, p):
                     2: {1: ("HP", 50), 2: ("HP", 200)},
                     3: {1: ("ATK", 1), 51: ("DEF", 1)},
                 }[common][pending[9 if common == 2 else 11]]
-                add("collectStat", stat, val)
+                if n in FLOORS[11:]:
+                    # The original uses inclusive ranges for red bottles/gems
+                    # and exclusive ranges for blue ones. At 20F blue reuses V136.
+                    if n != FLOORS[20] or (stat == "ATK" or stat == "HP" and val == 50):
+                        add("setFlag", "V136", 2)
+                    add("collectScaledStat", stat, val)
+                else:
+                    add("collectStat", stat, val)
             elif common == 4:
                 add(
                     "openGate",
-                    {"黄门": "KEY_Y", "蓝门": "KEY_B", "红门": "KEY_R"}.get(
-                        e["name"], ""
-                    ),
+                    {
+                        "黄门": "KEY_Y",
+                        "蓝门": "KEY_B",
+                        "红门": "KEY_R",
+                        "蛋门": "EggKey",
+                    }.get(e["name"], ""),
                 )
+            elif common == 5:
+                add("GlobalFunctions.Scene.AddTimer", 0.05, False)
+            elif common == 24:
+                # The map supplies the section BGM. 18F also has a conditional music page.
+                pass
+            elif common == 33:
+                add("playEffect", -1, 8)
+                add("GlobalFunctions.Scene.AddTimer", 1.5, False)
+                add("nuclearDamage")
+                add("GlobalFunctions.Scene.AddTimer", 0.75, False)
+                add("checkDefeat")
             elif common == 11:
                 add("collectItem", ITEMS[pending[20]])
             elif common == 13:

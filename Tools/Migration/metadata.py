@@ -7,6 +7,7 @@ methods = {
     "addFlag": "name:string amount:int",
     "setLocal": "key:string enabled:bool",
     "changeStat": "stat:string delta:int",
+    "collectScaledStat": "stat:string amount:int",
     "collectStat": "stat:string amount:int",
     "giveItem": "item:string count:int",
     "collectItem": "item:string",
@@ -32,10 +33,32 @@ methods = {
     "refreshDamage": "",
     "openShop": "",
     "rememberPositions": "",
+    "fillWalls": "event:int",
+    "copyAround": "event:int radius:int",
+    "readHighestFloor": "key:string",
+    "waitUntilFrame": "frame:int",
+    "jumpToPlayer": "event:int",
+    "cyclePositions": "events:string jump:bool",
+    "raiseSilverAttack": "",
+    "setEventSwitch": "event:int key:string value:bool",
+    "setGateKey": "key:string",
+    "visitShop": "rank:int",
+    "multiplyFlag": "key:string factor:int",
+    "readGold": "key:string",
+    "payFromVariable": "key:string",
+    "nuclearDamage": "",
     "eraseUntilExit": "",
     "testRequirement": "test:string amount:int",
 }
-latent = {"fight", "lightning", "openGate", "waitForRoutes", "openShop", "collectItem"}
+latent = {
+    "waitUntilFrame",
+    "fight",
+    "lightning",
+    "openGate",
+    "waitForRoutes",
+    "openShop",
+    "collectItem",
+}
 for name, base in [("TowerEvent", "ConditionalActor"), ("TowerEnemy", "Enemy")]:
     path = "Source.MapActors." + name
     lines = [
@@ -46,7 +69,7 @@ for name, base in [("TowerEvent", "ConditionalActor"), ("TowerEnemy", "Enemy")]:
         f'        bases = {{ {{ "Source.MapActors.{base}", "{base}" }} }},',
         '        profile = { type = "string", default = "" },',
     ]
-    for i in range(1, 7):
+    for i in range(1, 9):
         lines.append(
             '        onPage%d = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },'
             % i

@@ -2,9 +2,11 @@
 
 ---@enum Enums.Animation
 local Animation = {
+    Tower03 = "Tower03",
     Tower05 = "Tower05",
     Tower06 = "Tower06",
     Tower07 = "Tower07",
+    Tower08 = "Tower08",
     Tower09 = "Tower09",
     Tower11 = "Tower11",
     attack = "attack",

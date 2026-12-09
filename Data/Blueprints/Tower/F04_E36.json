@@ -26,10 +26,9 @@
             ]
           },
           {
-            "nodeFunction": "setFlag",
+            "nodeFunction": "visitShop",
             "params": [
               "self",
-              "V196",
               1
             ],
             "pos": [
@@ -87,10 +86,9 @@
       "onPage2": {
         "nodes": [
           {
-            "nodeFunction": "setFlag",
+            "nodeFunction": "visitShop",
             "params": [
               "self",
-              "V196",
               1
             ],
             "pos": [

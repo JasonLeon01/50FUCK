@@ -1,0 +1,62 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/203-other03.png",
+    "defaultRect": [
+      [
+        32,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F17_E43"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "addFlag",
+            "params": [
+              "self",
+              "V210",
+              1
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

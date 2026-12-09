@@ -359,6 +359,10 @@ function Player:removeItem(itemID, count)
 end
 
 function Player:activateItem(itemID)
+    if itemID == "HolyWater" and self:removeItem(itemID, 1) then
+        self:addAttr("HP", self:getAttr("HP", true))
+        return GlobalCore.GameplayAbilityResult.Success("HolyWater", {})
+    end
     if itemID == "BreakWall" and self:hasItem(itemID) then
         local map = assert(self:getMap())
         ---@cast map GameMap

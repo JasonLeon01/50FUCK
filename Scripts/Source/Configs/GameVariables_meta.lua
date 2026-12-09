@@ -3,14 +3,43 @@
 local _METADATA = {
     GameVariables = {
         attrs = {
+            "DanceStairsHidden",
             "OpeningStage",
             "S10",
             "S100",
             "S101",
             "S102",
+            "S103",
+            "S104",
+            "S105",
+            "S106",
+            "S107",
+            "S108",
+            "S109",
+            "S110",
+            "S111",
+            "S112",
+            "S113",
+            "S114",
+            "S115",
+            "S117",
+            "S118",
+            "S119",
+            "S120",
+            "S121",
+            "S122",
+            "S123",
+            "S124",
+            "S125",
+            "S126",
+            "S127",
+            "S128",
             "S129",
             "S130",
+            "S136",
+            "S150",
             "S160",
+            "S166",
             "S2",
             "S33",
             "S34",
@@ -43,15 +72,27 @@ local _METADATA = {
             "S99",
             "Score",
             "ShopPrice",
+            "SilverAttackBonus",
             "V11",
+            "V136",
             "V137",
             "V138",
+            "V139",
+            "V140",
+            "V141",
+            "V142",
+            "V143",
+            "V155",
             "V156",
             "V157",
             "V158",
             "V159",
+            "V160",
             "V161",
             "V165",
+            "V171",
+            "V172",
+            "V175",
             "V189",
             "V19",
             "V191",
@@ -65,6 +106,15 @@ local _METADATA = {
             "V204",
             "V205",
             "V206",
+            "V207",
+            "V208",
+            "V209",
+            "V210",
+            "V211",
+            "V212",
+            "V217",
+            "V218",
+            "V224",
             "V225",
             "V229",
             "V28",
@@ -79,6 +129,12 @@ local _METADATA = {
             "V68",
             "V78",
             "V9",
+        },
+        ["DanceStairsHidden"] = {
+            type = "int",
+            Meta = {
+                Remark = "18层舞动期间封闭楼梯",
+            },
         },
         ["OpeningStage"] = {
             type = "int",
@@ -110,6 +166,156 @@ local _METADATA = {
                 Remark = "9F 7",
             },
         },
+        ["S103"] = {
+            type = "int",
+            Meta = {
+                Remark = "11F 1",
+            },
+        },
+        ["S104"] = {
+            type = "int",
+            Meta = {
+                Remark = "11F 2",
+            },
+        },
+        ["S105"] = {
+            type = "int",
+            Meta = {
+                Remark = "11F 3",
+            },
+        },
+        ["S106"] = {
+            type = "int",
+            Meta = {
+                Remark = "11F 4",
+            },
+        },
+        ["S107"] = {
+            type = "int",
+            Meta = {
+                Remark = "13F 1",
+            },
+        },
+        ["S108"] = {
+            type = "int",
+            Meta = {
+                Remark = "13F 2",
+            },
+        },
+        ["S109"] = {
+            type = "int",
+            Meta = {
+                Remark = "13F 3",
+            },
+        },
+        ["S110"] = {
+            type = "int",
+            Meta = {
+                Remark = "12F 1",
+            },
+        },
+        ["S111"] = {
+            type = "int",
+            Meta = {
+                Remark = "12F 2",
+            },
+        },
+        ["S112"] = {
+            type = "int",
+            Meta = {
+                Remark = "12F 3",
+            },
+        },
+        ["S113"] = {
+            type = "int",
+            Meta = {
+                Remark = "12F 4",
+            },
+        },
+        ["S114"] = {
+            type = "int",
+            Meta = {
+                Remark = "14F 1",
+            },
+        },
+        ["S115"] = {
+            type = "int",
+            Meta = {
+                Remark = "14F 2",
+            },
+        },
+        ["S117"] = {
+            type = "int",
+            Meta = {
+                Remark = "15F 1",
+            },
+        },
+        ["S118"] = {
+            type = "int",
+            Meta = {
+                Remark = "14F 4L",
+            },
+        },
+        ["S119"] = {
+            type = "int",
+            Meta = {
+                Remark = "14F 4R",
+            },
+        },
+        ["S120"] = {
+            type = "int",
+            Meta = {
+                Remark = "14F 5",
+            },
+        },
+        ["S121"] = {
+            type = "int",
+            Meta = {
+                Remark = "16F 1",
+            },
+        },
+        ["S122"] = {
+            type = "int",
+            Meta = {
+                Remark = "17F 1",
+            },
+        },
+        ["S123"] = {
+            type = "int",
+            Meta = {
+                Remark = "17F 2",
+            },
+        },
+        ["S124"] = {
+            type = "int",
+            Meta = {
+                Remark = "17F 3",
+            },
+        },
+        ["S125"] = {
+            type = "int",
+            Meta = {
+                Remark = "17F 4",
+            },
+        },
+        ["S126"] = {
+            type = "int",
+            Meta = {
+                Remark = "18F 1",
+            },
+        },
+        ["S127"] = {
+            type = "int",
+            Meta = {
+                Remark = "19F 1",
+            },
+        },
+        ["S128"] = {
+            type = "int",
+            Meta = {
+                Remark = "19F 2",
+            },
+        },
         ["S129"] = {
             type = "int",
             Meta = {
@@ -122,10 +328,28 @@ local _METADATA = {
                 Remark = "6F改",
             },
         },
+        ["S136"] = {
+            type = "int",
+            Meta = {
+                Remark = "15F 2",
+            },
+        },
+        ["S150"] = {
+            type = "int",
+            Meta = {
+                Remark = "20F fengyin",
+            },
+        },
         ["S160"] = {
             type = "int",
             Meta = {
                 Remark = "0F",
+            },
+        },
+        ["S166"] = {
+            type = "int",
+            Meta = {
+                Remark = "13F 1",
             },
         },
         ["S2"] = {
@@ -320,10 +544,22 @@ local _METADATA = {
                 Remark = "商店本次价格",
             },
         },
+        ["SilverAttackBonus"] = {
+            type = "int",
+            Meta = {
+                Remark = "未封印的盐银桶子攻击增量",
+            },
+        },
         ["V11"] = {
             type = "int",
             Meta = {
                 Remark = "增减攻防编号",
+            },
+        },
+        ["V136"] = {
+            type = "int",
+            Meta = {
+                Remark = "临时变量",
             },
         },
         ["V137"] = {
@@ -336,6 +572,42 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "08 F 红钥匙",
+            },
+        },
+        ["V139"] = {
+            type = "int",
+            Meta = {
+                Remark = "11 F 银盾",
+            },
+        },
+        ["V140"] = {
+            type = "int",
+            Meta = {
+                Remark = "15 F 大章鱼",
+            },
+        },
+        ["V141"] = {
+            type = "int",
+            Meta = {
+                Remark = "17 F 银剑A",
+            },
+        },
+        ["V142"] = {
+            type = "int",
+            Meta = {
+                Remark = "17 F 银剑B",
+            },
+        },
+        ["V143"] = {
+            type = "int",
+            Meta = {
+                Remark = "17 F 宝石A",
+            },
+        },
+        ["V155"] = {
+            type = "int",
+            Meta = {
+                Remark = "14 F 红钥匙",
             },
         },
         ["V156"] = {
@@ -362,6 +634,12 @@ local _METADATA = {
                 Remark = "10 F 战斗计数",
             },
         },
+        ["V160"] = {
+            type = "int",
+            Meta = {
+                Remark = "20 F 大蝙蝠融合消失",
+            },
+        },
         ["V161"] = {
             type = "int",
             Meta = {
@@ -372,6 +650,24 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "35 F 魔龙暗道",
+            },
+        },
+        ["V171"] = {
+            type = "int",
+            Meta = {
+                Remark = "17 F 宝石B",
+            },
+        },
+        ["V172"] = {
+            type = "int",
+            Meta = {
+                Remark = "12 F 价格修订",
+            },
+        },
+        ["V175"] = {
+            type = "int",
+            Meta = {
+                Remark = "15 F 章鱼 罠",
             },
         },
         ["V189"] = {
@@ -450,6 +746,60 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "10F DANCE",
+            },
+        },
+        ["V207"] = {
+            type = "int",
+            Meta = {
+                Remark = "13F V1",
+            },
+        },
+        ["V208"] = {
+            type = "int",
+            Meta = {
+                Remark = "15F V1",
+            },
+        },
+        ["V209"] = {
+            type = "int",
+            Meta = {
+                Remark = "16F V1",
+            },
+        },
+        ["V210"] = {
+            type = "int",
+            Meta = {
+                Remark = "17F V1",
+            },
+        },
+        ["V211"] = {
+            type = "int",
+            Meta = {
+                Remark = "18F V1",
+            },
+        },
+        ["V212"] = {
+            type = "int",
+            Meta = {
+                Remark = "19F V1",
+            },
+        },
+        ["V217"] = {
+            type = "int",
+            Meta = {
+                Remark = "15F V2",
+            },
+        },
+        ["V218"] = {
+            type = "int",
+            Meta = {
+                Remark = "15F V3",
+            },
+        },
+        ["V224"] = {
+            type = "int",
+            Meta = {
+                Remark = "20F fengyin",
             },
         },
         ["V225"] = {

@@ -13,6 +13,7 @@ local Special = {
     MultiHit = "MultiHit",
     Poisoning = "Poisoning",
     Reborn = "Reborn",
+    Retaliation = "Retaliation",
     Vampire = "Vampire",
     Weaken = "Weaken",
 }

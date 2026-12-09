@@ -5,6 +5,7 @@
 ---@field towerOwner                                Engine.Actor?
 ---@field towerMoveLock { enabled: boolean, forbidden: boolean, releasing: boolean }?
 ---@field towerTransfer                             table?
+---@field towerElapsed                              number
 ---@field towerCountdown                            number?
 ---@field towerDefeat                               boolean?
 ---@field towerEnding                               Engine.AsyncOperation?

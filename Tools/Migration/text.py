@@ -10,7 +10,7 @@ def messages(cmds):
                 if line["code"] != 401:
                     break
                 lines.append(line["parameters"][0])
-            full = "\n".join(lines)
+            full = re.sub(r"\\v\[(\d+)\]", r"{V\1}", "\n".join(lines))
             match = re.match(r"\\m\[([^]]+)\]", full)
             yield (
                 index,
@@ -26,7 +26,9 @@ def prefix(n, e, p, c):
 
 def description(text):
     # XP stores the inventory category after the visible description.
-    return re.sub(r"\s*@(钥匙类|辅助类|宝物类|恢复类|宝石类|装备类|永久道具)\s*\Z", "", text)
+    return re.sub(
+        r"\s*@(钥匙类|辅助类|宝物类|恢复类|宝石类|装备类|永久道具)\s*\Z", "", text
+    )
 
 
 def extract():
@@ -44,6 +46,13 @@ def extract():
         TOWER_FAILURE="FUCKED×%d",
         TOWER_SWORD="铁剑",
         TOWER_SHIELD="铁盾",
+        TOWER_SILVER_SWORD="银剑",
+        TOWER_SACRED_SWORD="神圣剑",
+        TOWER_SILVER_SHIELD="银盾",
+        S_FIRST=xp("Skills")[5]["name"].split(":")[0],
+        S_FIRST_DESC=xp("Skills")[5]["description"],
+        S_RETALIATION=xp("Skills")[15]["name"].split(":")[0],
+        S_RETALIATION_DESC=xp("Skills")[15]["description"],
         TOWER_DEFEAT="结局一：失败\n勇士被击败了\n您的分数为{Score}",
         TOWER_ONE="1",
         TOWER_SHOP="商店",
@@ -61,7 +70,7 @@ def extract():
         TOWER_NEXT="下一页对话",
         TOWER_NO_GOLD="您的金币不足{ShopPrice}枚,无法交易！",
     )
-    for i in range(11):
+    for i in range(len(FLOORS)):
         ui[f"TOWER_{i:02}"] = f"魔塔 第 {i} 层"
     for i in ITEMS:
         data = xp("Items")[i]
@@ -110,6 +119,8 @@ def extract():
         }
     )
     v.update(
+        SilverAttackBonus=[0, "未封印的盐银桶子攻击增量"],
+        DanceStairsHidden=[0, "18层舞动期间封闭楼梯"],
         ShopPrice=[20, "商店本次价格"],
         Score=[0, "结局分数"],
         OpeningStage=[0, "序章进度"],

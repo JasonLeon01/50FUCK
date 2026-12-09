@@ -1,6 +1,7 @@
 ---@meta Source.Tower.Actions
 
 ---@class Source.Tower.Page
+---@field speed     number?
 ---@field charge    boolean?
 ---@field monster   integer?
 ---@field texture   string
@@ -11,6 +12,7 @@
 ---@field trigger   string
 ---@field opacity   integer
 ---@field breakable boolean?
+---@field decoration boolean?
 ---@field quickOpen boolean?
 ---@field patrolStartDelay number?
 ---@field requires  table<string, integer>
@@ -19,6 +21,7 @@
 ---@field localPrefix               string
 ---@field page                      Source.Tower.Page?
 ---@field profile                   string
+---@field sequenceStart             number?
 ---@field executing                 boolean?
 ---@field route                     table?
 ---@field patrol                    table?

@@ -285,6 +285,130 @@
       },
       "drops": {},
       "ANIMATION_KEY": "attack"
+    },
+    "BigSlime": {
+      "name": "{MON_005}",
+      "desc": "",
+      "MAXHP": 130,
+      "ATK": 60,
+      "DEF": 3,
+      "GOLD": 8,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "CounterSlime": {
+      "name": "{MON_006}",
+      "desc": "",
+      "MAXHP": 270,
+      "ATK": 140,
+      "DEF": 0,
+      "GOLD": 180,
+      "EXP": 0,
+      "special": {
+        "Retaliation": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "BigBat": {
+      "name": "{MON_009}",
+      "desc": "",
+      "MAXHP": 60,
+      "ATK": 100,
+      "DEF": 8,
+      "GOLD": 12,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SilverBucket": {
+      "name": "{MON_011}",
+      "desc": "",
+      "MAXHP": 777,
+      "ATK": 266,
+      "DEF": 199,
+      "GOLD": 599,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SeniorMage": {
+      "name": "{MON_017}",
+      "desc": "",
+      "MAXHP": 100,
+      "ATK": 95,
+      "DEF": 30,
+      "GOLD": 22,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Orc": {
+      "name": "{MON_018}",
+      "desc": "",
+      "MAXHP": 260,
+      "ATK": 85,
+      "DEF": 5,
+      "GOLD": 18,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "OrcWarrior": {
+      "name": "{MON_019}",
+      "desc": "",
+      "MAXHP": 320,
+      "ATK": 120,
+      "DEF": 15,
+      "GOLD": 30,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "StoneEgg": {
+      "name": "{MON_023}",
+      "desc": "",
+      "MAXHP": 20,
+      "ATK": 100,
+      "DEF": 68,
+      "GOLD": 28,
+      "EXP": 0,
+      "special": {
+        "First": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Squid": {
+      "name": "{MON_032}",
+      "desc": "",
+      "MAXHP": 1200,
+      "ATK": 180,
+      "DEF": 20,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SquidArm": {
+      "name": "{MON_041}",
+      "desc": "",
+      "MAXHP": 1200,
+      "ATK": 240,
+      "DEF": 200,
+      "GOLD": 200,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
     }
   }
 }

@@ -78,6 +78,9 @@ function GameInstance:restoreFromData(data)
     self._players = state.players
     self._currentRegion = state.currentRegion
     self._variables = state.variables
+    for key, value in pairs(GameVariables) do
+        if self._variables[key] == nil then self._variables[key] = value end
+    end
     self._cachedMaps = state.currentMaps
     self._cachedAddedActors = state.addedActors
     self._cachedActorPositions = state.actorPositions

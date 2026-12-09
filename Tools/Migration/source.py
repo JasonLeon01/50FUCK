@@ -26,7 +26,7 @@ def source_map(i):
     return xp(f"Map{i:03}")
 
 
-FLOORS = [1, 17, *range(23, 32)]
+FLOORS = [1, 17, *range(23, 32), 18, *range(32, 41)]
 ITEMS = {
     1: "KEY_Y",
     2: "KEY_B",
@@ -46,6 +46,7 @@ ITEMS = {
     49: "Cross",
     50: "Dagger",
     51: "HolyWater",
+    52: "EggKey",
 }
 ENEMIES = {
     3: "Slime",
@@ -57,6 +58,16 @@ ENEMIES = {
     16: "Mage",
     20: "Guard",
     21: "SeniorGuard",
+    5: "BigSlime",
+    6: "CounterSlime",
+    9: "BigBat",
+    11: "SilverBucket",
+    17: "SeniorMage",
+    18: "Orc",
+    19: "OrcWarrior",
+    23: "StoneEgg",
+    32: "Squid",
+    41: "SquidArm",
 }
 
 

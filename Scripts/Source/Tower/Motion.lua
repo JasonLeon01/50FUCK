@@ -12,18 +12,22 @@ local steps = {
 local faces = { faceDown = 0, faceLeft = 1, faceRight = 2, faceUp = 3 }
 local cardinal = { "down", "left", "right", "up" }
 
-function Motion.Create(sequence, page)
+function Motion.Create(sequence, page, through)
     local commands = {}
     for token in sequence:gmatch("[^,]+") do
         local name, a, b = token:match("^(%a+):?([%-0-9]*):?([%-0-9]*)$")
         commands[#commands + 1] = { name, tonumber(a), tonumber(b) }
     end
-    return { commands = commands, index = 1, time = 0, page = page }
+    return { commands = commands, index = 1, time = 0, page = page, through = through }
 end
 
 -- Only a completed tile is a save point. A jump's interpolated screen
 -- coordinates may correspond to a different, impassable tile.
 function Motion.Land(actor, position)
+    if actor.route and actor.route.groundTranslation then
+        actor:setTranslation(actor.route.groundTranslation)
+        actor.route.groundTranslation = nil
+    end
     actor:setMapPosition(position)
     local map = actor:getMap()
     map:updateActorOccupancy(actor)
@@ -32,8 +36,36 @@ function Motion.Land(actor, position)
     end
 end
 
+function Motion.Travel(actor, destination, jump)
+    local origin = actor.route and actor.route.target or actor:getMapPosition()
+    Motion.Land(actor, origin)
+    local dx = assert(math.tointeger(destination.x - origin.x))
+    local dy = assert(math.tointeger(destination.y - origin.y))
+    if jump then
+        -- XP gives longer jumps more airtime. The height is a sprite offset,
+        -- so collisions and saved positions stay on the ground path.
+        local distance = math.floor(math.sqrt(dx * dx + dy * dy) + 0.5)
+        local peak = 10 + distance - (actor.page.speed or 3)
+        local duration = 2 * peak / 40
+        actor.route = {
+            commands = {}, index = 1, time = duration, duration = duration,
+            scriptJump = true, peak = peak, groundTranslation = actor:getTranslation(),
+            origin = origin, from = actor:getPosition(), target = destination,
+            to = sf.Vector2f.new(destination.x * 32, destination.y * 32)
+        }
+        -- XP commits logical x/y on takeoff. Saving these together preserves
+        -- a swapping formation even when a short jump lands before a long one.
+        actor:getMap():getScene():recordActorPosition(actor, destination)
+    else
+        local sequence = string.rep(dx < 0 and "left," or "right,", math.abs(dx))
+            .. string.rep(dy < 0 and "up," or "down,", math.abs(dy))
+        actor.route = Motion.Create(sequence, nil, true)
+    end
+end
+
 function Motion.ResumePatrol(actor, page, instance)
     local route = Motion.Create(page.patrol, page)
+    route.time = page.moveInterval or 0
     local state = instance:getVariable(actor.localPrefix .. "Patrol")
     if state and state.page == actor.pageIndex then
         route.index = state.nextCommand
@@ -75,7 +107,14 @@ function Motion.Update(actor, delta, contact)
             local t = 1 - route.time / route.duration
             local x = route.from.x + (route.to.x - route.from.x) * t
             local y = route.from.y + (route.to.y - route.from.y) * t
-            actor:setPosition(sf.Vector2f.new(x, y - (route.jump and 64 * t * (1 - t) or 0)))
+            if route.groundTranslation then
+                local ground = route.groundTranslation
+                local height = 2 * route.peak * route.peak * t * (1 - t)
+                actor:setTranslation(sf.Vector2f.new(ground.x, ground.y - math.floor(height)))
+                actor:setPosition(sf.Vector2f.new(x, y))
+            else
+                actor:setPosition(sf.Vector2f.new(x, y - (route.jump and 64 * t * (1 - t) or 0)))
+            end
         end
         return
     end
@@ -88,6 +127,14 @@ function Motion.Update(actor, delta, contact)
             })
         end
         route.from = nil
+        if route.scriptJump and contact and actor.page and actor.page.trigger == "contact"
+            and actor:getMapPosition() == actor:getMap():getPlayer():getMapPosition() then
+            contact(actor)
+        end
+        if route.page and (route.page.moveInterval or 0) > 0 then
+            route.time = route.page.moveInterval
+            return
+        end
     end
     local cmd = route.commands[route.index]
     if not cmd then
@@ -105,7 +152,37 @@ function Motion.Update(actor, delta, contact)
     local map = actor:getMap()
     local pos = actor:getMapPosition()
     local player = map:getPlayer():getMapPosition()
+    local alternate
+    if name == "wander" or name == "approach" then
+        -- XP chooses an action out of six at each autonomous movement tick.
+        local roll = math.random(6)
+        if name == "wander" then
+            if roll == 6 then
+                route.time = route.page.moveInterval
+                return
+            end
+            name = roll == 5 and route.page.forward or "random"
+        elseif pos.x - player.x + pos.y - player.y >= 20 or roll == 5 then
+            name = "random"
+        elseif roll == 6 then
+            name = route.page.forward
+        else
+            local dx, dy = player.x - pos.x, player.y - pos.y
+            if dx == 0 and dy == 0 then return end
+            local horizontal = dx ~= 0 and (dx > 0 and "right" or "left") or nil
+            local vertical = dy ~= 0 and (dy > 0 and "down" or "up") or nil
+            if math.abs(dx) > math.abs(dy) or (dx ~= 0 and math.abs(dx) == math.abs(dy) and math.random(2) == 1) then
+                name, alternate = horizontal, vertical
+            else
+                name, alternate = vertical, horizontal
+            end
+        end
+    end
     local step = direction(name, pos, player)
+    if alternate and actor:getCollisionEnabled() and pos + sf.Vector2i.new(step[1],step[2]) ~= player
+        and not map:isPassable(actor, pos + sf.Vector2i.new(step[1],step[2])) then
+        step = steps[alternate]
+    end
     if step or name == "jump" then
         local dx, dy = (step or {})[1] or cmd[2], (step or {})[2] or cmd[3]
         local target = sf.Vector2i.new(math.floor(pos.x + dx), math.floor(pos.y + dy))
@@ -131,7 +208,7 @@ function Motion.Update(actor, delta, contact)
         route.target = target
         route.jump = name == "jump"
         route.to = sf.Vector2f.new(route.from.x + dx * 32, route.from.y + dy * 32)
-        route.duration = route.jump and 0.45 or 128 / (40 * 2 ^ (route.page and route.page.speed or 3))
+        route.duration = route.jump and 0.45 or 128 / (40 * 2 ^ (actor.page and actor.page.speed or 3))
         route.time = route.duration
     elseif name == "pause" then
         route.time = cmd[2] / 20

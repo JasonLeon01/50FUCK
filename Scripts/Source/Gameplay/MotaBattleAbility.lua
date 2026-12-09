@@ -108,14 +108,23 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local enemy = abilitySystem:getOwner()
     local player = assert(eventData.target, "Mota Battle requires a target")
     local options = eventData.payload or {}
+    local playerScale, enemyScale = options.playerAttackScale, options.enemyAttackScale
+    if enemy.page and enemy.page.monster then
+        local monster = enemy.page.monster
+        if (monster == 11 or monster == 18 or monster == 19) and player:hasItem("Cross") then enemyScale = 2 end
+        if monster == 33 and player:hasItem("Dagger") then playerScale = 0.5 end
+    end
     local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(
-        player, enemy, options.playerAttackScale
+        player, enemy, playerScale
     )
     local counterDamage, enemyAttack = MotaBattleAbility.CalculateDamagePerRound(
-        enemy, player, options.enemyAttackScale
+        enemy, player, enemyScale
     )
     local battleRules = resolveBattleRules(enemy, player, counterDamage)
     local counterRounds = calculateCounterRounds(enemy.attributes.MAXHP, attackDamage, battleRules.vampireHealing)
+    if enemy.attributes.special.Retaliation then
+        counterDamage = counterDamage + math.floor(player:getAttr("ATK") * 5)
+    end
     local firstStrikeDamage = battleRules.firstStrike and counterDamage or 0
     local damage = counterRounds ~= nil
         and math.max(0, counterRounds * counterDamage + firstStrikeDamage + battleRules.fixedDamage)

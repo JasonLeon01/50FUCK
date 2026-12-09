@@ -1241,7 +1241,7 @@
     "HolyWater": {
       "name": "{ITEM_051}",
       "desc": "{ITEM_051_DESC}",
-      "usable": false,
+      "usable": true,
       "price": 0,
       "_graph": {
         "nodeGraph": {
@@ -1255,6 +1255,25 @@
         }
       },
       "icon": "/Game/Assets/Icons/Tower/051.png",
+      "cost": true
+    },
+    "EggKey": {
+      "name": "{ITEM_052}",
+      "desc": "{ITEM_052_DESC}",
+      "usable": false,
+      "price": 666,
+      "_graph": {
+        "nodeGraph": {
+          "onUse": {
+            "nodes": [],
+            "links": []
+          }
+        },
+        "startNodes": {
+          "onUse": null
+        }
+      },
+      "icon": "/Game/Assets/Icons/Tower/052.png",
       "cost": true
     }
   },

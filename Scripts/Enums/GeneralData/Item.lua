@@ -12,6 +12,7 @@ local Item = {
     Dagger = "Dagger",
     DialogueBook = "DialogueBook",
     DownFly = "DownFly",
+    EggKey = "EggKey",
     EnemyBook = "EnemyBook",
     HolyWater = "HolyWater",
     KEY_B = "KEY_B",

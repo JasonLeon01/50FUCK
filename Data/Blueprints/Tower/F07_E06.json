@@ -43,11 +43,10 @@
             ]
           },
           {
-            "nodeFunction": "setLocal",
+            "nodeFunction": "setGateKey",
             "params": [
               "self",
-              "A",
-              false
+              "KEY_Y"
             ],
             "pos": [
               1040,

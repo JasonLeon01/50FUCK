@@ -14,6 +14,12 @@ local slots = {
     "EnemyBook", "DialogueBook", "Teleport", "Cross", "HolyWater", "BreakWall", "Bomb", "CentreFly", "DownFly", "UpFly",
     "Dagger", "BreakLava", "YellowMaster", "ClearWall", "UnluckyCoin"
 }
+---@type table<string, table<integer, string[]?>>
+local equipment = {
+    Sword = { [1] = { "TOWER_SWORD", "104-01Weapon" }, [2] = { "TOWER_SILVER_SWORD", "104-02Weapon" },
+        [5] = { "TOWER_SACRED_SWORD", "104-05Weapon" } },
+    Shield = { [1] = { "TOWER_SHIELD", "104-09Shield" }, [2] = { "TOWER_SILVER_SHIELD", "104-10Shield" } }
+}
 local keys = { "KEY_R", "KEY_B", "KEY_Y" }
 ---@class Source.Windows.PlayerAttrHUD.Controller
 local Controller = {}
@@ -101,9 +107,14 @@ function Controller:refresh()
         self:setText(key, tostring(player.attributes[key]))
     end
     for i, name in ipairs({ "Sword", "Shield" }) do
-        local owned = self._inst:getVariable("V" .. (190 + i)) > 0
-        self:setText(name, owned and LOC("TOWER_" .. string.upper(name)) or "")
-        self.ui.controls[name .. "Icon"]:setVisible(owned)
+        local entry = equipment[name][assert(math.tointeger(self._inst:getVariable("V" .. (190 + i))))]
+        local icon = self.ui.controls[name .. "Icon"]
+        ---@cast icon Engine.Image
+        self:setText(name, entry and LOC(assert(entry[1])) or "")
+        icon:setVisible(entry ~= nil)
+        if entry then
+            icon:setTexture(GlobalCore.TextureManager.load("/Game/Assets/Icons/Tower/" .. entry[2] .. ".png"), false)
+        end
     end
     local count = 0
     for j, key in ipairs(keys) do
@@ -190,13 +201,13 @@ function Controller:inspectEnemy()
         if Class.isInstance(actor, Enemy) and actor:getVisible() then
             ---@cast actor Source.MapActors.TowerEnemy
             local pos = actor:getMapPosition()
-            if pos.x == x and pos.y == y and actor.page and actor.page.texture ~= "" then
+            if pos.x == x and pos.y == y and actor.page and actor.page.texture ~= "" and not actor.page.decoration then
                 local values = Inspection.Values(actor, player)
                 local labels = { "HP", "ATK", "DEF", "GOLD", "TOWER_DAMAGE", "TOWER_CRITICAL" }
                 values[3] = actor.attributes.DEF
                 values[5], values[6] = values[6], values[5] == "0" and "" or values[5]
                 self:setText("InfoName", LOC(actor.attributes.name))
-                self:setText("InfoType", LOC(actor.attributes.special.Hard and "TOWER_HARD" or "TOWER_NORMAL"))
+                self:setText("InfoType", LOC(actor.attributes.special.Hard and "TOWER_HARD" or actor.attributes.special.First and "S_FIRST" or actor.attributes.special.Retaliation and "S_RETALIATION" or "TOWER_NORMAL"))
                 for i, key in ipairs(labels) do
                     self:setText("InfoLabel" .. (i - 1), LOC(key))
                     self:setText("InfoValue" .. (i - 1), tostring(values[i]))

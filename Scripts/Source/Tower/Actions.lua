@@ -46,7 +46,11 @@ function Actions:startCountdown()
 end
 
 function Actions:setFlag(name, value)
-    instance(self):setVariable(name, value)
+    local inst = instance(self)
+    inst:setVariable(name, value)
+    if name == "S126" or name == "V211" then
+        inst:setVariable("DanceStairsHidden", inst:getVariable("S126") == 1 and inst:getVariable("V211") < 4 and 1 or 0)
+    end
 end
 
 function Actions:addFlag(name, delta)
@@ -60,7 +64,14 @@ end
 function Actions:testRequirement(test, amount)
     local player = sceneOf(self):getPlayer()
     if test == "A" then
-        return instance(self):getVariable(self.localPrefix .. "A") == 1
+        return (instance(self):getVariable(self.localPrefix .. "A") or 0) == amount
+    end
+    if test:match("^S%d+$") then
+        return instance(self):getVariable(test) == amount
+    elseif test == "FacingLeft" then
+        return player.direction == Engine.Direction.LEFT
+    elseif test == "MerchantPrice" then
+        return instance(self):getVariable("V136") >= instance(self):getVariable("V172")
     end
     if test == "GOLD" then
         return player.attributes.GOLD >= amount
@@ -82,10 +93,14 @@ function Actions:collectStat(stat, amount)
     self:setLocal("A", true)
 end
 
+function Actions:collectScaledStat(stat, amount)
+    self:collectStat(stat, amount * instance(self):getVariable("V136"))
+end
+
 function Actions:giveItem(item, count)
     local player = sceneOf(self):getPlayer()
     if count < 0 then
-        player:removeItem(item, -count)
+        player:removeItem(item, math.min(-count, player:getItemCount(item)))
     else
         player:addItem(item, count)
     end
@@ -134,6 +149,10 @@ end
 
 function Actions:placeActor(event, x, y)
     local actor = target(self, event)
+    for _, route in pairs({ forced = actor.route, patrol = actor.patrol }) do
+        route.from = nil
+        route.time = 0
+    end
     Motion.Land(actor, sf.Vector2i.new(x, y))
 end
 
@@ -172,6 +191,7 @@ function Actions:rememberPositions()
 end
 
 function Actions:openGate(key)
+    key = instance(self):getVariable(self.localPrefix .. "GateKey") or key
     self:playSound("/Game/Assets/Sounds/door.wav", 80)
     if key ~= "" and not sceneOf(self):getPlayer():removeItem(key, 1) then
         return finished()
@@ -189,16 +209,7 @@ end
 
 function Actions:fight()
     local player = sceneOf(self):getPlayer()
-    -- XP Enemy_property applies these item effects at combat time. Keep
-    -- database values and the Enemy Book's non-committing previews unchanged.
-    local monster = assert(self.page).monster
-    local cross = (monster == 11 or monster == 18 or monster == 19) and player:hasItem("Cross")
-    local dagger = monster == 33 and player:hasItem("Dagger")
-    local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, {
-        commit = false,
-        playerAttackScale = dagger and 0.5 or 1.0,
-        enemyAttackScale = cross and 2.0 or 1.0
-    })
+    local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, { commit = false })
     local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event))
     local scene = sceneOf(self)
     local attack = player:playAttackAnimationAt(scene, self:getPosition())
@@ -228,7 +239,7 @@ function Actions:playEffect(event, animation)
     local key = animation == 1 and "attack" or string.format("Tower%02d", animation)
     local clip = GlobalCore.Animation.new(Data.GetAnimation(key), true)
     local pos = actor:getPosition()
-    local offset = animation == 7 and 0 or animation == 11 and 32 or 16
+    local offset = animation == 7 and 0 or (animation == 11 or animation == 3) and 32 or 16
     clip:setPosition(animation == 9 and sf.Vector2f.new(384, 240) or sf.Vector2f.new(pos.x + 16, pos.y + offset))
     sceneOf(self):addAnim(clip)
 end
@@ -318,6 +329,7 @@ function Actions:spawnCopies(event, count, x, y)
         actor:setMapPosition(x < 0 and source:getMapPosition() or sf.Vector2i.new(x, y))
         map:spawnActor(actor, "default")
         scene:recordAddedActor(actor)
+        if count == 1 then return actor end
     end
 end
 
@@ -348,6 +360,122 @@ function Actions:changeMonster(event, id)
     actor.ID = id
     for _, key in ipairs({ "MAXHP", "ATK", "DEF", "GOLD", "EXP" }) do
         actor:setAttr(key, data[key])
+    end
+end
+
+function Actions:setEventSwitch(event, key, value)
+    target(self, event):setLocal(key, value)
+end
+
+function Actions:setGateKey(key)
+    instance(self):setVariable(self.localPrefix .. "GateKey", key)
+end
+
+function Actions:multiplyFlag(key, factor)
+    self:setFlag(key, instance(self):getVariable(key) * factor)
+end
+
+function Actions:readGold(key)
+    self:setFlag(key, sceneOf(self):getPlayer().attributes.GOLD)
+end
+
+function Actions:payFromVariable(key)
+    self:changeStat("GOLD", -instance(self):getVariable(key))
+end
+
+function Actions:readHighestFloor(key)
+    local highest = assert(math.tointeger(instance(self):getVariable("V2")))
+    for _, path in ipairs(instance(self):getVisitedMapPaths()) do
+        highest = math.max(highest, math.tointeger(path:match("Floor(%d+)")) or 0)
+    end
+    self:setFlag(key, highest)
+end
+
+function Actions:visitShop(rank)
+    self:setFlag("V196", math.max(assert(math.tointeger(instance(self):getVariable("V196"))), rank))
+end
+
+function Actions:nuclearDamage()
+    self:changeStat("HP", -1145141919810)
+end
+
+function Actions:raiseSilverAttack()
+    self:addFlag("SilverAttackBonus", 5)
+    ---@cast self Source.MapActors.TowerEnemy
+    self:setAttr("ATK", self:getAttr("ATK") + 5)
+end
+
+local function terrainPassable(map, pos)
+    local tilemap = map:getTilemap()
+    for _, name in ipairs(tilemap:getLayerNameList()) do
+        if not tilemap:getLayer(name):isDirectionPassable(pos, 0) then
+            return false
+        end
+    end
+    return true
+end
+
+local function copyCells(self, event, x1, y1, x2, y2, walls)
+    local map = self:getMap()
+    local occupied = {}
+    for _, other in ipairs(map:getAllActors()) do
+        if isTowerActor(other) then
+            local removed = instance(self):getVariable(other.localPrefix .. "A") == 1
+            if removed == walls then
+                local p = other:getMapPosition()
+                occupied[p.y * 20 + p.x] = true
+            end
+        end
+    end
+    for y = y1, y2 do
+        for x = x1, x2 do
+            local pos = sf.Vector2i.new(x, y)
+            if not occupied[y * 20 + x] and terrainPassable(map, pos) ~= walls then
+                local clone = self:spawnCopies(event, 1, x, y)
+                -- Copies of the multiplying sword still give ATK, once per copy.
+                if clone and not walls then clone:setLocal("E", true) end
+            end
+        end
+    end
+end
+
+function Actions:copyAround(event, radius)
+    local source = target(self, event)
+    if instance(self):getVariable(source.localPrefix .. "E") == 1 then return end
+    source:setLocal("E", true)
+    local p = source:getMapPosition()
+    copyCells(self, event, math.max(6, p.x-radius), math.max(1, p.y-radius),
+        math.min(18, p.x+radius), math.min(13, p.y+radius), false)
+end
+
+function Actions:fillWalls(event)
+    copyCells(self, event, 7, 2, 17, 12, true)
+end
+
+function Actions:waitUntilFrame(frame)
+    local scene = sceneOf(self)
+    self.sequenceStart = self.sequenceStart or scene.towerElapsed
+    local deadline = self.sequenceStart + frame / 40
+    return Engine.AsyncOperation.new(function (op)
+        if scene.towerElapsed >= deadline then op:complete(true) end
+    end)
+end
+
+function Actions:jumpToPlayer(event)
+    local actor = target(self, event)
+    if not actor.page or actor.page.texture == "" then return end
+    Motion.Travel(actor, sceneOf(self):getPlayer():getMapPosition(), true)
+end
+
+function Actions:cyclePositions(events, jump)
+    local actors, positions = {}, {}
+    for token in events:gmatch("%d+") do
+        local actor = target(self, tonumber(token))
+        actors[#actors + 1] = actor
+        positions[#positions + 1] = actor.route and actor.route.target or actor:getMapPosition()
+    end
+    for i, actor in ipairs(actors) do
+        Motion.Travel(actor, positions[i % #actors + 1], jump)
     end
 end
 

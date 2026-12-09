@@ -82,6 +82,11 @@
       "name": "{S_FIXDMG}",
       "desc": "{S_FIXDMG_DESC}",
       "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "Retaliation": {
+      "name": "{S_RETALIATION}",
+      "desc": "{S_RETALIATION_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
     }
   }
 }

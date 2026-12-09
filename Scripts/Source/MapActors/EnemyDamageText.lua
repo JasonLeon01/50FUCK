@@ -93,7 +93,7 @@ function EnemyDamageText:onTick(_deltaTime)
     ---@cast parent Source.MapActors.TowerEnemy?
     local visible = EnemyDamageText.EnemyDamageHintLevel >= DamageHintLevel.BATTLE and parent ~= nil
         and parent:getVisible() and (parent.profile ~= nil or player:hasItem(self.requiredItemID))
-        and (not parent.page or parent.page.texture ~= "")
+        and (not parent.page or (parent.page.texture ~= "" and not parent.page.decoration))
     self:_setOverlayVisible(visible)
     if not visible then
         return

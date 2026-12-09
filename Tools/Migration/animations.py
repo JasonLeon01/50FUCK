@@ -166,5 +166,5 @@ def convert(idx):
 
 
 if __name__ == "__main__":
-    for i in (1, 5, 6, 7, 9, 11):
+    for i in (1, 3, 5, 6, 7, 8, 9, 11):
         convert(i)

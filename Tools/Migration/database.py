@@ -45,9 +45,15 @@ subprocess.run(
 )
 for name in ["statusBackground", "statusKeys"]:
     asset("Graphics/Titles/" + name + ".png", "System/" + name + ".png")
-for name in ["104-01Weapon", "104-09Shield"]:
+for name in [
+    "104-01Weapon",
+    "104-02Weapon",
+    "104-05Weapon",
+    "104-09Shield",
+    "104-10Shield",
+]:
     asset("Graphics/Icons/" + name + ".png", "Icons/Tower/" + name + ".png")
-for name in ["section1", "标题", "桃花源"]:
+for name in ["section1", "section2", "啦啦啦", "标题", "桃花源"]:
     asset("Audio/BGM/" + name + ".mp3", "Musics/" + name + ".mp3")
 for name in [
     "开始游戏",
@@ -59,6 +65,10 @@ for name in [
     "item",
     "3F",
     "10F",
+    "20F",
+    "229di_atse1",
+    "不",
+    "盐铁桶子狂妄の笑声",
     "Pikaqiu！",
     "zone",
     "盐铁桶子冷笑",
@@ -125,11 +135,18 @@ subprocess.run(
 bp["attrs"].pop("lightComp", None)
 bp["attrs"]["speed"] = round(10 * 2**5.1)
 write("Data/Blueprints/Players/BP_Bravor.json", bp)
+special_db = read("Data/General/Special.json")
+special_db["members"]["Retaliation"] = dict(
+    name="{S_RETALIATION}",
+    desc="{S_RETALIATION_DESC}",
+    icon="/Game/Assets/Icons/Specials/FixDmg.png",
+)
+write("Data/General/Special.json", special_db)
 db = read("Data/General/Enemy.json")
 for i, key in ENEMIES.items():
     e = xp("Enemies")[i]
     specials = [k for k, r in enumerate(e["element_ranks"]["data"]) if r == 1]
-    assert specials in ([], [4])
+    special_types = {4: "Hard", 5: "First", 15: "Retaliation"}
     db["members"][key] = dict(
         name="{MON_%03d}" % i,
         desc="",
@@ -138,7 +155,7 @@ for i, key in ENEMIES.items():
         DEF=e["pdef"],
         GOLD=e["gold"],
         EXP=e["exp"],
-        special={"Hard": ""} if specials else {},
+        special={special_types[k]: "" for k in specials},
         drops={},
         ANIMATION_KEY="attack",
     )
@@ -155,6 +172,7 @@ for i, key in ITEMS.items():
             "Graphics/Icons/" + item["icon_name"] + ".png", f"Icons/Tower/{i:03}.png"
         ),
     )
+db["members"]["HolyWater"]["usable"] = True
 write("Data/General/Item.json", db)
 for direction, tile in [("Up", 633), ("Down", 632)]:
     path = f"Data/Blueprints/Teleportations/BP_{direction}stair.json"

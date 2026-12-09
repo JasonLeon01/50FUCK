@@ -56,6 +56,25 @@ counts = Counter()
 
 def blueprint(n, e, map_tile):
     pages = list(map(page_info, e["pages"]))
+    if n in FLOORS[11:]:
+        for page, original in zip(pages, e["pages"]):
+            if original["move_speed"] != 3:
+                page["speed"] = original["move_speed"]
+            move_type = original["move_type"]
+            if move_type in (1, 2):
+                page.update(
+                    patrol="wander" if move_type == 1 else "approach",
+                    loop=True,
+                    skip=True,
+                )
+                page["forward"] = {2: "down", 4: "left", 6: "right", 8: "up"}[
+                    original["graphic"]["direction"]
+                ]
+                page["moveInterval"] = (
+                    (40 - 2 * page["frequency"]) * (6 - page["frequency"]) / 40
+                )
+    if n == 35 and 61 <= e["id"] <= 68:
+        pages[0]["decoration"] = True
     if n == 29:
         if e["id"] == 11:
             pages[0]["quickOpen"] = True
@@ -76,12 +95,18 @@ def blueprint(n, e, map_tile):
         for info in pages:
             info["breakable"] = True
     monster = re.match(r"怪物(\d+)", e["name"])
-    enemy = ENEMIES[int(monster[1])] if monster else None
+    monster_id = int(monster[1]) if monster else None
+    if n == 35 and 61 <= e["id"] <= 68:
+        monster_id = 41
+    elif (n, e["id"]) == (37, 39):
+        monster_id = 18
+    enemy = ENEMIES.get(monster_id) if monster_id is not None else None
+    assert monster_id is None or enemy
     parent = "TowerEnemy" if enemy else "TowerEvent"
     attrs = dict(tickable=True, collisionEnabled=pages[0]["solid"], tag="")
     if enemy:
         for page in pages:
-            page["monster"] = int(monster[1])
+            page["monster"] = monster_id
             if page["trigger"] == "contact" and (n, e["id"]) in {
                 (25, 41),
                 (26, 30),
@@ -203,18 +228,32 @@ def generate(n, name):
                 changes[tag].update(
                     conditionVariable="V158", conditionOperator=">=", conditionValue=16
                 )
+            if k == 2 and n == 38:
+                changes[tag].update(
+                    conditionVariable="DanceStairsHidden",
+                    conditionOperator="==",
+                    conditionValue=0,
+                )
             counts["stairs"] += 1
-        elif k in (3, 4, 5) or any(
-            c["code"] == 117 and c["parameters"] == [24]
-            for p in e["pages"]
-            for c in p["list"]
+        elif (
+            k in (3, 4, 5)
+            or len(e["pages"]) == 1
+            and any(
+                c["code"] == 117 and c["parameters"] == [24]
+                for p in e["pages"]
+                for c in p["list"]
+            )
         ):
             continue
         else:
             bp = blueprint(n, e, layers["default"]["tiles"][e["y"]][e["x"]])
         if bp:
             # XP draws the 6F remaining-count event over the top wall tile.
-            layer = "upper" if (n, k) == (27, 48) else "default"
+            above_wall = (
+                n in FLOORS[11:]
+                and layers["upper"]["tiles"][e["y"]][e["x"]] is not None
+            )
+            layer = "upper" if (n, k) == (27, 48) or above_wall else "default"
             actors[layer].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
     write(
         f"Data/Maps/{name}.json",
@@ -226,7 +265,13 @@ def generate(n, name):
             layers=layers,
             ambientLight=[255, 255, 255, 255],
             actors=actors,
-            bgm="/Game/Assets/Musics/section1.mp3" if n not in (1, 2) else "",
+            bgm=(
+                "/Game/Assets/Musics/section2.mp3"
+                if FLOORS.index(n) >= 11
+                else "/Game/Assets/Musics/section1.mp3"
+            )
+            if n not in (1, 2)
+            else "",
             bgmFilter=dict(volume=80, pitch=1.0) if n not in (1, 2) else {},
             bgs="",
             bgsFilter={},
@@ -252,7 +297,7 @@ if __name__ == "__main__":
     entrance["attrs"].pop("defaultRect")
     entrance["graph"] = dict(nodeGraph={}, startNodes={})
     write("Data/Blueprints/Teleportations/BP_Entrance.json", entrance)
-    keys = [f"Floor{x:02}" for x in range(11)]
+    keys = [f"Floor{x:02}" for x in range(len(FLOORS))]
     generate(2, "Opening")
     for n, name in zip(FLOORS, keys):
         generate(n, name)

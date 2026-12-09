@@ -12,6 +12,7 @@ function Progress.Enter(scene, file)
     scene.towerTransfer = nil
     scene.towerDefeat = nil
     scene.towerCountdown = nil
+    scene.towerElapsed = 0
     scene.towerEnding = nil
     local floor = tonumber(file:match("Floor(%d+)"))
     scene.towerOpening = floor == nil
@@ -35,6 +36,7 @@ local function enteredOne()
 end
 
 function Progress.Update(scene, delta)
+    scene.towerElapsed = scene.towerElapsed + delta
     if scene.player.route then
         scene.player:setForbiddenMoving(true)
         Motion.Update(scene.player, delta)
