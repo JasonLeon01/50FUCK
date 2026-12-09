@@ -504,7 +504,7 @@ return {
     },
     F08_E15 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "contact", requires = { S92 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "down,down,down,down,down,down,down,down,jump:0:-12,down,down,down,down", speed = 5, frequency = 6, loop = true, skip = false, patrolStartDelay = 0.4 },
+        { trigger = "contact", requires = { S92 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "down,down,down,down,down,down,down,down,jump:0:-12,down,down,down,down", speed = 5, frequency = 6, loop = true, skip = false, patrolStartDelay = 0.2 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F08_E29 = {
