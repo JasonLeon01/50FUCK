@@ -217,6 +217,8 @@ def generate(n, name):
                 offset = [1, 0]  # XP's unused marker is inside the outer wall.
             if n == 17 and k == 1:
                 offset = [0, 0]  # entrance, not a working staircase
+            if (n, k) == (36, 1):
+                offset = [0, 0]  # Arrive on the downstairs tile when entering 16F.
             x, y = e["x"] + offset[0], e["y"] + offset[1]
             assert all(layer["tiles"][y][x] in (None, 11) for layer in layers.values())
             assert not any(

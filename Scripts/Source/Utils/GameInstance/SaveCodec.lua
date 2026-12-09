@@ -226,9 +226,14 @@ local function normaliseTelepoints(telepoints)
     local result = {}
     for mapPath, points in pairs(telepoints) do
         local bucket = {}
-        result[MapPath.Normalise(mapPath)] = bucket
+        local path = MapPath.Normalise(mapPath)
+        result[path] = bucket
         for _, point in ipairs(points) do
-            Records.AppendUniqueTelepoint(bucket, savedVector2u(point.position), point.tag)
+            local position = savedVector2u(point.position)
+            if path == "Floor16.json" and point.tag == "E01" and position.x == 12 and position.y == 3 then
+                position.y = 2
+            end
+            Records.AppendUniqueTelepoint(bucket, position, point.tag)
         end
     end
     return result

@@ -88,7 +88,8 @@ def check():
             actor = actors[tag]
             assert actor["position"] == [event["x"], event["y"]]
             if int(number) in (1, 2):
-                marker = original["events"][str(int(number) + 3)]
+                landing_event = number if (floor, tag) == (16, "E01") else str(int(number) + 3)
+                marker = original["events"][landing_event]
                 assert game["BPClassVarChanged"][tag]["Offset"] == [
                     marker["x"] - event["x"],
                     marker["y"] - event["y"],
