@@ -132,7 +132,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P2_04_NAME}",
               "{M037_E14_P2_04}",
@@ -144,7 +144,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P2_05_NAME}",
               "{M037_E14_P2_05}",
@@ -156,7 +156,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P2_06_NAME}",
               "{M037_E14_P2_06}",
@@ -168,7 +168,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowSelection",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowSelection",
             "params": [
               "",
               [
@@ -184,7 +184,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P2_10_NAME}",
               "{M037_E14_P2_10}",
@@ -457,7 +457,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P2_54_NAME}",
               "{M037_E14_P2_54}",
@@ -806,7 +806,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P3_02_NAME}",
               "{M037_E14_P3_02}",
@@ -818,7 +818,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P3_03_NAME}",
               "{M037_E14_P3_03}",
@@ -854,7 +854,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P3_06_NAME}",
               "{M037_E14_P3_06}",
@@ -866,7 +866,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M037_E14_P3_07_NAME}",
               "{M037_E14_P3_07}",

@@ -179,7 +179,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M028_E38_P3_01_NAME}",
               "{M028_E38_P3_01}",

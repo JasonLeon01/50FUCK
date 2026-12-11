@@ -93,7 +93,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P2_08_NAME}",
               "{M040_E35_P2_08}",
@@ -105,7 +105,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P2_09_NAME}",
               "{M040_E35_P2_09}",
@@ -117,7 +117,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P2_11_NAME}",
               "{M040_E35_P2_11}",
@@ -334,7 +334,7 @@
       "onPage5": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P5_00_NAME}",
               "{M040_E35_P5_00}",
@@ -370,7 +370,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P5_05_NAME}",
               "{M040_E35_P5_05}",
@@ -382,7 +382,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P5_06_NAME}",
               "{M040_E35_P5_06}",
@@ -394,7 +394,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M040_E35_P5_08_NAME}",
               "{M040_E35_P5_08}",

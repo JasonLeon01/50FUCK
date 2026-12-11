@@ -21,7 +21,7 @@
       "onPage1": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M023_E22_P1_10_NAME}",
               "{M023_E22_P1_10}",
@@ -131,7 +131,7 @@
       "onPage2": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M023_E22_P2_10_NAME}",
               "{M023_E22_P2_10}",

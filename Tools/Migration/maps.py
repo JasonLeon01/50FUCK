@@ -124,7 +124,7 @@ def blueprint(n, e, map_tile):
             f = Flow()
             for idx, entry in messages(p["list"]):
                 f.add(
-                    "GlobalFunctions.Scene.ShowMessageByTag",
+                    "GlobalFunctions.Dialogue.ShowMessageByTag",
                     "",
                     "{" + prefix(n, 1, 1, idx) + "}",
                     "",

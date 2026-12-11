@@ -102,7 +102,7 @@
           "onUse": {
             "nodes": [
               {
-                "nodeFunction": "GlobalFunctions.Scene.ShowEnemyBook",
+                "nodeFunction": "GlobalFunctions.Mota.OpenMonsterBook",
                 "params": [],
                 "pos": [
                   0,

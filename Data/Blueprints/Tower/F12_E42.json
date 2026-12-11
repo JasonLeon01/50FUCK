@@ -109,7 +109,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M032_E42_P2_16_NAME}",
               "{M032_E42_P2_16}",
@@ -121,7 +121,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowSelection",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowSelection",
             "params": [
               "",
               [
@@ -184,7 +184,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M032_E42_P2_26_NAME}",
               "{M032_E42_P2_26}",
@@ -208,7 +208,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M032_E42_P2_32_NAME}",
               "{M032_E42_P2_32}",

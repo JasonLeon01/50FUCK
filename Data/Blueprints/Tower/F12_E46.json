@@ -26,7 +26,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M032_E46_P1_02_NAME}",
               "{M032_E46_P1_02}",
@@ -71,7 +71,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M032_E46_P1_10_NAME}",
               "{M032_E46_P1_10}",

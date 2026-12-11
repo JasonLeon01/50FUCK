@@ -188,14 +188,14 @@ def compile_page(n, e, pid, p):
         if code == 101:
             speaker = speaker_tag(n, e["id"], texts[i][0])
             add(
-                "GlobalFunctions.Scene.ShowMessageByTag",
+                "GlobalFunctions.Dialogue.ShowMessageByTag",
                 "{" + key + "_NAME}" if texts[i][0] else "",
                 "{" + key + "}",
                 speaker,
             )
         elif code == 102:
             idx = add(
-                "GlobalFunctions.Scene.ShowSelection",
+                "GlobalFunctions.Dialogue.ShowSelection",
                 "",
                 ["{" + key + f"_OPT{j}" + "}" for j in range(len(a[0]))],
                 speaker,

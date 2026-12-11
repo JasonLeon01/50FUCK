@@ -44,7 +44,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M038_E23_P1_02_NAME}",
               "{M038_E23_P1_02}",

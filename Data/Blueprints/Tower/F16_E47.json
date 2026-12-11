@@ -75,7 +75,7 @@
       "onPage2": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Scene.ShowMessageByTag",
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
             "params": [
               "{M036_E47_P2_10_NAME}",
               "{M036_E47_P2_10}",
