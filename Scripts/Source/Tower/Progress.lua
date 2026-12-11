@@ -7,6 +7,7 @@ local Input = Engine.Input
 local Progress = {}
 
 function Progress.Enter(scene, file)
+    scene.towerAscent = nil
     scene.towerOwner = nil
     scene.towerMoveLock = nil
     scene.towerTransfer = nil
@@ -67,7 +68,8 @@ function Progress.Update(scene, delta)
         scene.player:setForbiddenMoving(true)
         GlobalCore.ScreenEffects.changeScreenTone(-51, -51, -51, 255, 1.0)
         scene.towerEnding = scene:addTimer(1.5, function ()
-            scene.towerEnding = scene:showMessage("", "{TOWER_DEFEAT}")
+            local ending = scene.inst:getVariable("V19") == 3 and "{TOWER_VICTORY}" or "{TOWER_DEFEAT}"
+            scene.towerEnding = scene:showMessage("", ending)
         end)
     end
     if scene.towerEnding and scene.towerEnding:getStatus() ~= Engine.AsyncOperation.PENDING then
@@ -81,7 +83,14 @@ function Progress.Update(scene, delta)
         local t = scene.towerTransfer
         scene.towerTransfer = nil
         scene:gotoMapAndPos(t[1] .. ".json", sf.Vector2i.new(t[2], t[3]), true)
-        if t[4] then
+        if type(t[4]) == "table" then
+            scene.inst:setVariable("S22", 1)
+            scene.player:setForbiddenMoving(true)
+            scene:addTimer(t[4].delay, function ()
+                GlobalCore.ScreenEffects.clearScreenTone(t[4].fade)
+                scene:addTimer(t[4].hold, function () scene.player:setForbiddenMoving(false) end)
+            end)
+        elseif t[4] then
             scene.player:setForbiddenMoving(true)
             scene:addTimer(1, function ()
                 GlobalCore.ScreenEffects.clearScreenTone(0.75)

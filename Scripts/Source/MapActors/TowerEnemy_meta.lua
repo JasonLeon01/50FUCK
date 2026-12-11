@@ -228,6 +228,70 @@ local _METADATA = {
             Latent = true,
             LatentStates = { "Finished", Finished = { true } }
         },
+        startKeyTrial = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        restoreTrialKeys = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        saveTrialHP = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        restoreTrialHP = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        readYellowKeys = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        scatterTrialDoors = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        relocateDoor = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        ascendPassage = {
+            type = "function",
+            parameters = { "self", "targetFloor", "interval", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, targetFloor = "int", interval = "float" },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },
+            Latent = true,
+            LatentStates = { "Finished", Finished = { true } }
+        },
+        transferPassage = {
+            type = "function",
+            parameters = { "self", "map", "x", "y", "delay", "fade", "hold", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, map = "string", x = "int", y = "int", delay = "float", fade = "float", hold = "float" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
         rememberPositions = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },

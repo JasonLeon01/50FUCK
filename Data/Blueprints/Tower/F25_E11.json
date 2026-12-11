@@ -1,0 +1,107 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "ID": "TitaniumBucket",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        256,
+        256
+      ]
+    ],
+    "defaultOrigin": [
+      128,
+      256
+    ],
+    "defaultTranslation": [
+      16,
+      32
+    ],
+    "profile": "F25_E11"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V180",
+              2
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V180",
+              2
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0
+    }
+  }
+}

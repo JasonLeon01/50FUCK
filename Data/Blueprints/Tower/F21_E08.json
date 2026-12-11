@@ -1,0 +1,300 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/matong.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        34
+      ]
+    ],
+    "defaultOrigin": [
+      16,
+      34
+    ],
+    "defaultTranslation": [
+      16,
+      32
+    ],
+    "profile": "F21_E08"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M019_E08_P1_10_NAME}",
+              "{M019_E08_P1_10}",
+              "E08"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowSelection",
+            "params": [
+              "",
+              [
+                "{M019_E08_P1_11_OPT0}",
+                "{M019_E08_P1_11_OPT1}"
+              ],
+              "E08",
+              true
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M019_E08_P1_13_NAME}",
+              "{M019_E08_P1_13}",
+              "E08"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "explode",
+            "params": [
+              "self",
+              1,
+              5
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/哈里路亚.wav",
+              80,
+              1.0
+            ],
+            "pos": [
+              1040,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              1.5,
+              false
+            ],
+            "pos": [
+              1560,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M019_E08_P1_19_NAME}",
+              "{M019_E08_P1_19}",
+              "E08"
+            ],
+            "pos": [
+              2080,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "playMusic",
+            "params": [
+              "self",
+              "/Game/Assets/Musics/NON-STOP NYAN CAT.mp3",
+              100,
+              1.0
+            ],
+            "pos": [
+              2600,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "startKeyTrial",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              3120,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "scatterTrialDoors",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              3640,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "S131",
+              1
+            ],
+            "pos": [
+              4160,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              true
+            ],
+            "pos": [
+              4680,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M019_E08_P1_42_NAME}",
+              "{M019_E08_P1_42}",
+              "E08"
+            ],
+            "pos": [
+              1040,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "explode",
+            "params": [
+              "self",
+              1,
+              5
+            ],
+            "pos": [
+              1560,
+              640
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 4,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 12,
+            "leftOutPin": 4,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

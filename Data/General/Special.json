@@ -87,6 +87,21 @@
       "name": "{S_RETALIATION}",
       "desc": "{S_RETALIATION_DESC}",
       "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "HalfDefense": {
+      "name": "{S_HALFDEFENSE}",
+      "desc": "{S_HALFDEFENSE_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "ArmorBreak": {
+      "name": "{S_ARMORBREAK}",
+      "desc": "{S_ARMORBREAK_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "Multiply": {
+      "name": "{S_MULTIPLY}",
+      "desc": "{S_MULTIPLY_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
     }
   }
 }

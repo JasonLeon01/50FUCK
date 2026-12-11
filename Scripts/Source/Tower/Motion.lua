@@ -1,3 +1,4 @@
+local EventGraphic = require("Source.Tower.EventGraphic")
 local Motion = {}
 local steps = {
     down = { 0, 1 },
@@ -179,6 +180,11 @@ function Motion.Update(actor, delta, contact)
     end
     if step or name == "jump" then
         local dx, dy = (step or {})[1] or cmd[2], (step or {})[2] or cmd[3]
+        if actor.page and actor.page.turnOnMove and (dx == 0 or dy == 0) then
+            local r = actor.page.rect
+            local row = dx < 0 and 1 or dx > 0 and 2 or dy < 0 and 3 or 0
+            actor.graphicRect = {r[1], row*r[4], r[3], r[4]}
+        end
         local target = sf.Vector2i.new(math.floor(pos.x + dx), math.floor(pos.y + dy))
         local size = map:getSize()
         if target.x < 0 or target.y < 0 or target.x >= size.x or target.y >= size.y then
@@ -202,18 +208,24 @@ function Motion.Update(actor, delta, contact)
         route.target = target
         route.jump = name == "jump"
         route.to = sf.Vector2f.new(route.from.x + dx * 32, route.from.y + dy * 32)
-        route.duration = route.jump and 0.45 or 128 / (40 * 2 ^ (actor.page and actor.page.speed or 3))
+        route.duration = route.jump and 0.45 or 128 / (40 * 2 ^ (route.speed or (actor.page and actor.page.speed) or 3))
         route.time = route.duration
+    elseif name == "speed" then
+        route.speed = cmd[2]
+    elseif name == "finalForm" then
+        EventGraphic.Apply(actor, "/Game/Assets/Characters/Tower/nima.png", { 0, 48, 32, 48 }, 0, 0)
     elseif name == "pause" then
         route.time = cmd[2] / 20
     elseif name == "through" or name == "solid" then
         route.through = name == "through"
         actor:setCollisionEnabled(not route.through and (not actor.page or actor.page.solid))
     elseif name == "opacity" then
-        actor:setMaterialParameter("opacity", cmd[2] / 255)
+        local graphic = actor.pageGraphic or actor
+        graphic:setMaterialParameter("opacity", cmd[2] / 255)
     else
         local r = actor.page and actor.page.rect or { 0, 0, 32, 32 }
-        actor:setTextureRect(sf.IntRect.new(r[1], math.floor(faces[name] * r[4]), r[3], r[4]))
+        local graphic = actor.pageGraphic or actor
+        graphic:setTextureRect(sf.IntRect.new(r[1], math.floor(faces[name] * r[4]), r[3], r[4]))
         route.time = 0.025
     end
 end

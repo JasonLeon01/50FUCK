@@ -60,6 +60,12 @@ def blueprint(n, e, map_tile):
         for page, original in zip(pages, e["pages"]):
             if original["move_speed"] != 3:
                 page["speed"] = original["move_speed"]
+            if (
+                n in FLOORS[21:]
+                and not original["direction_fix"]
+                and original["move_type"]
+            ):
+                page["turnOnMove"] = True
             move_type = original["move_type"]
             if move_type in (1, 2):
                 page.update(
@@ -100,6 +106,9 @@ def blueprint(n, e, map_tile):
         monster_id = 41
     elif (n, e["id"]) == (37, 39):
         monster_id = 18
+    elif (n, e["id"]) == (67, 6):
+        monster_id = 38
+        pages[0]["decoration"] = True
     enemy = ENEMIES.get(monster_id) if monster_id is not None else None
     assert monster_id is None or enemy
     parent = "TowerEnemy" if enemy else "TowerEvent"
@@ -116,6 +125,15 @@ def blueprint(n, e, map_tile):
                 if n == 26:
                     page["monster"] = 12
         attrs.update(ID=enemy, animatable=False)
+    if n in (19, 41) and e["id"] == 2:
+        parent = "TrialStair"
+        attrs.update(
+            stairDirection="Up",
+            material="Data/Materials/Global/Standard.json",
+            materialParameters={"lightBlock": 0.16},
+        )
+    if (n, e["id"]) == (45, 9):
+        attrs["material"] = "Data/Materials/TowerTargetFlash.json"
     graph = dict(nodeGraph={}, startNodes={})
     for i, p in enumerate(e["pages"], 1):
         if n == 2:
@@ -150,6 +168,11 @@ def blueprint(n, e, map_tile):
         attrs.update(tickable=False, animatable=False, texturePath="")
     elif base and base["texture"]:
         attrs.update(texturePath=base["texture"], defaultRect=[base["rect"]])
+        _, _, width, height = base["rect"]
+        if width > 32 or height > 32:
+            attrs.update(
+                defaultOrigin=[width // 2, height], defaultTranslation=[16, 32]
+            )
         if "hue" in base:
             attrs["materialParameters"] = dict(
                 hue=base["hue"], opacity=base["opacity"] / 255
@@ -168,7 +191,7 @@ def blueprint(n, e, map_tile):
     )
     sig = json.dumps([b, pages], sort_keys=True)
     if sig not in shared:
-        name = "Opening" if n == 2 else f"F{FLOORS.index(n):02}_E{e['id']:02}"
+        name = "Opening" if n == 2 else f"F{FLOOR_NUMBER[n]:02}_E{e['id']:02}"
         shared[sig] = name
         attrs["profile"] = name
         definitions[name] = pages
@@ -189,6 +212,8 @@ def generate(n, name):
 
         def tile(x, y):
             v = tiles[i * w * h + y * w + x]
+            if 96 <= v < 144 and n == 67:
+                return None
             assert not v or v >= 384
             return v - 384 if v else None
 
@@ -197,12 +222,24 @@ def generate(n, name):
             layerTileset="Tower",
             tiles=[[tile(x, y) for x in range(w)] + [None] * 4 for y in range(h)],
             actors=[],
-            autoTiles=[[None] * (w + 4) for _ in range(h)],
+            autoTiles=[
+                [
+                    "FinalLava"
+                    if n == 67 and 96 <= tiles[i * w * h + y * w + x] < 144
+                    else None
+                    for x in range(w)
+                ]
+                + [None] * 4
+                for y in range(h)
+            ],
         )
         actors[key] = []
     for eid, e in sorted(src["events"].items(), key=lambda x: int(x[0])):
         k = int(eid)
         tag = f"E{k:02}"
+        if n in SIDE_FLOORS and k in (1, 2):
+            assert all(c["code"] == 0 for p in e["pages"] for c in p["list"])
+            continue
         if n != 2 and k in (1, 2):
             if k == 1 and n == 1:
                 continue
@@ -229,15 +266,26 @@ def generate(n, name):
                     conditionOperator="==",
                     conditionValue=0,
                 )
+            if k == 1 and n == 19:
+                changes[tag] = dict(
+                    conditionVariable="S131", conditionOperator="==", conditionValue=0
+                )
+            if k == 2 and n == 42:
+                changes[tag] = dict(
+                    conditionVariable="V214", conditionOperator=">=", conditionValue=13
+                )
+            if k == 2 and n in (19, 41):
+                bp = blueprint(n, e, None)
             counts["stairs"] += 1
         elif (
             k in (3, 4, 5)
             or len(e["pages"]) == 1
-            and any(
-                c["code"] == 117 and c["parameters"] == [24]
-                for p in e["pages"]
-                for c in p["list"]
-            )
+            and [
+                (c["code"], c["parameters"])
+                for c in e["pages"][0]["list"]
+                if c["code"] not in (0, 108, 408)
+            ]
+            == [(117, [24]), (116, [])]
         ):
             continue
         else:
@@ -253,7 +301,7 @@ def generate(n, name):
     write(
         f"Data/Maps/{name}.json",
         dict(
-            mapName="{TOWER_OPEN}" if n == 2 else "{TOWER_%02d}" % FLOORS.index(n),
+            mapName="{TOWER_OPEN}" if n == 2 else "{TOWER_%02d}" % FLOOR_NUMBER[n],
             width=w + 4,
             height=h,
             layerOrder=list(layers),
@@ -261,8 +309,10 @@ def generate(n, name):
             ambientLight=[255, 255, 255, 255],
             actors=actors,
             bgm=(
-                "/Game/Assets/Musics/section2.mp3"
-                if FLOORS.index(n) >= 11
+                "/Game/Assets/Musics/section3.mp3"
+                if FLOOR_NUMBER[n] >= 21
+                else "/Game/Assets/Musics/section2.mp3"
+                if FLOOR_NUMBER[n] >= 11
                 else "/Game/Assets/Musics/section1.mp3"
             )
             if n not in (1, 2)
@@ -296,9 +346,14 @@ if __name__ == "__main__":
     generate(2, "Opening")
     for n, name in zip(FLOORS, keys):
         generate(n, name)
-    write("Data/Maps/_info.json", dict(order=["Opening", *keys]))
+    side_keys = []
+    for n, floor in SIDE_FLOORS.items():
+        name = f"Floor{floor:02}"
+        generate(n, name)
+        side_keys.append(name)
+    write("Data/Maps/_info.json", dict(order=["Opening", *keys, *side_keys]))
     (ROOT / "Scripts/Source/Configs/RegionDict.lua").write_text(
-        "return { Mota = " + lua(keys) + " }\n"
+        "return { Mota = " + lua(keys) + ", Finale = " + lua(side_keys) + " }\n"
     )
     (ROOT / "Scripts/Source/Configs/TowerPages.lua").write_text(
         "-- Generated by Tools/Migration/maps.py from map page conditions and sprite data.\nreturn {\n"

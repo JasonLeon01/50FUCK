@@ -409,6 +409,47 @@
       "special": {},
       "drops": {},
       "ANIMATION_KEY": "attack"
+    },
+    "SlimeKing": {
+      "name": "{MON_007}",
+      "desc": "",
+      "MAXHP": 360,
+      "ATK": 340,
+      "DEF": 220,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {
+        "Multiply": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "TitaniumBucket": {
+      "name": "{MON_035}",
+      "desc": "",
+      "MAXHP": 9000,
+      "ATK": 650,
+      "DEF": 620,
+      "GOLD": 2000,
+      "EXP": 0,
+      "special": {
+        "HalfDefense": "",
+        "ArmorBreak": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "FinalBucket": {
+      "name": "{MON_038}",
+      "desc": "",
+      "MAXHP": 50000,
+      "ATK": 1919,
+      "DEF": 810,
+      "GOLD": 500000,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
     }
   }
 }

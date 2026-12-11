@@ -90,6 +90,9 @@ function MotaBattleAbility.CalculateDamagePerRound(attacker, defender, attackSca
     attacker:getAbilitySystemComponent():handleGameplayEvent(GameplayEventData.new(
         attacker, defender, GameplayConstants.COMBAT_RESOLVE_DAMAGE_EVENT, payload
     ))
+    if attacker:getAbilitySystemComponent():hasMatchingGameplayTag(GameplayConstants.SPECIAL_PREFIX .. Special.HalfDefense) then
+        payload.defenderDEF = math.floor(payload.defenderDEF / 2)
+    end
     local hitCount = resolveHitCount(attacker, defender)
     local damage = math.max(0, payload.attackerATK - payload.defenderDEF) * hitCount
     local incomingPayload = { value = damage }
@@ -124,6 +127,9 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local counterRounds = calculateCounterRounds(enemy.attributes.MAXHP, attackDamage, battleRules.vampireHealing)
     if enemy.attributes.special.Retaliation then
         counterDamage = counterDamage + math.floor(player:getAttr("ATK") * 5)
+    end
+    if enemy.attributes.special.ArmorBreak then
+        battleRules.fixedDamage = battleRules.fixedDamage + 2 * math.floor(player:getAttr("DEF"))
     end
     local firstStrikeDamage = battleRules.firstStrike and counterDamage or 0
     local damage = counterRounds ~= nil

@@ -7,6 +7,7 @@
 ---@field texture   string
 ---@field interactionOnly boolean?
 ---@field rect      integer[]?
+---@field turnOnMove boolean?
 ---@field solid     boolean
 ---@field animated  boolean
 ---@field trigger   string
@@ -20,6 +21,9 @@
 ---@class Source.Tower.Actions
 ---@field localPrefix               string
 ---@field page                      Source.Tower.Page?
+---@field erased boolean?
+---@field graphicRect integer[]?
+---@field pageGraphic Engine.Actor?
 ---@field profile                   string
 ---@field sequenceStart             number?
 ---@field executing                 boolean?
@@ -29,6 +33,7 @@
 ---@field attributes                Source.Configs.GeneralDataTypes.EnemyAttributeSet
 ---@field getMap                    fun(self: Source.Tower.Actions): GameMap
 ---@field getPosition               fun(self: Source.Tower.Actions): sf.Vector2f
+---@field getMapCell fun(self: Source.Tower.Actions): sf.Vector2i
 ---@field getMapPosition            fun(self: Source.Tower.Actions): sf.Vector2i
 ---@field getAbilitySystemComponent fun(self: Source.Tower.Actions): GlobalCore.AbilitySystemComponent
 local Actions = {}

@@ -1,7 +1,7 @@
 local Engine = require("Engine")
-local GlobalCore = require("GlobalCore")
 local Pages = require("Source.Configs.TowerPages")
 local Actions = require("Source.Tower.Actions")
+local EventGraphic = require("Source.Tower.EventGraphic")
 local Motion = require("Source.Tower.Motion")
 local Wave = require("Source.Tower.Wave")
 local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
@@ -52,11 +52,7 @@ local function refresh(actor)
     if not visible or page.interactionOnly then
         return
     end
-    local texture = page.texture ~= "" and page.texture or "/Game/Assets/Characters/Tower/Trigger.png"
-    actor:setTexture(GlobalCore.TextureManager.load(texture), false)
-    actor:setTextureRect(sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4]))
-    actor:setMaterialParameter("hue", page.hue or 0)
-    actor:setMaterialParameter("opacity", page.opacity / 255)
+    EventGraphic.Apply(actor, page.texture, page.rect, page.hue, page.opacity)
     if page.charge then
         actor.speed = 10 * 2 ^ page.speed
         Wave.Join(actor)
@@ -104,6 +100,11 @@ function Events.AfterTick(scene)
     scene.towerMoveLock = nil
     scene.player:setForbiddenMoving(lock.forbidden)
     scene.player:setMoveEnabled(lock.enabled)
+    local stair = scene.towerAscent
+    if stair then
+        scene.towerAscent = nil
+        require("Source.MapActors.Teleporter").goUpstairs(stair)
+    end
 end
 
 local function begin(actor)
@@ -140,6 +141,8 @@ local function begin(actor)
     end)
 end
 
+Events.Begin = begin
+
 local function contact(actor, others)
     local page = actor.page
     if page and (page.trigger == "touch" or page.trigger == "contact")
@@ -173,15 +176,17 @@ function Events.Install(definition, base)
     end
     function definition:onTick(delta)
         refresh(self)
+        EventGraphic.UpdateFlash(self, delta)
         local page = self.page
         if not page then
             return
         end
         if page.animated and not self.route then
             self.frameClock = self.frameClock + delta
-            local r = page.rect
+            local r = self.graphicRect or page.rect
             local x = (math.floor(self.frameClock * 6) * r[3] + r[1]) % (4 * r[3])
-            self:setTextureRect(sf.IntRect.new(math.floor(x), r[2], r[3], r[4]))
+            local graphic = self.pageGraphic or self
+            graphic:setTextureRect(sf.IntRect.new(math.floor(x), r[2], r[3], r[4]))
         end
         if not page.charge or self.route then
             Motion.Update(self, delta, begin)

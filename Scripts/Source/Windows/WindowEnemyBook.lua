@@ -71,9 +71,8 @@ function Controller:refreshEnemies(gameMap)
             if Class.isInstance(actor, Enemy) and not actor:isDestroyed()
                 and actor:isVisibleInHierarchy() and gameMap:isActorVisibleOnMap(actor)
                 and (not actor.page or (actor.page.texture ~= "" and not actor.page.decoration)) then
-                ---@cast actor Source.MapActors.Enemy
                 local enemyID = actor.ID
-                local visual = Render.CaptureActorVisual(actor)
+                local visual = Render.CaptureActorVisual(actor.pageGraphic or actor)
                 local signature = Render.GetActorVisualSignature(enemyID, visual)
                 if not seen[signature] then
                     seen[signature] = true

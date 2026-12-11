@@ -149,6 +149,19 @@ def convert(idx):
         )
         tracks[sound_track][-1]["originalDuration"] = duration
     tags = [dict(tag="dmg", time=0.1)] if idx == 1 else []
+    if idx == 46:
+        for cue in data["timings"]:
+            if cue["flash_scope"] == 1:
+                assert all(
+                    cue["flash_color"][k] == 255
+                    for k in ("red", "green", "blue", "alpha")
+                )
+                tags.append(
+                    dict(
+                        tag=f"RMTargetFlash:{cue['flash_duration']}",
+                        time=cue["frame"] / XP_FPS,
+                    )
+                )
     if additive:
         tags.append(dict(tag="RMAdd:" + name, time=0))
     write(
@@ -166,5 +179,5 @@ def convert(idx):
 
 
 if __name__ == "__main__":
-    for i in (1, 3, 5, 6, 7, 8, 9, 11):
+    for i in (1, 3, 5, 6, 7, 8, 9, 11, 46, 47):
         convert(i)

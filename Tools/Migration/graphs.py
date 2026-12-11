@@ -39,11 +39,21 @@ class Flow:
         return dict(nodes=self.nodes, links=self.links)
 
 
-def route(commands):
+def route(commands, *, extended=False):
     out = []
     for x in commands:
         c = x["code"]
         a = x["parameters"]
+        if extended and c == 30:
+            # Autonomous frequency is reloaded with the new page; forced routes run continuously.
+            continue
+        if extended and c == 29:
+            out.append("speed:" + str(a[0]))
+            continue
+        if c == 41:
+            assert a == ["nima", 0, 4, 0]
+            out.append("finalForm")
+            continue
         if c in (0, 35, 36, 29):
             continue
         label = {
@@ -76,11 +86,34 @@ def script(add, s):
     if s.startswith("c4("):
         args = list(map(int, re.findall(r"\d+", s[3:])))
         add("explode", args[0], args[1] if len(args) > 1 else 6)
+    elif s.startswith("@addhp = $game_variables[215]"):
+        add("restoreTrialHP")
     elif s.startswith("@addhp"):
         amount = int(re.search(r"@addhp\s*=\s*(-?\d+)", s)[1])
-        add("changeStat", "HP", -amount)
+        if amount == 1145141919810:
+            add("nuclearDamage")
+        else:
+            add("changeStat", "HP", -amount)
     elif s.startswith("do_boom_event"):
-        add("copyAround", 0, 2)
+        match = re.fullmatch(r"do_boom_event\((@event_id|\d+), (\d+)\)", s)
+        add(
+            "copyAround", 0 if match[1] == "@event_id" else int(match[1]), int(match[2])
+        )
+    elif s.startswith("$game_variables[213] = []"):
+        add("startKeyTrial")
+    elif s.startswith("for i in 1..3") and "$game_variables[213]" in s:
+        add("restoreTrialKeys")
+    elif s.startswith("for eid in 10..12"):
+        add("scatterTrialDoors")
+    elif s == "randmove(@event_id)":
+        add("relocateDoor")
+    elif s.startswith('$game_map.events[10].event.name="暗墙"'):
+        # Both target actors already have this name and their breakable attribute.
+        pass
+    elif s.startswith('$game_map.events[6].event.name="怪物038b"'):
+        pass  # 50F E06 uses its combat blueprint on the transformed page.
+    elif s.rstrip().endswith('"怪物007"'):
+        add("changeMonster", 0, ENEMIES[7])
     elif s.startswith("@a = $game_variables[18]"):
         add("readHighestFloor", "V172")
     elif s.startswith("event_jump_to_you"):
@@ -110,9 +143,17 @@ def script(add, s):
     elif (
         "$game_map.events[@event_id" in s
         and ".event.name=" in s
-        and any(name in s for name in ('"暗墙"', '"黄门"', '"蓝门"'))
+        and any(name in s for name in ('"暗墙"', '"黄门"', '"蓝门"', '"红门"'))
     ):
-        key = "KEY_Y" if '"黄门"' in s else "KEY_B" if '"蓝门"' in s else ""
+        key = (
+            "KEY_Y"
+            if '"黄门"' in s
+            else "KEY_B"
+            if '"蓝门"' in s
+            else "KEY_R"
+            if '"红门"' in s
+            else ""
+        )
         add("setGateKey", key)
     elif s.startswith("if $game_party"):
         add("checkDefeat")
@@ -154,7 +195,10 @@ SPEAKERS = {
     (26, 38): 30,  # disguised captain
     (31, 34): 30,  # captain's ambush
     (31, 53): 52,  # thief after the battle
-    (31, 57): 30,  # captain's second encounter
+    (31, 57): 30,
+    (19, 2): 8,
+    (41, 2): 7,
+    (44, 12): 11,  # captain's second encounter
 }
 
 
@@ -162,8 +206,10 @@ def speaker_tag(map_id, event_id, speaker):
     if not speaker:
         return ""
     # The protagonist and the ruler have deliberately different spellings.
-    if speaker == "盐铁桶子":
+    if speaker in ("盐铁桶子", "勇士"):
         return "PLAYER"
+    if (map_id, event_id) == (45, 11) and speaker == "公主":
+        return "E09"
     # Off-screen voices use their own source event as the sound origin.
     return f"E{SPEAKERS.get((map_id, event_id), event_id):02}"
 
@@ -177,13 +223,28 @@ def compile_page(n, e, pid, p):
     pending = {}
     stack = []
     sequence_frames = 0
+    skip_until = -1
     for i, c in enumerate(cmds):
+        if i <= skip_until:
+            continue
         code = c["code"]
         a = c["parameters"]
         key = prefix(n, e["id"], pid, i)
         if code in (411, 412) and not stack:
             continue
         if code in (0, 108, 408, 401, 509, 655, 104, 115):
+            continue
+        if (n, e["id"], code) == (43, 13, 112):
+            end = next(j for j in range(i + 1, len(cmds)) if cmds[j]["code"] == 413)
+            body = [c for c in cmds[i + 1 : end] if c["code"] != 0]
+            assert [c["code"] for c in body] == [122, 106, 117, 111, 113, 412]
+            assert body[0]["parameters"] == [2, 2, 1, 0, 1] and body[2][
+                "parameters"
+            ] == [25]
+            condition = body[3]["parameters"]
+            assert condition[:3] == [1, 2, 0] and condition[4] == 1
+            add("ascendPassage", condition[3], body[1]["parameters"][0] / 20)
+            skip_until = end
             continue
         if code == 101:
             speaker = speaker_tag(n, e["id"], texts[i][0])
@@ -231,8 +292,11 @@ def compile_page(n, e, pid, p):
                 assert a == [6, -1, 4]
                 idx = add("testRequirement", "FacingLeft", 1)
             elif a[0] == 1:
-                assert a == [1, 136, 1, 172, 1]
-                idx = add("testRequirement", "MerchantPrice", 1)
+                if a == [1, 136, 1, 172, 1]:
+                    idx = add("testRequirement", "MerchantPrice", 1)
+                else:
+                    assert a[1:3] == [136, 0] and a[4] == 1
+                    idx = add("testRequirement", "V136", a[3])
             else:
                 idx = add(
                     "testRequirement",
@@ -257,6 +321,12 @@ def compile_page(n, e, pid, p):
         elif code == 122:
             if a == [172, 172, 3, 0, 20]:
                 add("multiplyFlag", "V172", 20)
+                continue
+            if a == [215, 215, 0, 4, 1, 2]:
+                add("saveTrialHP")
+                continue
+            if a == [136, 136, 0, 3, 1]:
+                add("readYellowKeys")
                 continue
             if a == [136, 136, 0, 7, 2]:
                 add("readGold", "V136")
@@ -292,8 +362,13 @@ def compile_page(n, e, pid, p):
                 if n in FLOORS[11:]:
                     # The original uses inclusive ranges for red bottles/gems
                     # and exclusive ranges for blue ones. At 20F blue reuses V136.
-                    if n != FLOORS[20] or (stat == "ATK" or stat == "HP" and val == 50):
-                        add("setFlag", "V136", 2)
+                    if (
+                        FLOOR_NUMBER[n] % 10
+                        or stat == "ATK"
+                        or stat == "HP"
+                        and val == 50
+                    ):
+                        add("setFlag", "V136", (FLOOR_NUMBER[n] + 9) // 10)
                     add("collectScaledStat", stat, val)
                 else:
                     add("collectStat", stat, val)
@@ -307,6 +382,14 @@ def compile_page(n, e, pid, p):
                         "蛋门": "EggKey",
                     }.get(e["name"], ""),
                 )
+            elif common == 7:
+                assert n in (19, 41) and e["id"] == 2
+                add("queueAscent")
+            elif common == 34:
+                damage = int(re.fullmatch(r"齿轮(\d+)", e["name"])[1])
+                add("changeStat", "HP", -damage)
+                add("playSound", "/Game/Assets/Sounds/attack.wav", 80, 1.0)
+                add("checkDefeat")
             elif common == 5:
                 add("GlobalFunctions.Scene.AddTimer", 0.05, False)
             elif common == 24:
@@ -335,7 +418,28 @@ def compile_page(n, e, pid, p):
         elif code == 116:
             add("eraseUntilExit")
         elif code == 201:
-            add("transfer", "Floor02", a[2], a[3])
+            destination = f"Floor{FLOOR_NUMBER[a[1]]:02}"
+            if (n, e["id"]) == (43, 13):
+                # The source interpreter loses its event ID on map change. Finish
+                # the switch and fade on the destination scene without a self switch.
+                tail = [cmd for cmd in cmds[i + 1 :] if cmd["code"]]
+                assert [cmd["code"] for cmd in tail] == [121, 106, 223, 106, 123]
+                assert tail[0]["parameters"] == [22, 22, 0] and tail[-1][
+                    "parameters"
+                ] == ["A", 0]
+                tone, duration = tail[2]["parameters"]
+                assert not any(tone[k] for k in ("red", "green", "blue", "gray"))
+                add(
+                    "transferPassage",
+                    destination,
+                    a[2],
+                    a[3],
+                    tail[1]["parameters"][0] / 20,
+                    duration / 20,
+                    tail[3]["parameters"][0] / 20,
+                )
+                break
+            add("transfer", destination, a[2], a[3])
             # The destination scene restores its own lighting after the prison transfer.
             if n == 24:
                 break
@@ -344,7 +448,13 @@ def compile_page(n, e, pid, p):
         elif code == 207:
             add("playEffect", a[0], a[1])
         elif code == 209:
-            add("startRoute", a[0], route(a[1]["list"]))
+            add(
+                "startRoute",
+                a[0],
+                route(
+                    a[1]["list"], extended=n in FLOOR_NUMBER and FLOOR_NUMBER[n] >= 21
+                ),
+            )
         elif code == 210:
             add("waitForRoutes")
         elif code == 223:
@@ -356,7 +466,9 @@ def compile_page(n, e, pid, p):
         elif code == 241:
             add(
                 "playMusic",
-                "/Game/Assets/Musics/" + a[0]["name"] + ".mp3",
+                "/Game/Assets/Musics/"
+                + a[0]["name"]
+                + (".ogg" if a[0]["name"] == "关羽之歌" else ".mp3"),
                 a[0]["volume"],
                 a[0]["pitch"] / 100,
             )
@@ -377,7 +489,11 @@ def compile_page(n, e, pid, p):
                 if x["code"] != 655:
                     break
                 lines.append(x["parameters"][0])
-            script(add, "\n".join(lines))
+            if n == 45 and lines == ["DynamicEventManager.copy(9, 50)"]:
+                template = source_map(n)["events"]["9"]
+                add("spawnCopies", 9, 50, template["x"], template["y"])
+            else:
+                script(add, "\n".join(lines))
         else:
             raise ValueError((n, e["id"], code, a))
     assert not stack

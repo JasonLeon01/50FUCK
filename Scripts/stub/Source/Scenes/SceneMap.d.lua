@@ -1,6 +1,14 @@
 ---@meta Source.Scenes.SceneMap
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
+---@field towerAscent          Source.MapActors.Teleporter.Teleporter?
+---@field towerElapsed         number
+---@field towerOwner           Engine.Actor?
+---@field towerOpening         boolean
+---@field towerCountdown       number?
+---@field towerDefeat          boolean?
+---@field towerMoveLock        { enabled:boolean, forbidden:boolean, releasing:boolean }?
+---@field towerTransfer        table?
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
 ---@field private _gameOverRequest                  { player: Source.MapActors.Player.Player, gameMap: GameMap } | nil
 ---@field protected _maps                           Source.Mota.MapSession

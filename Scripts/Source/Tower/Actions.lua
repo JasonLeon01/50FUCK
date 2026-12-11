@@ -70,6 +70,8 @@ function Actions:testRequirement(test, amount)
         return instance(self):getVariable(test) == amount
     elseif test == "FacingLeft" then
         return player.direction == Engine.Direction.LEFT
+    elseif test == "V136" then
+        return instance(self):getVariable(test) >= amount
     elseif test == "MerchantPrice" then
         return instance(self):getVariable("V136") >= instance(self):getVariable("V172")
     end
@@ -101,7 +103,7 @@ function Actions:giveItem(item, count)
     local player = sceneOf(self):getPlayer()
     if count < 0 then
         player:removeItem(item, math.min(-count, player:getItemCount(item)))
-    else
+    elseif count > 0 then
         player:addItem(item, count)
     end
 end
@@ -208,12 +210,14 @@ function Actions:openGate(key)
 end
 
 function Actions:fight()
+    ---@cast self Source.MapActors.TowerEnemy
+    if self.ID == "SlimeKing" then self:copyAround(0, 2) end
     local player = sceneOf(self):getPlayer()
     local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, { commit = false })
     local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event))
     local scene = sceneOf(self)
     local attack = player:playAttackAnimationAt(scene, self:getPosition())
-    self:getMap():addDamageText(tostring(result.data.damage), player:getPosition(), player)
+    scene:getGameMap():addDamageText(tostring(result.data.damage), player:getPosition(), player)
     if result.code ~= BattleResultCode.WIN then
         player:setAttr("HP", 0)
         self:defeat()
@@ -237,7 +241,9 @@ function Actions:playEffect(event, animation)
     local Data = require("Global.Data")
 
     local key = animation == 1 and "attack" or string.format("Tower%02d", animation)
-    local clip = GlobalCore.Animation.new(Data.GetAnimation(key), true)
+    local data = Data.GetAnimation(key)
+    require("Source.Tower.EventGraphic").StartFlashes(actor, data.timeTags or {})
+    local clip = GlobalCore.Animation.new(data, true)
     local pos = actor:getPosition()
     local offset = animation == 7 and 0 or (animation == 11 or animation == 3) and 32 or 16
     clip:setPosition(animation == 9 and sf.Vector2f.new(384, 240) or sf.Vector2f.new(pos.x + 16, pos.y + offset))
@@ -358,6 +364,8 @@ function Actions:changeMonster(event, id)
     local data = Data.GetGeneralEnemyData(id)
     instance(self):setVariable(actor.localPrefix .. "Monster", id)
     actor.ID = id
+    actor.attributes.name = data.name
+    actor.attributes.special = deepcopy(data.special)
     for _, key in ipairs({ "MAXHP", "ATK", "DEF", "GOLD", "EXP" }) do
         actor:setAttr(key, data[key])
     end
@@ -437,6 +445,94 @@ local function copyCells(self, event, x1, y1, x2, y2, walls)
             end
         end
     end
+end
+
+local trialKeys = { "KEY_Y", "KEY_B", "KEY_R" }
+
+function Actions:startKeyTrial()
+    local player = sceneOf(self):getPlayer()
+    local counts = {}
+    for i, key in ipairs(trialKeys) do
+        counts[i] = player:getItemCount(key)
+        self:giveItem(key, -counts[i])
+        self:giveItem(key, 9)
+    end
+    self:setFlag("V213", counts)
+end
+
+function Actions:restoreTrialKeys()
+    local counts = instance(self):getVariable("V213")
+    if type(counts) == "table" then
+        for i, key in ipairs(trialKeys) do
+            self:giveItem(key, -sceneOf(self):getPlayer():getItemCount(key))
+            self:giveItem(key, counts[i])
+        end
+    end
+end
+
+function Actions:saveTrialHP()
+    self:setFlag("V215", sceneOf(self):getPlayer().attributes.HP)
+end
+
+function Actions:restoreTrialHP()
+    sceneOf(self):getPlayer():setAttr("HP", instance(self):getVariable("V215"))
+end
+
+function Actions:readYellowKeys()
+    self:setFlag("V136", sceneOf(self):getPlayer():getItemCount("KEY_Y"))
+end
+
+local function randomPassableCells(map, left, top, right, bottom)
+    local cells = {}
+    for x = left, right do
+        for y = top, bottom do
+            local pos = sf.Vector2i.new(x,y)
+            if terrainPassable(map,pos) then cells[#cells+1] = pos end
+        end
+    end
+    return cells
+end
+
+function Actions:scatterTrialDoors()
+    local cells = randomPassableCells(self:getMap(), 0, 0, 19, 14)
+    for event = 10, 12 do
+        for _ = 1, 7 do
+            -- Spawn records keep the template origin; the random relocation is temporary.
+            local clone = assert(self:spawnCopies(event, 1, -1, -1))
+            Motion.Land(clone, cells[math.random(#cells)])
+        end
+    end
+end
+
+function Actions:relocateDoor()
+    local cells = randomPassableCells(self:getMap(), 7, 2, 17, 12)
+    local p = assert(cells[math.random(#cells)])
+    self:placeActor(0, p.x, p.y)
+end
+
+function Actions:ascendPassage(targetFloor, interval)
+    local scene = sceneOf(self)
+    local inst = instance(self)
+    local op = Engine.AsyncOperation.new()
+    local function climb()
+        local floor = inst:getVariable("V2") + 1
+        inst:setVariable("V2", floor)
+        scene:addTimer(interval, function ()
+            inst:setVariable("V131", (inst:getVariable("V131") or 0) + 1)
+            scene:refreshTowerHUD()
+            if floor < targetFloor then
+                climb()
+            else
+                op:complete(true)
+            end
+        end)
+    end
+    climb()
+    return op
+end
+
+function Actions:transferPassage(map, x, y, delay, fade, hold)
+    sceneOf(self).towerTransfer = { map, x, y, { delay = delay, fade = fade, hold = hold } }
 end
 
 function Actions:copyAround(event, radius)

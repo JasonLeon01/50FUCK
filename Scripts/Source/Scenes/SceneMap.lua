@@ -338,6 +338,10 @@ function Scene:showEnemyBook()
     return self._windows:showEnemyBook()
 end
 
+function Scene:refreshTowerHUD()
+    self._playerHUD:refresh()
+end
+
 function Scene:showFloorTeleporter()
     return self._windows:showFloorTeleporter()
 end

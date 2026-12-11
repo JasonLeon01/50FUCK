@@ -54,6 +54,8 @@ def extract():
         S_RETALIATION=xp("Skills")[15]["name"].split(":")[0],
         S_RETALIATION_DESC=xp("Skills")[15]["description"],
         TOWER_DEFEAT="结局一：失败\n勇士被击败了\n您的分数为{Score}",
+        TOWER_VICTORY="结局三：胜利\n在一千零一夜后，勇士成功战♂胜了魔王。\n您的分数为{Score}",
+        TOWER_FLY_DISABLED="当前楼层不支持此功能！",
         TOWER_ONE="1",
         TOWER_SHOP="商店",
         TOWER_PRICE="花{ShopPrice}枚金币，您可以：",
@@ -70,7 +72,7 @@ def extract():
         TOWER_NEXT="下一页对话",
         TOWER_NO_GOLD="您的金币不足{ShopPrice}枚,无法交易！",
     )
-    for i in range(len(FLOORS)):
+    for i in FLOOR_NUMBER.values():
         ui[f"TOWER_{i:02}"] = f"魔塔 第 {i} 层"
     for i in ITEMS:
         data = xp("Items")[i]
@@ -83,10 +85,13 @@ def extract():
         S_HARD="饭桶",
         S_HARD_DESC=xp("Skills")[4]["description"],
     )
+    for i, key in ((7, "HalfDefense"), (10, "ArmorBreak"), (18, "Multiply")):
+        ui["S_" + key.upper()] = xp("Skills")[i]["name"].split(":")[0]
+        ui["S_" + key.upper() + "_DESC"] = xp("Skills")[i]["description"]
     story = {}
     switches = set()
     variables = set()
-    for n in [2, *FLOORS]:
+    for n in [2, *FLOOR_NUMBER]:
         for e in sorted(source_map(n)["events"].values(), key=lambda e: e["id"]):
             for page, p in enumerate(e["pages"], 1):
                 for i, entry in messages(p["list"]):

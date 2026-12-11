@@ -32,6 +32,16 @@ methods = {
     "changeMonster": "event:int id:string",
     "refreshDamage": "",
     "openShop": "",
+    "queueAscent": "",
+    "startKeyTrial": "",
+    "restoreTrialKeys": "",
+    "saveTrialHP": "",
+    "restoreTrialHP": "",
+    "readYellowKeys": "",
+    "scatterTrialDoors": "",
+    "relocateDoor": "",
+    "ascendPassage": "targetFloor:int interval:float",
+    "transferPassage": "map:string x:int y:int delay:float fade:float hold:float",
     "rememberPositions": "",
     "fillWalls": "event:int",
     "copyAround": "event:int radius:int",
@@ -51,6 +61,7 @@ methods = {
     "testRequirement": "test:string amount:int",
 }
 latent = {
+    "ascendPassage",
     "waitUntilFrame",
     "fight",
     "lightning",
@@ -59,7 +70,11 @@ latent = {
     "openShop",
     "collectItem",
 }
-for name, base in [("TowerEvent", "ConditionalActor"), ("TowerEnemy", "Enemy")]:
+for name, base in [
+    ("TowerEvent", "ConditionalActor"),
+    ("TowerEnemy", "Enemy"),
+    ("TrialStair", "Teleporter"),
+]:
     path = "Source.MapActors." + name
     lines = [
         "local _METADATA = {",
@@ -69,12 +84,22 @@ for name, base in [("TowerEvent", "ConditionalActor"), ("TowerEnemy", "Enemy")]:
         f'        bases = {{ {{ "Source.MapActors.{base}", "{base}" }} }},',
         '        profile = { type = "string", default = "" },',
     ]
-    for i in range(1, 9):
+    for i in range(1, 3 if name == "TrialStair" else 9):
         lines.append(
             '        onPage%d = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },'
             % i
         )
     for fn, args in methods.items():
+        if fn == "queueAscent" and name != "TrialStair":
+            continue
+        if name == "TrialStair" and fn not in {
+            "setFlag",
+            "setLocal",
+            "restoreTrialKeys",
+            "restoreTrialHP",
+            "queueAscent",
+        }:
+            continue
         params = [s.split(":") for s in args.split()]
         names = ", ".join('"' + k + '"' for k in ["self", *[k for k, v in params]])
         types = ", ".join(

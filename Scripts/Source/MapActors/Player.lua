@@ -399,6 +399,8 @@ function Player:activateItem(itemID)
                 ---@cast actor Source.MapActors.TowerEvent
                 if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapCell() == cell then
                     actor:setLocal("A", true)
+                    actor:eraseUntilExit()
+                    scene:recordDestroyedActor(actor)
                     used = true
                 end
                 ::nextActor::

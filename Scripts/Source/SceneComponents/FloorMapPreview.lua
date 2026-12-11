@@ -4,6 +4,7 @@ local RegionTerrain = require("Global.GameMap.RegionTerrain")
 local Data = require("Global.Data")
 local ActorVisibility = require("Source.Utils.ActorVisibility")
 
+local EventGraphic = require("Source.Tower.EventGraphic")
 local FloorMapPreview = {}
 
 local function drawLayerEffects(_layerName, _target, _states) end
@@ -68,6 +69,12 @@ function FloorMapPreview:_addRecord(classPath, tag, layer, position, changes, de
         appearance.materialParameters = copy(appearance.materialParameters)
         appearance.materialParameters.hue = page.hue or 0
         appearance.materialParameters.opacity = page.opacity / 255
+        if page.rect[3] > 32 or page.rect[4] > 32 then
+            appearance.translation, appearance.origin = EventGraphic.Anchor(page.rect)
+        else
+            appearance.translation = sf.Vector2f.new(0, 0)
+            appearance.origin = sf.Vector2f.new(0, 0)
+        end
         appearance.rect = sf.IntRect.new(page.rect[1], page.rect[2], page.rect[3], page.rect[4])
     end
     local restored = positions[tag] or position

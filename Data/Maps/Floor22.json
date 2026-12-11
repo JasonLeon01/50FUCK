@@ -1,0 +1,3475 @@
+{
+  "mapName": "{TOWER_22}",
+  "width": 24,
+  "height": 15,
+  "layerOrder": [
+    "floor",
+    "default",
+    "upper"
+  ],
+  "layers": {
+    "floor": {
+      "layerName": "floor",
+      "layerTileset": "Tower",
+      "tiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "actors": [],
+      "autoTiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "default": {
+      "layerName": "default",
+      "layerTileset": "Tower",
+      "tiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "actors": [],
+      "autoTiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "upper": {
+      "layerName": "upper",
+      "layerTileset": "Tower",
+      "tiles": [
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          null,
+          null,
+          null,
+          null,
+          5,
+          null,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          null,
+          6,
+          6,
+          null,
+          6,
+          null,
+          6,
+          6,
+          6,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          6,
+          6,
+          6,
+          6,
+          null,
+          6,
+          6,
+          5,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          6,
+          null,
+          6,
+          null,
+          null,
+          6,
+          null,
+          6,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          null,
+          6,
+          6,
+          6,
+          6,
+          6,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          null,
+          null,
+          null,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          6,
+          null,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          6,
+          6,
+          null,
+          6,
+          6,
+          null,
+          6,
+          null,
+          6,
+          null,
+          5,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          6,
+          null,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          null,
+          null,
+          null,
+          6,
+          6,
+          null,
+          null,
+          6,
+          null,
+          null,
+          6,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          null,
+          6,
+          6,
+          6,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "actors": [],
+      "autoTiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "ambientLight": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "actors": {
+    "floor": [],
+    "default": [
+      {
+        "tag": "E01",
+        "bp": "Data.Blueprints.Teleportations.BP_Downstair",
+        "position": [
+          12,
+          12
+        ]
+      },
+      {
+        "tag": "E02",
+        "bp": "Data.Blueprints.Tower.F22_E02",
+        "position": [
+          7,
+          2
+        ]
+      },
+      {
+        "tag": "E09",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          11
+        ]
+      },
+      {
+        "tag": "E10",
+        "bp": "Data.Blueprints.Tower.F22_E10",
+        "position": [
+          12,
+          11
+        ]
+      },
+      {
+        "tag": "E11",
+        "bp": "Data.Blueprints.Tower.F22_E10",
+        "position": [
+          13,
+          11
+        ]
+      },
+      {
+        "tag": "E12",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          10
+        ]
+      },
+      {
+        "tag": "E13",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          9
+        ]
+      },
+      {
+        "tag": "E14",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          15,
+          9
+        ]
+      },
+      {
+        "tag": "E15",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          9
+        ]
+      },
+      {
+        "tag": "E16",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          10
+        ]
+      },
+      {
+        "tag": "E17",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          16,
+          11
+        ]
+      },
+      {
+        "tag": "E18",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          12
+        ]
+      },
+      {
+        "tag": "E19",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          15,
+          12
+        ]
+      },
+      {
+        "tag": "E20",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          15,
+          13
+        ]
+      },
+      {
+        "tag": "E21",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          18,
+          11
+        ]
+      },
+      {
+        "tag": "E22",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          18,
+          10
+        ]
+      },
+      {
+        "tag": "E23",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          18,
+          9
+        ]
+      },
+      {
+        "tag": "E24",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          18,
+          7
+        ]
+      },
+      {
+        "tag": "E25",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          17,
+          7
+        ]
+      },
+      {
+        "tag": "E26",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          17,
+          6
+        ]
+      },
+      {
+        "tag": "E27",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          17,
+          5
+        ]
+      },
+      {
+        "tag": "E28",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          5
+        ]
+      },
+      {
+        "tag": "E29",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          4
+        ]
+      },
+      {
+        "tag": "E30",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          3
+        ]
+      },
+      {
+        "tag": "E31",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          16,
+          2
+        ]
+      },
+      {
+        "tag": "E32",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          17,
+          2
+        ]
+      },
+      {
+        "tag": "E33",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          18,
+          2
+        ]
+      },
+      {
+        "tag": "E34",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          1
+        ]
+      },
+      {
+        "tag": "E35",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          2
+        ]
+      },
+      {
+        "tag": "E36",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          13,
+          2
+        ]
+      },
+      {
+        "tag": "E37",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          12,
+          2
+        ]
+      },
+      {
+        "tag": "E38",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          12,
+          1
+        ]
+      },
+      {
+        "tag": "E39",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          1
+        ]
+      },
+      {
+        "tag": "E40",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          2
+        ]
+      },
+      {
+        "tag": "E41",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          8,
+          4
+        ]
+      },
+      {
+        "tag": "E42",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          3
+        ]
+      },
+      {
+        "tag": "E43",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          4
+        ]
+      },
+      {
+        "tag": "E44",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          6,
+          4
+        ]
+      },
+      {
+        "tag": "E45",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          4
+        ]
+      },
+      {
+        "tag": "E46",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          5,
+          4
+        ]
+      },
+      {
+        "tag": "E47",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          5,
+          5
+        ]
+      },
+      {
+        "tag": "E48",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          5,
+          6
+        ]
+      },
+      {
+        "tag": "E49",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          6,
+          6
+        ]
+      },
+      {
+        "tag": "E50",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          6
+        ]
+      },
+      {
+        "tag": "E51",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          2
+        ]
+      },
+      {
+        "tag": "E52",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          3
+        ]
+      },
+      {
+        "tag": "E53",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          11,
+          4
+        ]
+      },
+      {
+        "tag": "E54",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          5
+        ]
+      },
+      {
+        "tag": "E55",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          6
+        ]
+      },
+      {
+        "tag": "E56",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          10,
+          7
+        ]
+      },
+      {
+        "tag": "E57",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          7
+        ]
+      },
+      {
+        "tag": "E58",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          6
+        ]
+      },
+      {
+        "tag": "E59",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          7
+        ]
+      },
+      {
+        "tag": "E60",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          13,
+          4
+        ]
+      },
+      {
+        "tag": "E61",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          4
+        ]
+      },
+      {
+        "tag": "E62",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          13,
+          6
+        ]
+      },
+      {
+        "tag": "E63",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          13,
+          7
+        ]
+      },
+      {
+        "tag": "E64",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          13,
+          5
+        ]
+      },
+      {
+        "tag": "E65",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          14,
+          7
+        ]
+      },
+      {
+        "tag": "E66",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          15,
+          7
+        ]
+      },
+      {
+        "tag": "E67",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          15,
+          6
+        ]
+      },
+      {
+        "tag": "E68",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          15,
+          5
+        ]
+      },
+      {
+        "tag": "E69",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          12,
+          9
+        ]
+      },
+      {
+        "tag": "E70",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          9
+        ]
+      },
+      {
+        "tag": "E71",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          10,
+          9
+        ]
+      },
+      {
+        "tag": "E72",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          9
+        ]
+      },
+      {
+        "tag": "E73",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          10,
+          8
+        ]
+      },
+      {
+        "tag": "E74",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          10
+        ]
+      },
+      {
+        "tag": "E75",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          11,
+          11
+        ]
+      },
+      {
+        "tag": "E76",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          10,
+          11
+        ]
+      },
+      {
+        "tag": "E77",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          9,
+          11
+        ]
+      },
+      {
+        "tag": "E78",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          9,
+          12
+        ]
+      },
+      {
+        "tag": "E79",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          8,
+          12
+        ]
+      },
+      {
+        "tag": "E80",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          12
+        ]
+      },
+      {
+        "tag": "E81",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          11
+        ]
+      },
+      {
+        "tag": "E82",
+        "bp": "Data.Blueprints.Tower.F02_E28",
+        "position": [
+          7,
+          10
+        ]
+      },
+      {
+        "tag": "E83",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          9
+        ]
+      },
+      {
+        "tag": "E84",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          7,
+          8
+        ]
+      },
+      {
+        "tag": "E85",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          13,
+          14
+        ]
+      },
+      {
+        "tag": "E86",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          14,
+          14
+        ]
+      },
+      {
+        "tag": "E87",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          15,
+          14
+        ]
+      },
+      {
+        "tag": "E88",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          16,
+          14
+        ]
+      },
+      {
+        "tag": "E89",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          17,
+          14
+        ]
+      },
+      {
+        "tag": "E90",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          18,
+          14
+        ]
+      },
+      {
+        "tag": "E91",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          14
+        ]
+      },
+      {
+        "tag": "E92",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          13
+        ]
+      },
+      {
+        "tag": "E93",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          12
+        ]
+      },
+      {
+        "tag": "E94",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          11
+        ]
+      },
+      {
+        "tag": "E95",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          9
+        ]
+      },
+      {
+        "tag": "E96",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          8
+        ]
+      },
+      {
+        "tag": "E97",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          7
+        ]
+      },
+      {
+        "tag": "E98",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          6
+        ]
+      },
+      {
+        "tag": "E99",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          5
+        ]
+      },
+      {
+        "tag": "E100",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          4
+        ]
+      },
+      {
+        "tag": "E101",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          2
+        ]
+      },
+      {
+        "tag": "E102",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          1
+        ]
+      },
+      {
+        "tag": "E103",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          19,
+          0
+        ]
+      },
+      {
+        "tag": "E104",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          18,
+          0
+        ]
+      },
+      {
+        "tag": "E105",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          17,
+          0
+        ]
+      },
+      {
+        "tag": "E106",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          16,
+          0
+        ]
+      },
+      {
+        "tag": "E107",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          14,
+          0
+        ]
+      },
+      {
+        "tag": "E108",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          12,
+          0
+        ]
+      },
+      {
+        "tag": "E109",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          11,
+          0
+        ]
+      },
+      {
+        "tag": "E110",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          10,
+          0
+        ]
+      },
+      {
+        "tag": "E111",
+        "bp": "Data.Blueprints.Tower.F22_E46",
+        "position": [
+          9,
+          0
+        ]
+      },
+      {
+        "tag": "E134",
+        "bp": "Data.Blueprints.Tower.F22_E09",
+        "position": [
+          12,
+          5
+        ]
+      }
+    ],
+    "upper": [
+      {
+        "tag": "E06",
+        "bp": "Data.Blueprints.Tower.F22_E06",
+        "position": [
+          6,
+          1
+        ]
+      },
+      {
+        "tag": "E07",
+        "bp": "Data.Blueprints.Tower.F22_E07",
+        "position": [
+          7,
+          1
+        ]
+      },
+      {
+        "tag": "E08",
+        "bp": "Data.Blueprints.Tower.F22_E08",
+        "position": [
+          8,
+          3
+        ]
+      },
+      {
+        "tag": "E112",
+        "bp": "Data.Blueprints.Tower.F22_E08",
+        "position": [
+          16,
+          1
+        ]
+      },
+      {
+        "tag": "E113",
+        "bp": "Data.Blueprints.Tower.F22_E08",
+        "position": [
+          17,
+          8
+        ]
+      },
+      {
+        "tag": "E114",
+        "bp": "Data.Blueprints.Tower.F22_E08",
+        "position": [
+          8,
+          9
+        ]
+      },
+      {
+        "tag": "E115",
+        "bp": "Data.Blueprints.Tower.F22_E08",
+        "position": [
+          12,
+          6
+        ]
+      },
+      {
+        "tag": "E116",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          15,
+          10
+        ]
+      },
+      {
+        "tag": "E117",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          13,
+          10
+        ]
+      },
+      {
+        "tag": "E118",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          17,
+          11
+        ]
+      },
+      {
+        "tag": "E119",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          15,
+          11
+        ]
+      },
+      {
+        "tag": "E120",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          13,
+          13
+        ]
+      },
+      {
+        "tag": "E121",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          6,
+          10
+        ]
+      },
+      {
+        "tag": "E122",
+        "bp": "Data.Blueprints.Tower.F22_E122",
+        "position": [
+          14,
+          3
+        ]
+      },
+      {
+        "tag": "E123",
+        "bp": "Data.Blueprints.Tower.F22_E123",
+        "position": [
+          15,
+          4
+        ]
+      },
+      {
+        "tag": "E124",
+        "bp": "Data.Blueprints.Tower.F22_E124",
+        "position": [
+          14,
+          5
+        ]
+      },
+      {
+        "tag": "E125",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          16,
+          6
+        ]
+      },
+      {
+        "tag": "E126",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          15,
+          2
+        ]
+      },
+      {
+        "tag": "E127",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          8,
+          2
+        ]
+      },
+      {
+        "tag": "E128",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          4,
+          5
+        ]
+      },
+      {
+        "tag": "E129",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          17,
+          4
+        ]
+      },
+      {
+        "tag": "E130",
+        "bp": "Data.Blueprints.Tower.F22_E116",
+        "position": [
+          9,
+          8
+        ]
+      },
+      {
+        "tag": "E131",
+        "bp": "Data.Blueprints.Tower.F22_E131",
+        "position": [
+          8,
+          6
+        ]
+      },
+      {
+        "tag": "E132",
+        "bp": "Data.Blueprints.Tower.F22_E132",
+        "position": [
+          8,
+          8
+        ]
+      },
+      {
+        "tag": "E133",
+        "bp": "Data.Blueprints.Tower.F22_E133",
+        "position": [
+          13,
+          3
+        ]
+      },
+      {
+        "tag": "E135",
+        "bp": "Data.Blueprints.Tower.F22_E122",
+        "position": [
+          10,
+          6
+        ]
+      }
+    ]
+  },
+  "bgm": "/Game/Assets/Musics/section3.mp3",
+  "bgmFilter": {
+    "volume": 80,
+    "pitch": 1.0
+  },
+  "bgs": "",
+  "bgsFilter": {},
+  "panorama": "/Game/Assets/Panoramas/Tower.png",
+  "fog": {
+    "enabled": false,
+    "colour": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "density": 0.5,
+    "scale": 256,
+    "velocity": [
+      15,
+      15
+    ],
+    "turbulence": 0.5,
+    "seed": 0
+  },
+  "BPClassVarChanged": {},
+  "type": "map"
+}

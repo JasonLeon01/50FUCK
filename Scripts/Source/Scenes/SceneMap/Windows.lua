@@ -536,6 +536,10 @@ function Windows:showFloorTeleporter()
     if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
         return false
     end
+    if self._scene:getGameInstance():getVariable("S22") == 1 then
+        self._scene:showMessage("", "{TOWER_FLY_DISABLED}")
+        return false
+    end
     local Teleporter = require("Source.MapActors.Teleporter")
     local map = self._scene:getGameMap()
     if not Teleporter.IsAsideOrOverlapping(map:getAllActors(), self._scene:getPlayer():getMapCell()) then

@@ -179,7 +179,7 @@ def check():
                 )
             check_squid_sequence(actors["E69"], original["events"]["69"], 1, split=True)
     print(
-        "Verified 0–20F stair arrivals and 11–20F terrain, event placements, dialogue, audio and squid timing."
+        f"Verified 0–{len(FLOORS)-1}F stair arrivals and 11–20F terrain, event placements, dialogue, audio and squid timing."
     )
 
 

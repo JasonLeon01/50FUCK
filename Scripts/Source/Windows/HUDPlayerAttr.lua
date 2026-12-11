@@ -208,7 +208,11 @@ function Controller:inspectEnemy()
                 values[3] = actor.attributes.DEF
                 values[5], values[6] = values[6], values[5] == "0" and "" or values[5]
                 self:setText("InfoName", LOC(actor.attributes.name))
-                self:setText("InfoType", LOC(actor.attributes.special.Hard and "TOWER_HARD" or actor.attributes.special.First and "S_FIRST" or actor.attributes.special.Retaliation and "S_RETALIATION" or "TOWER_NORMAL"))
+                local types = {}
+                for _, id in ipairs(table.orderedStringKeys(actor.attributes.special)) do
+                    types[#types + 1] = LOC(Data.GetGeneralSpecialData(id).name)
+                end
+                self:setText("InfoType", #types > 0 and table.concat(types, " ") or LOC("TOWER_NORMAL"))
                 for i, key in ipairs(labels) do
                     self:setText("InfoLabel" .. (i - 1), LOC(key))
                     self:setText("InfoValue" .. (i - 1), tostring(values[i]))

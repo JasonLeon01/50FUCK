@@ -53,9 +53,24 @@ for name in [
     "104-10Shield",
 ]:
     asset("Graphics/Icons/" + name + ".png", "Icons/Tower/" + name + ".png")
-for name in ["section1", "section2", "啦啦啦", "标题", "桃花源"]:
-    asset("Audio/BGM/" + name + ".mp3", "Musics/" + name + ".mp3")
 for name in [
+    "section1",
+    "section2",
+    "section3",
+    "NON-STOP NYAN CAT",
+    "啦啦啦",
+    "标题",
+    "桃花源",
+]:
+    asset("Audio/BGM/" + name + ".mp3", "Musics/" + name + ".mp3")
+asset("Audio/BGM/关羽之歌.ogg", "Musics/关羽之歌.ogg")
+for name in [
+    "attack",
+    "三段式大笑",
+    "哈里路亚",
+    "公主-我草公主炸啦",
+    "公主-桶子爆炸音效",
+    "公主-身体不舒服",
     "开始游戏",
     "直接进行一个",
     "002-System02",
@@ -107,6 +122,66 @@ write(
         materials={},
     ),
 )
+# XP's final lava sheet is a strip of four single-cell animation frames.
+# Expand each into Ludork's 3x4 autotile layout without smoothing.
+src = ROOT / "50FUCK/Graphics/Autotiles/102-CF_Lava02.png"
+dst = ROOT / "Assets/Autotiles/FinalLava.png"
+filters = [
+    f"[0:v]crop=32:32:{32 * i}:0,loop=loop=11:size=1:start=0,tile=3x4[f{i}]"
+    for i in range(4)
+]
+subprocess.run(
+    [
+        "ffmpeg",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(src),
+        "-filter_complex",
+        ";".join([*filters, "[f0][f1][f2][f3]hstack=inputs=4"]),
+        "-frames:v",
+        "1",
+        str(dst),
+    ],
+    check=True,
+)
+write(
+    "Data/AutoTiles/FinalLava.json",
+    dict(
+        name="FinalLava",
+        fileName="/Game/Assets/Autotiles/FinalLava.png",
+        passable=False,
+        type="autoTile",
+    ),
+)
+flash = read("Data/Materials/Global/Standard.json")
+flash["parameters"].append(
+    dict(id="flashAmount", type="float", default=0.0, min=0.0, max=1.0, group="Surface")
+)
+nodes = flash["graph"]["nodes"]
+surface = next(node for node in nodes if node["type"] == "Surface")
+base = surface["inputs"]["BaseColor"]
+nodes.extend(
+    [
+        dict(
+            id="flashAmount",
+            type="Parameter",
+            inputs={},
+            properties=dict(id="flashAmount"),
+        ),
+        dict(
+            id="flashMix",
+            type="Lerp",
+            inputs=dict(
+                A=base, B=[1.0, 1.0, 1.0], T=dict(node="flashAmount", port="Value")
+            ),
+            properties={},
+        ),
+    ]
+)
+surface["inputs"]["BaseColor"] = dict(node="flashMix", port="Value")
+write("Data/Materials/TowerTargetFlash.json", flash)
 player = read("Data/General/Player.json")
 player["members"]["Bravor"].update(HP=1000, ATK=100, DEF=100, MAXHP=1000)
 write("Data/General/Player.json", player)
@@ -141,17 +216,30 @@ special_db["members"]["Retaliation"] = dict(
     desc="{S_RETALIATION_DESC}",
     icon="/Game/Assets/Icons/Specials/FixDmg.png",
 )
+for key in ("HalfDefense", "ArmorBreak", "Multiply"):
+    special_db["members"][key] = dict(
+        name="{S_" + key.upper() + "}",
+        desc="{S_" + key.upper() + "_DESC}",
+        icon="/Game/Assets/Icons/Specials/FixDmg.png",
+    )
 write("Data/General/Special.json", special_db)
 db = read("Data/General/Enemy.json")
 for i, key in ENEMIES.items():
     e = xp("Enemies")[i]
     specials = [k for k, r in enumerate(e["element_ranks"]["data"]) if r == 1]
-    special_types = {4: "Hard", 5: "First", 15: "Retaliation"}
+    special_types = {
+        4: "Hard",
+        5: "First",
+        7: "HalfDefense",
+        10: "ArmorBreak",
+        15: "Retaliation",
+        18: "Multiply",
+    }
     db["members"][key] = dict(
         name="{MON_%03d}" % i,
         desc="",
         MAXHP=e["maxhp"],
-        ATK=e["atk"],
+        ATK=1919 if i == 38 else e["atk"],  # common event 17
         DEF=e["pdef"],
         GOLD=e["gold"],
         EXP=e["exp"],

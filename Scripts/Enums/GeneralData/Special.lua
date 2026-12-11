@@ -2,15 +2,18 @@
 
 ---@enum Enums.GeneralData.Special
 local Special = {
+    ArmorBreak = "ArmorBreak",
     Blockade = "Blockade",
     Compete = "Compete",
     Domain = "Domain",
     First = "First",
     FixDmg = "FixDmg",
     Flank = "Flank",
+    HalfDefense = "HalfDefense",
     Hard = "Hard",
     Magic = "Magic",
     MultiHit = "MultiHit",
+    Multiply = "Multiply",
     Poisoning = "Poisoning",
     Reborn = "Reborn",
     Retaliation = "Retaliation",
