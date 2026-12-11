@@ -1,0 +1,212 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/202-other02.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F39_E18"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              "KEY_Y"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.2,
+              false
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setEventName",
+            "params": [
+              "self",
+              0,
+              "黄门"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "faceDown"
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              false
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "V176in3",
+              0
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "addFlag",
+            "params": [
+              "self",
+              "V176",
+              1
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V176",
+              0
+            ],
+            "pos": [
+              3120,
+              320
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 7,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "collectItem",
+            "params": [
+              "self",
+              "CentreFly"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "giveItem",
+            "params": [
+              "self",
+              "CentreFly",
+              2
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0
+    }
+  }
+}

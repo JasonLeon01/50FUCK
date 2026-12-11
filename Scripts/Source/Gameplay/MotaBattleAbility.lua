@@ -24,7 +24,7 @@ local function resolveAttack(attacker, defender)
     return math.max(
         0,
         dispatchValue(abilitySystem, GameplayConstants.COMBAT_RESOLVE_ATTACK_EVENT, attacker, defender, {
-            value = attacker:getAttr("ATK"),
+            value = attacker:getAttr(defender.attributes.special and defender.attributes.special.Chaos and "DEF" or "ATK"),
             opponentAbilitySystem = defender:getAbilitySystemComponent()
         })
     )
@@ -35,7 +35,7 @@ local function resolveDefense(defender, attacker, attackerATK)
     return math.max(
         0,
         dispatchValue(abilitySystem, GameplayConstants.COMBAT_RESOLVE_DEFENSE_EVENT, defender, attacker, {
-            value = defender:getAttr("DEF"),
+            value = defender:getAttr(attacker.attributes.special and attacker.attributes.special.Chaos and "ATK" or "DEF"),
             attackerATK = attackerATK
         })
     )
@@ -112,11 +112,9 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local player = assert(eventData.target, "Mota Battle requires a target")
     local options = eventData.payload or {}
     local playerScale, enemyScale = options.playerAttackScale, options.enemyAttackScale
-    if enemy.page and enemy.page.monster then
-        local monster = enemy.page.monster
-        if (monster == 11 or monster == 18 or monster == 19) and player:hasItem("Cross") then enemyScale = 2 end
-        if monster == 33 and player:hasItem("Dagger") then playerScale = 0.5 end
-    end
+    local id = enemy.ID
+    if (id == "SilverBucket" or id == "Orc" or id == "OrcWarrior") and player:hasItem("Cross") then enemyScale = 2 end
+    if id == "Dragon" and player:hasItem("Dagger") then playerScale = 0.5 end
     local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(
         player, enemy, playerScale
     )
@@ -135,6 +133,9 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local damage = counterRounds ~= nil
         and math.max(0, counterRounds * counterDamage + firstStrikeDamage + battleRules.fixedDamage)
         or 0
+    if counterRounds and enemy.attributes.special.Progressive then
+        damage = damage * counterRounds * (counterRounds + 1) // 2
+    end
     local code = BattleResultCode.WIN
     if counterRounds == nil then
         code = BattleResultCode.CANNOT_DAMAGE

@@ -1,0 +1,268 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/202-other02.png",
+    "defaultRect": [
+      [
+        64,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F40_E52"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              "KEY_R"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              false
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "V228=",
+              2
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "B",
+              true
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "faceDown"
+            ],
+            "pos": [
+              1560,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "setEventName",
+            "params": [
+              "self",
+              0,
+              "红门"
+            ],
+            "pos": [
+              2080,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.05,
+              false
+            ],
+            "pos": [
+              2600,
+              320
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 4,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage3": {
+        "nodes": [
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/door.wav",
+              80,
+              1.0
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "speed:1,faceUp,faceUp,faceUp,faceRight,faceRight,faceRight,faceLeft,faceLeft,faceLeft,faceDown,faceDown,faceDown"
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "waitForRoutes",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "C",
+              true
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage5": {
+        "nodes": [
+          {
+            "nodeFunction": "setEventName",
+            "params": [
+              "self",
+              52,
+              "暗墙?"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              "KEY_R"
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage3": 0,
+      "onPage5": 0
+    }
+  }
+}

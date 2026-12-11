@@ -1,0 +1,263 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "ID": "MagicGuard",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/038-Monster08.png",
+    "defaultRect": [
+      [
+        0,
+        32,
+        32,
+        32
+      ]
+    ],
+    "profile": "F43_E33"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "V169<",
+              8
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "FacingRight",
+              1
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "S64",
+              1
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V169",
+              2
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.5,
+              false
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "through,right,right,solid"
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "waitForRoutes",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.5,
+              false
+            ],
+            "pos": [
+              3640,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V169",
+              4
+            ],
+            "pos": [
+              4160,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "B",
+              true
+            ],
+            "pos": [
+              4680,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              1040,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              520,
+              640
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 10,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 11,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0
+    }
+  }
+}

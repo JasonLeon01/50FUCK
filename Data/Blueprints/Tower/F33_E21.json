@@ -1,0 +1,121 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": false,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/104-item04.png",
+    "defaultRect": [
+      [
+        64,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F33_E21"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/item.wav",
+              80,
+              1.0
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V191",
+              3
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "changeStat",
+            "params": [
+              "self",
+              "ATK",
+              40
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "V162",
+              8
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              true
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

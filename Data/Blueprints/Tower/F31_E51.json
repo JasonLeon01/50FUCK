@@ -1,0 +1,382 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "ID": "KnightCaptain",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/203-other03.png",
+    "defaultRect": [
+      [
+        32,
+        0,
+        32,
+        32
+      ]
+    ],
+    "profile": "F31_E51"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.2,
+              false
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setEventName",
+            "params": [
+              "self",
+              0,
+              "黄门"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "faceDown"
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              false
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "B",
+              true
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "openGate",
+            "params": [
+              "self",
+              ""
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "changeMonster",
+            "params": [
+              "self",
+              0,
+              "KnightCaptain"
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "startRoute",
+            "params": [
+              "self",
+              0,
+              "faceLeft"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              false
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "C",
+              true
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage3": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.3,
+              false
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/原版圣经（上）.wav",
+              100,
+              1.0
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.1,
+              false
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M020_E51_P3_03_NAME}",
+              "{M020_E51_P3_03}",
+              "E51"
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/原版圣经（下）.wav",
+              100,
+              1.0
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.05,
+              false
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M020_E51_P3_09_NAME}",
+              "{M020_E51_P3_09}",
+              "E51"
+            ],
+            "pos": [
+              3640,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0,
+      "onPage3": 0
+    }
+  }
+}

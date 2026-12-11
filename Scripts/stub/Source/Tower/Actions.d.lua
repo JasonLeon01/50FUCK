@@ -13,6 +13,9 @@
 ---@field trigger   string
 ---@field opacity   integer
 ---@field breakable boolean?
+---@field yellowDoor boolean?
+---@field passageTile boolean?
+---@field terrainPassable boolean?
 ---@field decoration boolean?
 ---@field quickOpen boolean?
 ---@field patrolStartDelay number?

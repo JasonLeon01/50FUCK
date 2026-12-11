@@ -1,0 +1,286 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "ID": "EarthCaptain",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/037-Monster07.png",
+    "defaultRect": [
+      [
+        0,
+        32,
+        32,
+        32
+      ]
+    ],
+    "profile": "F32_E31"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/盐铁桶子32F.wav",
+              80,
+              1.0
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.4,
+              false
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M050_E31_P1_02_NAME}",
+              "{M050_E31_P1_02}",
+              "E31"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "playSound",
+            "params": [
+              "self",
+              "/Game/Assets/Sounds/盐铁桶子32F-3.wav",
+              80,
+              1.0
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.3,
+              false
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M050_E31_P1_07_NAME}",
+              "{M050_E31_P1_07}",
+              "E31"
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "S140",
+              1
+            ],
+            "pos": [
+              3640,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "explode",
+            "params": [
+              "self",
+              1,
+              6
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage3": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Scene.AddTimer",
+            "params": [
+              0.2,
+              false
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "changeMonster",
+            "params": [
+              "self",
+              0,
+              "EarthCaptain"
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              false
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0,
+      "onPage3": 0
+    }
+  }
+}

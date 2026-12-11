@@ -2384,7 +2384,8 @@
   ],
   "actors": {
     "floor": [],
-    "default": [
+    "default": [],
+    "upper": [
       {
         "tag": "E01",
         "bp": "Data.Blueprints.Teleportations.BP_Downstair",
@@ -2841,8 +2842,7 @@
           6
         ]
       }
-    ],
-    "upper": []
+    ]
   },
   "bgm": "/Game/Assets/Musics/section2.mp3",
   "bgmFilter": {

@@ -10,7 +10,10 @@ function Shop.Open(scene, actor)
             inst:setVariable("ShopPrice", value + count * 20)
         end
     }
-    local attack = (actor and inst:getVariable("V2") >= 11 or not actor and inst:getVariable("V196") >= 2) and 4 or 2
+    local floor = inst:getVariable("V2")
+    local rank = actor and (floor >= 41 and 4 or floor >= 31 and 3 or floor >= 11 and 2 or 1)
+        or inst:getVariable("V196")
+    local attack = rank == 4 and 10 or rank == 3 and 8 or rank == 2 and 4 or 2
     return scene:openAttrShop(actor, "{TOWER_SHOP}", "{TOWER_PRICE}", { ATK = attack, DEF = attack * 2, HP = 150 + attack * 125 }, ref, 0, "GOLD")
 end
 

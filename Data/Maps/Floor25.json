@@ -2384,7 +2384,8 @@
   ],
   "actors": {
     "floor": [],
-    "default": [
+    "default": [],
+    "upper": [
       {
         "tag": "E01",
         "bp": "Data.Blueprints.Teleportations.BP_Downstair",
@@ -2442,6 +2443,14 @@
         ]
       },
       {
+        "tag": "E11",
+        "bp": "Data.Blueprints.Tower.F25_E11",
+        "position": [
+          12,
+          7
+        ]
+      },
+      {
         "tag": "E12",
         "bp": "Data.Blueprints.Tower.F25_E12",
         "position": [
@@ -2471,16 +2480,6 @@
         "position": [
           12,
           3
-        ]
-      }
-    ],
-    "upper": [
-      {
-        "tag": "E11",
-        "bp": "Data.Blueprints.Tower.F25_E11",
-        "position": [
-          12,
-          7
         ]
       }
     ]

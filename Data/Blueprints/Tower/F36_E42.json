@@ -1,0 +1,61 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": false,
+    "tag": "",
+    "ID": "FourHitKnight",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/037-Monster07.png",
+    "defaultRect": [
+      [
+        0,
+        64,
+        32,
+        32
+      ]
+    ],
+    "profile": "F36_E42"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "rememberPositions",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

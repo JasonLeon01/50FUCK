@@ -1,0 +1,43 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": false,
+    "tag": "",
+    "ID": "DomainBat",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/032-Monster02.png",
+    "defaultRect": [
+      [
+        0,
+        64,
+        32,
+        32
+      ]
+    ],
+    "profile": "F41_E77"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

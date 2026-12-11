@@ -1,0 +1,43 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEnemy.TowerEnemy",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "ID": "SiliconWarrior",
+    "animatable": false,
+    "texturePath": "/Game/Assets/Characters/Tower/033-Monster03.png",
+    "defaultRect": [
+      [
+        0,
+        96,
+        32,
+        32
+      ]
+    ],
+    "profile": "F32_E28"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "fight",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    "startNodes": {
+      "onPage1": 0
+    }
+  }
+}

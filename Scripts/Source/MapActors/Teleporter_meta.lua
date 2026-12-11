@@ -3,6 +3,7 @@ local _METADATA = {
         moduleReturn = true,
         attrs = {
             "Offset",
+            "floorStepDistance",
             "stairDirection",
             "stairSE",
             "transitionName",
@@ -11,6 +12,7 @@ local _METADATA = {
         bases = {
             { "Source.MapActors.ConditionalActor", "ConditionalActor" }
         },
+        floorStepDistance = { type = "int", default = 1 },
         Offset = {
             type = "sf.Vector2i",
             default = { 0, 0 }

@@ -1,0 +1,300 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.TowerEvent.TowerEvent",
+  "attrs": {
+    "tickable": true,
+    "collisionEnabled": true,
+    "tag": "",
+    "texturePath": "/Game/Assets/Characters/Tower/001-npc01.png",
+    "defaultRect": [
+      [
+        0,
+        32,
+        32,
+        32
+      ]
+    ],
+    "profile": "F45_E38"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onPage1": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M062_E38_P1_10_NAME}",
+              "{M062_E38_P1_10}",
+              "E38"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowSelection",
+            "params": [
+              "",
+              [
+                "{M062_E38_P1_12_OPT0}",
+                "{M062_E38_P1_12_OPT1}"
+              ],
+              "E38",
+              true
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "testRequirement",
+            "params": [
+              "self",
+              "GOLD",
+              1000
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "changeStat",
+            "params": [
+              "self",
+              "GOLD",
+              -1000
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "changeStat",
+            "params": [
+              "self",
+              "HP",
+              -2000
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "checkDefeat",
+            "params": [
+              "self"
+            ],
+            "pos": [
+              2600,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setFlag",
+            "params": [
+              "self",
+              "S161",
+              1
+            ],
+            "pos": [
+              3120,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "B",
+              true
+            ],
+            "pos": [
+              3640,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M062_E38_P1_29_NAME}",
+              "{M062_E38_P1_29}",
+              "E38"
+            ],
+            "pos": [
+              1560,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "explode",
+            "params": [
+              "self",
+              1,
+              5
+            ],
+            "pos": [
+              2080,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M062_E38_P1_35_NAME}",
+              "{M062_E38_P1_35}",
+              "E38"
+            ],
+            "pos": [
+              1040,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "explode",
+            "params": [
+              "self",
+              1,
+              5
+            ],
+            "pos": [
+              1560,
+              640
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 8,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 10,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 10,
+            "leftOutPin": 4,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      },
+      "onPage2": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Dialogue.ShowMessageByTag",
+            "params": [
+              "{M062_E38_P2_10_NAME}",
+              "{M062_E38_P2_10}",
+              "E38"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "setLocal",
+            "params": [
+              "self",
+              "A",
+              true
+            ],
+            "pos": [
+              520,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onPage1": 0,
+      "onPage2": 0
+    }
+  }
+}

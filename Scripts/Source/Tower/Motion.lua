@@ -16,8 +16,11 @@ local cardinal = { "down", "left", "right", "up" }
 function Motion.Create(sequence, page, through)
     local commands = {}
     for token in sequence:gmatch("[^,]+") do
-        local name, a, b = token:match("^(%a+):?([%-0-9]*):?([%-0-9]*)$")
-        commands[#commands + 1] = { name, tonumber(a), tonumber(b) }
+        local command = {}
+        for part in token:gmatch("[^:]+") do
+            command[#command + 1] = tonumber(part) or part
+        end
+        commands[#commands + 1] = command
     end
     return { commands = commands, index = 1, time = 0, page = page, through = through }
 end
@@ -35,12 +38,22 @@ function Motion.LogicalPosition(actor)
 end
 
 function Motion.Land(actor, position)
-    if actor.route and actor.route.groundTranslation then
-        actor:setTranslation(actor.route.groundTranslation)
-        actor.route.groundTranslation = nil
+    local route = actor.route or actor.patrol
+    if route and route.groundTranslation then
+        actor:setTranslation(route.groundTranslation)
+        route.groundTranslation = nil
     end
     actor:setMapPosition(sf.Vector2f.new(position.x, position.y))
     actor:getMap():updateActorOccupancy(actor)
+end
+
+local function jumpTiming(actor, route, dx, dy)
+    -- XP jump_peak depends on distance and movement speed. Keep the map position on the ground.
+    local distance = math.floor(math.sqrt(dx * dx + dy * dy) + 0.5)
+    route.peak = 10 + distance - (route.speed or (actor.page and actor.page.speed) or 3)
+    route.duration = 2 * route.peak / 40
+    route.time = route.duration
+    route.groundTranslation = actor:getTranslation()
 end
 
 function Motion.Travel(actor, destination, jump)
@@ -49,17 +62,12 @@ function Motion.Travel(actor, destination, jump)
     local dx = assert(math.tointeger(destination.x - origin.x))
     local dy = assert(math.tointeger(destination.y - origin.y))
     if jump then
-        -- XP gives longer jumps more airtime. The height is a sprite offset,
-        -- so collisions and saved positions stay on the ground path.
-        local distance = math.floor(math.sqrt(dx * dx + dy * dy) + 0.5)
-        local peak = 10 + distance - (actor.page.speed or 3)
-        local duration = 2 * peak / 40
         actor.route = {
-            commands = {}, index = 1, time = duration, duration = duration,
-            scriptJump = true, peak = peak, groundTranslation = actor:getTranslation(),
+            commands = {}, index = 1, scriptJump = true,
             origin = origin, from = actor:getPosition(), target = destination,
             to = sf.Vector2f.new(destination.x * 32, destination.y * 32)
         }
+        jumpTiming(actor, actor.route, dx, dy)
     else
         local sequence = string.rep(dx < 0 and "left," or "right,", math.abs(dx))
             .. string.rep(dy < 0 and "up," or "down,", math.abs(dy))
@@ -114,7 +122,7 @@ function Motion.Update(actor, delta, contact)
                 actor:setTranslation(sf.Vector2f.new(ground.x, ground.y - math.floor(height)))
                 actor:setPosition(sf.Vector2f.new(x, y))
             else
-                actor:setPosition(sf.Vector2f.new(x, y - (route.jump and 64 * t * (1 - t) or 0)))
+                actor:setPosition(sf.Vector2f.new(x, y))
             end
         end
         return
@@ -193,7 +201,7 @@ function Motion.Update(actor, delta, contact)
         end
         if contact and not route.through
             and target.x == player.x and target.y == player.y
-            and actor.page.trigger == "contact" then
+            and actor.page and actor.page.trigger == "contact" then
             contact(actor)
         end
         if not route.through and actor:getCollisionEnabled() and not map:isPassable(actor, target) then
@@ -206,10 +214,19 @@ function Motion.Update(actor, delta, contact)
         route.origin = pos
         route.from = actor:getPosition()
         route.target = target
-        route.jump = name == "jump"
         route.to = sf.Vector2f.new(route.from.x + dx * 32, route.from.y + dy * 32)
-        route.duration = route.jump and 0.45 or 128 / (40 * 2 ^ (route.speed or (actor.page and actor.page.speed) or 3))
-        route.time = route.duration
+        if name == "jump" then
+            jumpTiming(actor, route, dx, dy)
+        else
+            route.duration = 128 / (40 * 2 ^ (route.speed or (actor.page and actor.page.speed) or 3))
+            route.time = route.duration
+        end
+    elseif name == "sound" then
+        actor:playSound("/Game/Assets/Sounds/" .. cmd[2] .. ".wav", cmd[3], cmd[4] / 100)
+    elseif name == "jumpPlayer" then
+        Motion.Travel(actor, player, true)
+    elseif name == "jumpAway" then
+        actor:jumpRandom(cmd[2])
     elseif name == "speed" then
         route.speed = cmd[2]
     elseif name == "finalForm" then

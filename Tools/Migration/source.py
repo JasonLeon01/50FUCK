@@ -26,7 +26,19 @@ def source_map(i):
     return xp(f"Map{i:03}")
 
 
-FLOORS = [1, 17, *range(23, 32), 18, *range(32, 41), 19, *range(41, 50)]
+FLOORS = [
+    1,
+    17,
+    *range(23, 32),
+    18,
+    *range(32, 41),
+    19,
+    *range(41, 50),
+    20,
+    *range(50, 59),
+    21,
+    *range(59, 67),
+]
 # 24F's one-way passage has a real destination outside the contiguous stair chain.
 SIDE_FLOORS = {67: 50}
 FLOOR_NUMBER = {**dict(zip(FLOORS, range(len(FLOORS)))), **SIDE_FLOORS}
@@ -75,6 +87,30 @@ ENEMIES = {
     7: "SlimeKing",
     35: "TitaniumBucket",
     38: "FinalBucket",
+    10: "DomainBat",
+    15: "SiliconWarrior",
+    22: "EliteGuard",
+    24: "Warrior",
+    25: "FourHitKnight",
+    26: "KnightCaptain",
+    27: "DarkKnight",
+    28: "Swordsman",
+    29: "JuniorBucket",
+    30: "EliteBucket",
+    31: "BlockadeBucket",
+    33: "Dragon",
+    34: "MagicGuard",
+    36: "GoldBucket",
+    37: "DemonKing",
+    52: "EarthCaptain",
+    53: "WallCaptain",
+    54: "EggCaptain",
+    55: "ShieldCaptain",
+    56: "HorseCaptain",
+    57: "BucketCaptain",
+    58: "MountedCaptain",
+    61: "IronBat",
+    62: "SurpriseGuard",
 }
 
 

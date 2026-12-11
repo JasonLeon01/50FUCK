@@ -140,7 +140,7 @@ function MapSession:requestFloorStep(teleporter, step)
     if currentIndex == nil then
         return false
     end
-    local targetIndex = currentIndex + step
+    local targetIndex = currentIndex + step * teleporter.floorStepDistance
     if targetIndex < 1 or targetIndex > #regionMaps then
         return false
     end
@@ -283,10 +283,20 @@ function MapSession:tryCenterSymmetricTeleport()
     if player == nil then
         return false
     end
-    local size = gameMap:getSize()
+    -- CE21 fixes the playable rectangle's center at (12, 7), inside the HUD gutters.
     local position = player:getMapCell()
-    local targetPosition = sf.Vector2i.new(size.x - 1 - position.x, size.y - 1 - position.y)
+    local targetPosition = sf.Vector2i.new(24 - position.x, 14 - position.y)
     ---@cast targetPosition sf.Vector2i
+    local inst = self._scene:getGameInstance()
+    for _, actor in ipairs(gameMap:getAllActors()) do
+        if actor:getMapTag():match("^E%d+$") or actor:getMapTag():match("^Spawn%d+$") then
+            local prefix = inst:getCurrentMapPath() .. "_" .. actor:getMapTag() .. "_"
+            if actor:getMapCell() == targetPosition and inst:getVariable(prefix .. "A") ~= 1
+                and inst:getVariable(prefix .. "EventName") ~= "dead" then
+                return false
+            end
+        end
+    end
     if not gameMap:isPassable(player, targetPosition) then
         return false
     end
@@ -304,6 +314,7 @@ function MapSession:tryAdjacentFloorSamePos(step)
     if not bool(self._mapFile) then
         return false
     end
+    if self._scene:getGameInstance():getVariable("S22") == 1 then return false end
     local sourceMap = assert(self._mapFile)
     ---@type string[]
     local regionMaps = RegionDict[self._scene:getGameInstance():getCurrentRegion()] or {}
@@ -312,11 +323,15 @@ function MapSession:tryAdjacentFloorSamePos(step)
         return false
     end
     local targetIndex = currentIndex + step
-    if targetIndex < 1 or targetIndex > #regionMaps then
-        return false
+    local targetMapKey = regionMaps[targetIndex]
+    if not targetMapKey then
+        -- CE7 looks up the numbered destination even for the finale outside the stair chain.
+        local floor = tonumber(sourceMap:match("Floor(%d+)%.json$"))
+        if not floor then return false end
+        local adjacent = string.format("Floor%02d", floor + step)
+        if not MapSession.FindRegionForMap(adjacent) then return false end
+        targetMapKey = adjacent
     end
-
-    local targetMapKey = assert(regionMaps[targetIndex], "Adjacent region map index is unavailable")
     local targetMap = self:resolveRegionMapPath(targetMapKey)
     local sourcePosition = player:getMapCell()
     local targetPosition = sf.Vector2i.new(sourcePosition.x, sourcePosition.y)
@@ -344,6 +359,9 @@ function MapSession:_isMapPositionPassable(mapPath, actor, position)
     ---@cast mapData Global.GameMap.MapData
     local gameMap = self._mapBuilder:generateGameMap(mapData, nil, false, true)
     self._mapBuilder:applyPersistentState(gameMap, self._scene:getGameInstance(), mapFile)
+    for _, event in ipairs(gameMap:getAllActors()) do
+        if event:getMapTag():match("^E%d+$") and event:getMapCell() == position then return false end
+    end
     return gameMap:isPassable(actor, position)
 end
 

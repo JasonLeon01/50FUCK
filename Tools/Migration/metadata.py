@@ -20,6 +20,7 @@ methods = {
     "startRoute": "event:int route:string",
     "waitForRoutes": "",
     "fight": "",
+    "repeatEvent": "",
     "openGate": "key:string",
     "playEffect": "event:int animation:int",
     "lightning": "lethal:bool",
@@ -57,6 +58,15 @@ methods = {
     "readGold": "key:string",
     "payFromVariable": "key:string",
     "nuclearDamage": "",
+    "setEventName": "event:int name:string",
+    "setCaptainPitch": "",
+    "playCaptainVoice": "file:string",
+    "playerJumpTo": "event:int",
+    "jumpToCell": "x:int y:int",
+    "jumpRandom": "distance:int",
+    "coverMap": "event:int",
+    "refreshCaptains": "",
+    "smashDamage": "",
     "eraseUntilExit": "",
     "testRequirement": "test:string amount:int",
 }
@@ -64,6 +74,7 @@ latent = {
     "ascendPassage",
     "waitUntilFrame",
     "fight",
+    "repeatEvent",
     "lightning",
     "openGate",
     "waitForRoutes",
@@ -89,7 +100,13 @@ for name, base in [
             '        onPage%d = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },'
             % i
         )
+    if name == "TowerEnemy":
+        lines.append(
+            '        onRepeat = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },'
+        )
     for fn, args in methods.items():
+        if fn == "repeatEvent" and name != "TowerEnemy":
+            continue
         if fn == "queueAscent" and name != "TrialStair":
             continue
         if name == "TrialStair" and fn not in {

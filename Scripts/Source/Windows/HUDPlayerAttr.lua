@@ -18,8 +18,11 @@ local slots = {
 ---@type table<string, table<integer, string[]?>>
 local equipment = {
     Sword = { [1] = { "TOWER_SWORD", "104-01Weapon" }, [2] = { "TOWER_SILVER_SWORD", "104-02Weapon" },
+        [3] = { "TOWER_KNIGHT_SWORD", "104-03Weapon" }, [4] = { "TOWER_HOLY_SWORD", "104-04Weapon" },
         [5] = { "TOWER_SACRED_SWORD", "104-05Weapon" } },
-    Shield = { [1] = { "TOWER_SHIELD", "104-09Shield" }, [2] = { "TOWER_SILVER_SHIELD", "104-10Shield" } }
+    Shield = { [1] = { "TOWER_SHIELD", "104-09Shield" }, [2] = { "TOWER_SILVER_SHIELD", "104-10Shield" },
+        [3] = { "TOWER_KNIGHT_SHIELD", "104-11Shield" }, [4] = { "TOWER_HOLY_SHIELD", "104-12Shield" },
+        [5] = { "TOWER_SACRED_SHIELD", "104-13Shield" } }
 }
 local keys = { "KEY_R", "KEY_B", "KEY_Y" }
 ---@class Source.Windows.PlayerAttrHUD.Controller

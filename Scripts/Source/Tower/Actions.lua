@@ -75,6 +75,24 @@ function Actions:testRequirement(test, amount)
     elseif test == "MerchantPrice" then
         return instance(self):getVariable("V136") >= instance(self):getVariable("V172")
     end
+    local variable, comparison = test:match("^(V%d+)([<>=]+)$")
+    if variable then
+        local value = instance(self):getVariable(variable)
+        return comparison == "=" and value == amount or comparison == ">=" and value >= amount
+            or comparison == "<" and value < amount
+    end
+    local choices = test:match("^V176in([%d,]+)$")
+    if choices then
+        return ("," .. choices .. ","):find("," .. instance(self):getVariable("V176") .. ",", 1, true) ~= nil
+    elseif test == "HPAbove" then
+        return player.attributes.HP > amount
+    elseif test == "FacingDown" then
+        return player.direction == Engine.Direction.DOWN
+    elseif test == "FacingRight" then
+        return player.direction == Engine.Direction.RIGHT
+    elseif test == "Backstep" then
+        return self:tryBackstep(amount)
+    end
     if test == "GOLD" then
         return player.attributes.GOLD >= amount
     end
@@ -211,7 +229,9 @@ end
 
 function Actions:fight()
     ---@cast self Source.MapActors.TowerEnemy
-    if self.ID == "SlimeKing" then self:copyAround(0, 2) end
+    local specials = self.attributes.special
+    if specials.Backstep and self:tryBackstep(specials.Backstep) then return finished() end
+    if specials.Multiply then self:copyAround(0, specials.Multiply) end
     local player = sceneOf(self):getPlayer()
     local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, { commit = false })
     local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event))
@@ -236,6 +256,20 @@ function Actions:fight()
     end, false)
 end
 
+function Actions:repeatEvent()
+    ---@cast self Source.MapActors.TowerEnemy
+    local scene = sceneOf(self)
+    local running = false
+    return Engine.AsyncOperation.new(function (op)
+        if self:isDestroyed() or self:getMap() ~= scene:getGameMap() or scene.towerDefeat then
+            op:cancel()
+        elseif not running then
+            running = true
+            Engine.Actor.BlueprintEvent(self, Engine.Actor, "onRepeat", {}, function () running = false end)
+        end
+    end)
+end
+
 function Actions:playEffect(event, animation)
     local actor = target(self, event)
     local Data = require("Global.Data")
@@ -245,7 +279,7 @@ function Actions:playEffect(event, animation)
     require("Source.Tower.EventGraphic").StartFlashes(actor, data.timeTags or {})
     local clip = GlobalCore.Animation.new(data, true)
     local pos = actor:getPosition()
-    local offset = animation == 7 and 0 or (animation == 11 or animation == 3) and 32 or 16
+    local offset = animation == 7 and 0 or (animation == 11 or animation == 3 or animation == 20) and 32 or 16
     clip:setPosition(animation == 9 and sf.Vector2f.new(384, 240) or sf.Vector2f.new(pos.x + 16, pos.y + offset))
     sceneOf(self):addAnim(clip)
 end
@@ -333,7 +367,7 @@ function Actions:spawnCopies(event, count, x, y)
             ))
         actor:setMapTag("Spawn" .. serial)
         actor:setMapPosition(x < 0 and source:getMapPosition() or sf.Vector2f.new(x, y))
-        map:spawnActor(actor, "default")
+        map:spawnActor(actor, assert(map:getActorLayer(source)))
         scene:recordAddedActor(actor)
         if count == 1 then return actor end
     end
@@ -363,12 +397,56 @@ function Actions:changeMonster(event, id)
     local Data = require("Source.Data")
     local data = Data.GetGeneralEnemyData(id)
     instance(self):setVariable(actor.localPrefix .. "Monster", id)
+    instance(self):setVariable(actor.localPrefix .. "EventName", id)
     actor.ID = id
     actor.attributes.name = data.name
-    actor.attributes.special = deepcopy(data.special)
+    actor:replaceSpecials(data.special)
     for _, key in ipairs({ "MAXHP", "ATK", "DEF", "GOLD", "EXP" }) do
         actor:setAttr(key, data[key])
     end
+    actor:applyCaptainStats()
+end
+
+function Actions:applyCaptainStats()
+    ---@cast self Source.MapActors.TowerEnemy
+    local count = instance(self):getVariable("V220") or 0
+    if self.ID == "EarthCaptain" then
+        self:setAttr("MAXHP", 150 + 150 * count)
+        self:setAttr("ATK", 120 + 5 * count)
+        self:setAttr("DEF", 50 + 5 * count)
+    elseif self.ID == "WallCaptain" then
+        self:setAttr("ATK", instance(self):getVariable("S142") == 1 and 290 or 250)
+    elseif self.ID == "HorseCaptain" then
+        self:setAttr("MAXHP", 150 + 5 * count)
+        self:setAttr("ATK", 190 + 5 * count)
+        self:setAttr("DEF", 50)
+    end
+end
+
+function Actions:refreshCaptains()
+    for _, actor in ipairs(self:getMap():getAllActors()) do
+        if Class.isInstance(actor, require("Source.MapActors.TowerEnemy")) then
+            ---@cast actor Source.MapActors.TowerEnemy
+            actor:applyCaptainStats()
+        end
+    end
+    self:refreshDamage()
+end
+
+function Actions:setCaptainPitch()
+    self.captainPitch = math.ceil(100 + 50 * (12 - instance(self):getVariable("V221")) / 12) / 100
+end
+
+function Actions:playCaptainVoice(file)
+    self:playSound(file, 100, self.captainPitch)
+end
+
+function Actions:setEventName(event, name)
+    local actor = target(self, event)
+    local inst = instance(self)
+    inst:setVariable(actor.localPrefix .. "EventName", name)
+    local keys = { ["黄门"] = "KEY_Y", ["蓝门"] = "KEY_B", ["红门"] = "KEY_R" }
+    actor:setGateKey(keys[name] or "")
 end
 
 function Actions:setEventSwitch(event, key, value)
@@ -407,6 +485,10 @@ function Actions:nuclearDamage()
     self:changeStat("HP", -1145141919810)
 end
 
+function Actions:smashDamage()
+    self:changeStat("HP", -100101101110)
+end
+
 function Actions:raiseSilverAttack()
     self:addFlag("SilverAttackBonus", 5)
     ---@cast self Source.MapActors.TowerEnemy
@@ -414,6 +496,12 @@ function Actions:raiseSilverAttack()
 end
 
 local function terrainPassable(map, pos)
+    -- Game_Map.passable? checks tile events before the three terrain layers.
+    for _, actor in ipairs(map:getOverlapsAt(pos.x, pos.y, map:getPlayer())) do
+        if actor.page and actor.page.terrainPassable ~= nil and actor:getMapCell() == pos then
+            return actor.page.terrainPassable
+        end
+    end
     local tilemap = map:getTilemap()
     for _, name in ipairs(tilemap:getLayerNameList()) do
         if not tilemap:getLayer(name):isDirectionPassable(pos, 0) then
@@ -423,11 +511,34 @@ local function terrainPassable(map, pos)
     return true
 end
 
-local function copyCells(self, event, x1, y1, x2, y2, walls)
+function Actions:tryBackstep(damage)
+    local player = sceneOf(self):getPlayer()
+    local pos = player:getMapCell()
+    local distance = self:getMapCell() == pos and 2 or 1
+    local direction = player.direction
+    local x = pos.x + (direction == Engine.Direction.LEFT and distance or direction == Engine.Direction.RIGHT and -distance or 0)
+    local y = pos.y + (direction == Engine.Direction.UP and distance or direction == Engine.Direction.DOWN and -distance or 0)
+    local destination = sf.Vector2i.new(math.floor(x), math.floor(y))
+    if x < 6 or x > 18 or y < 1 or y > 13 or not terrainPassable(self:getMap(), destination) then return false end
+    self:placeActor(0, x, y)
+    if damage == 0 or instance(self):getVariable("S57") ~= 1 then
+        self:playEffect(0, 20)
+        if damage > 0 then
+            self:changeStat("HP", -damage)
+            self:checkDefeat()
+        end
+    end
+    return true
+end
+
+local function copyCells(self, event, x1, y1, x2, y2, walls, spent)
     local map = self:getMap()
     local occupied = {}
     for _, other in ipairs(map:getAllActors()) do
-        if isTowerActor(other) then
+        if not other.localPrefix and other:getMapTag():match("^E%d+$") then
+            local p = other:getMapCell()
+            occupied[p.y * 20 + p.x] = true
+        elseif isTowerActor(other) then
             local removed = instance(self):getVariable(other.localPrefix .. "A") == 1
             if removed == walls then
                 local p = other:getMapCell()
@@ -441,7 +552,7 @@ local function copyCells(self, event, x1, y1, x2, y2, walls)
             if not occupied[y * 20 + x] and terrainPassable(map, pos) ~= walls then
                 local clone = self:spawnCopies(event, 1, x, y)
                 -- Copies of the multiplying sword still give ATK, once per copy.
-                if clone and not walls then clone:setLocal("E", true) end
+                if clone and spent then clone:setLocal("E", true) end
             end
         end
     end
@@ -493,6 +604,26 @@ local function randomPassableCells(map, left, top, right, bottom)
     return cells
 end
 
+function Actions:jumpToCell(x, y)
+    Motion.Travel(self, sf.Vector2i.new(x, y), true)
+end
+
+function Actions:playerJumpTo(event)
+    Motion.Travel(sceneOf(self):getPlayer(), Motion.LogicalPosition(target(self, event)), true)
+end
+
+function Actions:jumpRandom(distance)
+    local cells = randomPassableCells(self:getMap(), 7, 2, 17, 12)
+    local player = sceneOf(self):getPlayer():getMapCell()
+    for _ = 1, 10 do
+        local cell = assert(cells[math.random(#cells)])
+        if distance == 0 or math.abs(cell.x - player.x) + math.abs(cell.y - player.y) > distance then
+            Motion.Travel(self, cell, true)
+            return
+        end
+    end
+end
+
 function Actions:scatterTrialDoors()
     local cells = randomPassableCells(self:getMap(), 0, 0, 19, 14)
     for event = 10, 12 do
@@ -541,7 +672,11 @@ function Actions:copyAround(event, radius)
     source:setLocal("E", true)
     local p = source:getMapCell()
     copyCells(self, event, math.max(6, p.x-radius), math.max(1, p.y-radius),
-        math.min(18, p.x+radius), math.min(13, p.y+radius), false)
+        math.min(18, p.x+radius), math.min(13, p.y+radius), false, true)
+end
+
+function Actions:coverMap(event)
+    copyCells(self, event, 7, 2, 17, 12, false)
 end
 
 function Actions:fillWalls(event)

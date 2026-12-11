@@ -46,6 +46,13 @@ local function refresh(actor)
     actor.patrol = nil
     actor.frameClock = 0
     local page = actor.page
+    if page and page.passageTile ~= nil then
+        local cell = actor:getMapCell()
+        local map = actor:getMap()
+        local tile
+        if not page.passageTile then tile = 6 end
+        if map:getTerrainTile("barrier", cell) ~= tile then map:setTerrainTile("barrier", cell, tile) end
+    end
     local visible = page ~= nil and (page.texture ~= "" or page.trigger ~= "action")
     actor:setVisible(visible, false)
     actor:setCollisionEnabled(page ~= nil and page.solid)
@@ -166,6 +173,7 @@ function Events.Install(definition, base)
         if self.ID then
             local id = self:getMap():getScene():getGameInstance():getVariable(self.localPrefix .. "Monster") or self.ID
             local Data = require("Source.Data")
+            self:applyCaptainStats()
             if id == "SilverBucket" then
                 self:addAttr("ATK", self:getMap():getScene():getGameInstance():getVariable("SilverAttackBonus") or 0)
             end
@@ -179,6 +187,7 @@ function Events.Install(definition, base)
         EventGraphic.UpdateFlash(self, delta)
         local page = self.page
         if not page then
+            if self.route then Motion.Update(self, delta) end
             return
         end
         if page.animated and not self.route then

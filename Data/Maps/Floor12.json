@@ -2384,7 +2384,8 @@
   ],
   "actors": {
     "floor": [],
-    "default": [
+    "default": [],
+    "upper": [
       {
         "tag": "E01",
         "bp": "Data.Blueprints.Teleportations.BP_Downstair",
@@ -2562,6 +2563,14 @@
         ]
       },
       {
+        "tag": "E26",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          7,
+          13
+        ]
+      },
+      {
         "tag": "E27",
         "bp": "Data.Blueprints.Tower.F01_E31",
         "position": [
@@ -2730,6 +2739,30 @@
         ]
       },
       {
+        "tag": "E49",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          9,
+          13
+        ]
+      },
+      {
+        "tag": "E50",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          11,
+          13
+        ]
+      },
+      {
+        "tag": "E51",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          13,
+          13
+        ]
+      },
+      {
         "tag": "E52",
         "bp": "Data.Blueprints.Tower.F12_E39",
         "position": [
@@ -2743,6 +2776,134 @@
         "position": [
           7,
           7
+        ]
+      },
+      {
+        "tag": "E54",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          17,
+          1
+        ]
+      },
+      {
+        "tag": "E55",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          15,
+          1
+        ]
+      },
+      {
+        "tag": "E56",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          13,
+          1
+        ]
+      },
+      {
+        "tag": "E57",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          11,
+          1
+        ]
+      },
+      {
+        "tag": "E58",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          9,
+          1
+        ]
+      },
+      {
+        "tag": "E59",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          7,
+          1
+        ]
+      },
+      {
+        "tag": "E60",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          12
+        ]
+      },
+      {
+        "tag": "E61",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          10
+        ]
+      },
+      {
+        "tag": "E62",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          8
+        ]
+      },
+      {
+        "tag": "E63",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          6
+        ]
+      },
+      {
+        "tag": "E64",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          4
+        ]
+      },
+      {
+        "tag": "E65",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          6,
+          2
+        ]
+      },
+      {
+        "tag": "E66",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          18,
+          2
+        ]
+      },
+      {
+        "tag": "E67",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          18,
+          4
+        ]
+      },
+      {
+        "tag": "E68",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          18,
+          6
+        ]
+      },
+      {
+        "tag": "E69",
+        "bp": "Data.Blueprints.Tower.F12_E26",
+        "position": [
+          18,
+          8
         ]
       },
       {
@@ -2903,168 +3064,6 @@
         "position": [
           8,
           7
-        ]
-      }
-    ],
-    "upper": [
-      {
-        "tag": "E26",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          7,
-          13
-        ]
-      },
-      {
-        "tag": "E49",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          9,
-          13
-        ]
-      },
-      {
-        "tag": "E50",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          11,
-          13
-        ]
-      },
-      {
-        "tag": "E51",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          13,
-          13
-        ]
-      },
-      {
-        "tag": "E54",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          17,
-          1
-        ]
-      },
-      {
-        "tag": "E55",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          15,
-          1
-        ]
-      },
-      {
-        "tag": "E56",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          13,
-          1
-        ]
-      },
-      {
-        "tag": "E57",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          11,
-          1
-        ]
-      },
-      {
-        "tag": "E58",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          9,
-          1
-        ]
-      },
-      {
-        "tag": "E59",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          7,
-          1
-        ]
-      },
-      {
-        "tag": "E60",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          12
-        ]
-      },
-      {
-        "tag": "E61",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          10
-        ]
-      },
-      {
-        "tag": "E62",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          8
-        ]
-      },
-      {
-        "tag": "E63",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          6
-        ]
-      },
-      {
-        "tag": "E64",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          4
-        ]
-      },
-      {
-        "tag": "E65",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          6,
-          2
-        ]
-      },
-      {
-        "tag": "E66",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          18,
-          2
-        ]
-      },
-      {
-        "tag": "E67",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          18,
-          4
-        ]
-      },
-      {
-        "tag": "E68",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          18,
-          6
-        ]
-      },
-      {
-        "tag": "E69",
-        "bp": "Data.Blueprints.Tower.F12_E26",
-        "position": [
-          18,
-          8
         ]
       }
     ]

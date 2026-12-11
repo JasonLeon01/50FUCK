@@ -1,0 +1,292 @@
+{
+  "name": "Tower20",
+  "frameRate": 30,
+  "assets": [
+    "/Game/Assets/Animations/Tower/Tower20/0_100_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/0_130_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/0_150_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/0_180_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/1_255_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/0_200_1.png",
+    "/Game/Assets/Animations/Tower/Tower20/0_255_1.png",
+    "/Game/Assets/Sounds/Tower/你是个sb_100_100.wav"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0,
+              16
+            ],
+            "rotation": 0,
+            "scale": [
+              0.3,
+              0.3
+            ]
+          },
+          "endFrame": {
+            "time": 0.05,
+            "position": [
+              0,
+              16
+            ],
+            "rotation": 0,
+            "scale": [
+              0.3,
+              0.3
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 1,
+          "startFrame": {
+            "time": 0.05,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              0.5,
+              0.5
+            ]
+          },
+          "endFrame": {
+            "time": 0.1,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 2,
+          "startFrame": {
+            "time": 0.1,
+            "position": [
+              0,
+              -16
+            ],
+            "rotation": 0,
+            "scale": [
+              0.8,
+              0.8
+            ]
+          },
+          "endFrame": {
+            "time": 0.15,
+            "position": [
+              0,
+              -16
+            ],
+            "rotation": 0,
+            "scale": [
+              0.8,
+              0.8
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.15,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              0.9,
+              0.9
+            ]
+          },
+          "endFrame": {
+            "time": 0.2,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              0.9,
+              0.9
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 5,
+          "startFrame": {
+            "time": 0.2,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.25,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 6,
+          "startFrame": {
+            "time": 0.25,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.3,
+            "position": [
+              0,
+              -24
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.15,
+            "position": [
+              24,
+              8
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.2,
+            "position": [
+              24,
+              8
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.2,
+            "position": [
+              24,
+              -8
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.25,
+            "position": [
+              24,
+              -8
+            ],
+            "rotation": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 7,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.9573242630385488,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.9573242630385488
+        }
+      ]
+    }
+  ],
+  "timeTags": [
+    {
+      "tag": "RMTargetFlash:5:255:255:85:170",
+      "time": 0.15
+    },
+    {
+      "tag": "RMAdd:Tower20",
+      "time": 0
+    }
+  ],
+  "type": "animation"
+}

@@ -2,6 +2,7 @@
 
 ---@brief Actor used to move between neighbouring floors or to a chosen map position.
 ---@class Source.MapActors.Teleporter.Teleporter: Source.MapActors.ConditionalActor
+---@field floorStepDistance integer
 ---@field Offset         sf.Vector2i
 ---@field stairDirection Enums.StairDirection
 ---@field stairSE        string

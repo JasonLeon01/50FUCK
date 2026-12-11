@@ -1,0 +1,67 @@
+"""Compare the last two sectors with XP, including the conditional and skipped stairs."""
+
+from collections import Counter
+from source import ROOT, read, source_map, xp
+from verify_second_sector import check_stair_landings
+from verify_third_sector import verify_pages
+
+
+def check():
+    check_stair_landings()
+    locale = (ROOT / "Scripts/Source/Locale/zh_CN.lua").read_text()
+    maps = {v["name"]: int(k) for k, v in xp("MapInfos").items()}
+    totals = Counter()
+    for name in read("Data/Maps/_info.json")["order"]:
+        game = read(f"Data/Maps/{name}.json")
+        top = game["layerOrder"][-1]
+        assert all(
+            not rows for layer, rows in game["actors"].items() if layer != top
+        ), name
+        if name == "Opening" or not 31 <= (floor := int(name[5:])) <= 49:
+            continue
+        src = source_map(maps[f"1:{floor}"])
+        w, h = src["width"], src["height"]
+        for z, layer in enumerate(("floor", "default", "upper")):
+            tiles = game["layers"][layer]["tiles"]
+            assert [
+                (v + 384 if v is not None else 0) for row in tiles for v in row[:w]
+            ] == src["data"]["data"][z * w * h : (z + 1) * w * h], name
+        actors = {int(a["tag"][1:]): a for a in game["actors"][top]}
+        assert len(actors) == len(game["actors"][top])
+        for event in src["events"].values():
+            eid = event["id"]
+            pages = event["pages"]
+            cmds = [
+                c for p in pages for c in p["list"] if c["code"] not in (0, 108, 408)
+            ]
+            if eid not in actors:
+                assert (
+                    eid in (3, 4, 5)
+                    or not cmds
+                    or [(c["code"], c["parameters"]) for c in cmds]
+                    == [(117, [24]), (116, [])]
+                ), (floor, eid)
+                continue
+            a = actors[eid]
+            assert a["position"] == [event["x"], event["y"]]
+            if a["bp"].startswith("Data.Blueprints.Teleportations."):
+                assert eid in (1, 2) and any(
+                    c["code"] == 117 and c["parameters"] == [7] for c in cmds
+                )
+                jump = sum(c["code"] == 122 and c["parameters"][0] == 2 for c in cmds)
+                assert (
+                    game.get("BPClassVarChanged", {})
+                    .get(a["tag"], {})
+                    .get("floorStepDistance", 1)
+                    == 1 + jump
+                )
+            else:
+                verify_pages(floor, a, event, locale)
+            totals["pages"] += len(pages)
+            totals["actors"] += 1
+        print(f"{floor}F: {len(actors)} actors")
+    print(f"{totals['actors']} actors, {totals['pages']} pages verified")
+
+
+if __name__ == "__main__":
+    check()

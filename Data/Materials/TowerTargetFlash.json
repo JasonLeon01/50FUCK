@@ -48,6 +48,16 @@
       "min": 0.0,
       "max": 1.0,
       "group": "Surface"
+    },
+    {
+      "id": "flashTint",
+      "type": "vec3",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "group": "Surface"
     }
   ],
   "graph": {
@@ -156,6 +166,14 @@
         "properties": {}
       },
       {
+        "id": "flashTint",
+        "type": "Parameter",
+        "inputs": {},
+        "properties": {
+          "id": "flashTint"
+        }
+      },
+      {
         "id": "flashAmount",
         "type": "Parameter",
         "inputs": {},
@@ -171,11 +189,10 @@
             "node": "HueShift_4",
             "port": "Value"
           },
-          "B": [
-            1.0,
-            1.0,
-            1.0
-          ],
+          "B": {
+            "node": "flashTint",
+            "port": "Value"
+          },
           "T": {
             "node": "flashAmount",
             "port": "Value"

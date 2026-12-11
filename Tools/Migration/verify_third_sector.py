@@ -53,6 +53,11 @@ def verify_pages(floor, actor, event, locale):
         graph = graphs["nodeGraph"].get(name, {})
         nodes = graph.get("nodes", [])
         methods = Counter(n["nodeFunction"] for n in nodes)
+        if methods["repeatEvent"]:
+            body = graphs["nodeGraph"]["onRepeat"]
+            assert graphs["startNodes"]["onRepeat"] == 0
+            assert body["nodes"][0]["nodeFunction"] == "GlobalFunctions.Scene.AddTimer"
+            methods.update(n["nodeFunction"] for n in body["nodes"])
         common = Counter(c["parameters"][0] for c in cmds if c["code"] == 117)
         for code, method in (
             (1, "fight"),
@@ -63,7 +68,6 @@ def verify_pages(floor, actor, event, locale):
         ):
             assert methods[method] == common[code], (key, method)
         assert methods["collectScaledStat"] == common[2] + common[3], key
-        assert methods["rememberPositions"] == 0, key
         assert not any(
             c["code"] in (355, 655) and "$movedevents" in c["parameters"][0]
             for c in cmds

@@ -102,6 +102,21 @@
       "name": "{S_MULTIPLY}",
       "desc": "{S_MULTIPLY_DESC}",
       "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "Backstep": {
+      "name": "{S_BACKSTEP}",
+      "desc": "{S_BACKSTEP_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "Progressive": {
+      "name": "{S_PROGRESSIVE}",
+      "desc": "{S_PROGRESSIVE_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "Chaos": {
+      "name": "{S_CHAOS}",
+      "desc": "{S_CHAOS_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
     }
   }
 }

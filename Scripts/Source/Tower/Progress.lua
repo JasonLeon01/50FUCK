@@ -38,6 +38,7 @@ end
 
 function Progress.Update(scene, delta)
     scene.towerElapsed = scene.towerElapsed + delta
+    require("Source.Tower.EventGraphic").UpdateFlash(scene.player, delta)
     if scene.player.route then
         scene.player:setForbiddenMoving(true)
         Motion.Update(scene.player, delta)

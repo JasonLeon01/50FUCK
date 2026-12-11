@@ -107,7 +107,7 @@ def check_stair_landings():
                 continue
             event = original[str(number)]
             x, y = actors[tag]["position"]
-            dx, dy = game["BPClassVarChanged"].get(tag, {}).get("Offset", [0, 0])
+            dx, dy = game.get("BPClassVarChanged", {}).get(tag, {}).get("Offset", [0, 0])
             assert [x + dx, y + dy] == [event["x"], event["y"]], (floor, tag)
 
 

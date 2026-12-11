@@ -67,6 +67,10 @@ def blueprint(n, e, map_tile):
             ):
                 page["turnOnMove"] = True
             move_type = original["move_type"]
+            if move_type == 3 and n in FLOORS[31:] and page["frequency"] < 6:
+                page["moveInterval"] = (
+                    (40 - 2 * page["frequency"]) * (6 - page["frequency"]) / 40
+                )
             if move_type in (1, 2):
                 page.update(
                     patrol="wander" if move_type == 1 else "approach",
@@ -79,6 +83,25 @@ def blueprint(n, e, map_tile):
                 page["moveInterval"] = (
                     (40 - 2 * page["frequency"]) * (6 - page["frequency"]) / 40
                 )
+    if n in FLOORS[31:]:
+        tileset = xp("Tilesets")[source_map(n)["tileset_id"]]
+        for info, original in zip(pages, e["pages"]):
+            tile = original["graphic"]["tile_id"]
+            if (
+                tile
+                and not original["through"]
+                and tileset["priorities"]["data"][tile] == 0
+            ):
+                info["terrainPassable"] = tileset["passages"]["data"][tile] & 15 != 15
+    if e["name"] == "黄门":
+        for info in pages:
+            info["yellowDoor"] = True
+    if n == 54 and any(p["graphic"]["tile_id"] == 682 for p in e["pages"]):
+        for info, original in zip(pages, e["pages"]):
+            # On tileset 3, an event tile with priority zero supplies the walkable ground.
+            info["passageTile"] = (
+                original["graphic"]["tile_id"] == 682 and not original["through"]
+            )
     if n == 35 and 61 <= e["id"] <= 68:
         pages[0]["decoration"] = True
     if n == 29:
@@ -109,14 +132,38 @@ def blueprint(n, e, map_tile):
     elif (n, e["id"]) == (67, 6):
         monster_id = 38
         pages[0]["decoration"] = True
+    if n in FLOORS[31:] and not monster_id:
+        # XP changes event names to enable combat after a disguise is revealed.
+        for page in e["pages"]:
+            script_text = "".join(
+                str(c["parameters"][0]) for c in page["list"] if c["code"] in (355, 655)
+            ).replace(chr(92), "")
+            form = re.search(
+                r'events\[@event_id\]\.event\.name\s*=\s*"怪物(\d+)', script_text
+            )
+            if form:
+                monster_id = int(form[1])
+                break
+        if n == 56 and 46 <= e["id"] <= 53:
+            monster_id = 55
+        if (n, e["id"]) == (21, 52):
+            monster_id = 30
     enemy = ENEMIES.get(monster_id) if monster_id is not None else None
     assert monster_id is None or enemy
     parent = "TowerEnemy" if enemy else "TowerEvent"
     attrs = dict(tickable=True, collisionEnabled=pages[0]["solid"], tag="")
     if enemy:
+        if n in FLOORS[31:]:
+            for page, original in zip(pages, e["pages"]):
+                if not any(
+                    c["code"] == 117 and c["parameters"] == [1]
+                    for c in original["list"]
+                ):
+                    page["decoration"] = True
         for page in pages:
             page["monster"] = monster_id
             if page["trigger"] == "contact" and (n, e["id"]) in {
+                (50, 35),
                 (25, 41),
                 (26, 30),
                 (31, 30),
@@ -125,7 +172,7 @@ def blueprint(n, e, map_tile):
                 if n == 26:
                     page["monster"] = 12
         attrs.update(ID=enemy, animatable=False)
-    if n in (19, 41) and e["id"] == 2:
+    if n in (19, 41, 50) and e["id"] == 2:
         parent = "TrialStair"
         attrs.update(
             stairDirection="Up",
@@ -155,6 +202,10 @@ def blueprint(n, e, map_tile):
             k = f"onPage{i}"
             graph["nodeGraph"][k] = f.graph()
             graph["startNodes"][k] = f.start
+            for event_name, body in f.subgraphs.items():
+                assert event_name not in graph["startNodes"]
+                graph["nodeGraph"][event_name] = body.graph()
+                graph["startNodes"][event_name] = body.start
     if n == 2:
         pages = pages[:1]
     if not graph["nodeGraph"] and all(
@@ -234,6 +285,21 @@ def generate(n, name):
             ],
         )
         actors[key] = []
+    if src["tileset_id"] == 3:
+        # On 36F only tile 682 covers the impassable ground with a walkable surface.
+        # Keep the barrier below the opaque ground so the original pixels still draw.
+        barrier = [
+            [
+                6 if value == 11 and layers["default"]["tiles"][y][x] != 298 else None
+                for x, value in enumerate(row)
+            ]
+            for y, row in enumerate(layers["floor"]["tiles"])
+        ]
+        layers = {
+            "barrier": dict(layers["floor"], layerName="barrier", tiles=barrier),
+            **layers,
+        }
+        actors["barrier"] = []
     for eid, e in sorted(src["events"].items(), key=lambda x: int(x[0])):
         k = int(eid)
         tag = f"E{k:02}"
@@ -251,7 +317,9 @@ def generate(n, name):
             # The opening turns S34 off after common event 21. Common event 7
             # then resolves the destination stair itself (E01 up, E02 down).
             x, y = e["x"], e["y"]
-            assert all(layer["tiles"][y][x] in (None, 11) for layer in layers.values())
+            assert all(
+                layer["tiles"][y][x] in (None, 11, 298) for layer in layers.values()
+            )
             assert not any(
                 other["id"] > 5 and (other["x"], other["y"]) == (x, y)
                 for other in src["events"].values()
@@ -274,7 +342,15 @@ def generate(n, name):
                 changes[tag] = dict(
                     conditionVariable="V214", conditionOperator=">=", conditionValue=13
                 )
-            if k == 2 and n in (19, 41):
+            if k == 2 and n in (19, 41, 50):
+                bp = blueprint(n, e, None)
+            if (n, k) == (58, 2):
+                changes[tag] = dict(
+                    conditionVariable="V187", conditionOperator=">=", conditionValue=4
+                )
+            if (n, k) in ((60, 2), (62, 1)):
+                changes[tag] = dict(floorStepDistance=2)
+            if (n, k) == (66, 2):
                 bp = blueprint(n, e, None)
             counts["stairs"] += 1
         elif (
@@ -291,12 +367,8 @@ def generate(n, name):
         else:
             bp = blueprint(n, e, layers["default"]["tiles"][e["y"]][e["x"]])
         if bp:
-            # XP draws the 6F remaining-count event over the top wall tile.
-            above_wall = (
-                n in FLOORS[11:]
-                and layers["upper"]["tiles"][e["y"]][e["x"]] is not None
-            )
-            layer = "upper" if (n, k) == (27, 48) or above_wall else "default"
+            # Draw every XP event above the terrain, including controllers with later visible pages.
+            layer = next(reversed(layers))
             actors[layer].append(dict(tag=tag, bp=bp, position=[e["x"], e["y"]]))
     write(
         f"Data/Maps/{name}.json",
@@ -309,7 +381,11 @@ def generate(n, name):
             ambientLight=[255, 255, 255, 255],
             actors=actors,
             bgm=(
-                "/Game/Assets/Musics/section3.mp3"
+                "/Game/Assets/Musics/section5.mp3"
+                if 41 <= FLOOR_NUMBER[n] <= 49
+                else "/Game/Assets/Musics/section4.mp3"
+                if 31 <= FLOOR_NUMBER[n] <= 40
+                else "/Game/Assets/Musics/section3.mp3"
                 if FLOOR_NUMBER[n] >= 21
                 else "/Game/Assets/Musics/section2.mp3"
                 if FLOOR_NUMBER[n] >= 11
@@ -330,7 +406,7 @@ def generate(n, name):
                 turbulence=0.5,
                 seed=0,
             ),
-            BPClassVarChanged=changes,
+            **({"BPClassVarChanged": changes} if n != 44 or changes else {}),
             type="map",
         ),
     )

@@ -12,6 +12,7 @@ local _METADATA = {
         onPage6 = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },
         onPage7 = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },
         onPage8 = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },
+        onRepeat = { type = "event", parameters = {}, ["return"] = {}, ExecSplit = { "default", default = "nil" } },
         startCountdown = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
@@ -134,6 +135,14 @@ local _METADATA = {
             LatentStates = { "Finished", Finished = { true } }
         },
         fight = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },
+            Latent = true,
+            LatentStates = { "Finished", Finished = { true } }
+        },
+        repeatEvent = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
             default = { [1] = "self" },
@@ -392,6 +401,69 @@ local _METADATA = {
             ExecSplit = { "default", default = "nil" }
         },
         nuclearDamage = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        setEventName = {
+            type = "function",
+            parameters = { "self", "event", "name", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, event = "int", name = "string" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        setCaptainPitch = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        playCaptainVoice = {
+            type = "function",
+            parameters = { "self", "file", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, file = "string" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        playerJumpTo = {
+            type = "function",
+            parameters = { "self", "event", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, event = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        jumpToCell = {
+            type = "function",
+            parameters = { "self", "x", "y", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, x = "int", y = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        jumpRandom = {
+            type = "function",
+            parameters = { "self", "distance", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, distance = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        coverMap = {
+            type = "function",
+            parameters = { "self", "event", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, event = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        refreshCaptains = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        smashDamage = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
             default = { [1] = "self" },

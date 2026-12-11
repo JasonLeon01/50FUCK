@@ -47,6 +47,11 @@ def extract():
         TOWER_SWORD="铁剑",
         TOWER_SHIELD="铁盾",
         TOWER_SILVER_SWORD="银剑",
+        TOWER_KNIGHT_SWORD="骑士剑",
+        TOWER_HOLY_SWORD="圣剑",
+        TOWER_KNIGHT_SHIELD="骑士盾",
+        TOWER_HOLY_SHIELD="圣盾",
+        TOWER_SACRED_SHIELD="神圣盾",
         TOWER_SACRED_SWORD="神圣剑",
         TOWER_SILVER_SHIELD="银盾",
         S_FIRST=xp("Skills")[5]["name"].split(":")[0],
@@ -85,7 +90,18 @@ def extract():
         S_HARD="饭桶",
         S_HARD_DESC=xp("Skills")[4]["description"],
     )
-    for i, key in ((7, "HalfDefense"), (10, "ArmorBreak"), (18, "Multiply")):
+    for i, key in (
+        (7, "HalfDefense"),
+        (10, "ArmorBreak"),
+        (18, "Multiply"),
+        (17, "Backstep"),
+        (21, "Progressive"),
+        (27, "Chaos"),
+        (9, "Domain"),
+        (24, "Flank"),
+        (25, "Blockade"),
+        (8, "MultiHit"),
+    ):
         ui["S_" + key.upper()] = xp("Skills")[i]["name"].split(":")[0]
         ui["S_" + key.upper() + "_DESC"] = xp("Skills")[i]["description"]
     story = {}

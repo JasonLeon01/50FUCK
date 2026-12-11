@@ -376,42 +376,9 @@ function Player:activateItem(itemID)
         self:addAttr("HP", self:getAttr("HP", true))
         return GlobalCore.GameplayAbilityResult.Success("HolyWater", {})
     end
-    if itemID == "BreakWall" and self:hasItem(itemID) then
-        local map = assert(self:getMap())
-        ---@cast map GameMap
-        local scene = map:getScene()
-        ---@cast scene Source.Scenes.SceneMap.SceneMap
-        local pos = self:getMapCell()
-        local TowerEvent = require("Source.MapActors.TowerEvent")
-        local broken = {}
-        local used = false
-        for _, offset in ipairs({ { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } }) do
-            local cell = sf.Vector2i.new(pos.x + offset[1], pos.y + offset[2])
-            local tile = map:getTerrainTile("default", cell)
-            if tile == 5 or tile == 6 or tile == 7 then
-                broken[#broken + 1] = cell
-                used = true
-            end
-            for _, actor in ipairs(map:getAllActors()) do
-                if not Class.isInstance(actor, TowerEvent) then
-                    goto nextActor
-                end
-                ---@cast actor Source.MapActors.TowerEvent
-                if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapCell() == cell then
-                    actor:setLocal("A", true)
-                    actor:eraseUntilExit()
-                    scene:recordDestroyedActor(actor)
-                    used = true
-                end
-                ::nextActor::
-            end
-        end
-        if used then
-            local changed = map:setTerrainTiles("default", broken, nil)
-            scene:recordTerrainDestructions("default", changed)
-            self:removeItem(itemID, 1)
-        end
-        return GlobalCore.GameplayAbilityResult.Success("BreakWall", {})
+    local towerItems = require("Source.Tower.Items")
+    if self:hasItem(itemID) and towerItems.Use(self, itemID) then
+        return GlobalCore.GameplayAbilityResult.Success(itemID, {})
     end
     return self
         :getAbilitySystemComponent()

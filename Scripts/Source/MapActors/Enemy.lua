@@ -71,10 +71,20 @@ function Enemy:init(texture, rect, tag)
     self._defeatFinalised = false
     local abilitySystem = self:getAbilitySystemComponent()
     abilitySystem:giveAbility(MotaBattleAbility.new(), "Builtin.MotaBattle")
-    for _, specialID in ipairs(table.orderedStringKeys(self.attributes.special)) do
+    self:replaceSpecials(self.attributes.special)
+end
+
+function Enemy:replaceSpecials(specials)
+    local abilitySystem = self:getAbilitySystemComponent()
+    for _, handle in ipairs(self.specialHandles or {}) do
+        abilitySystem:removeActiveGameplayEffect(handle)
+    end
+    self.specialHandles = {}
+    self.attributes.special = deepcopy(specials)
+    for _, specialID in ipairs(table.orderedStringKeys(specials)) do
         ---@cast specialID Enums.GeneralData.Special
         local effect = SpecialAbilities.CreateEffect(specialID, self.attributes.special[specialID])
-        abilitySystem:applyGameplayEffectSpec(
+        self.specialHandles[#self.specialHandles + 1] = abilitySystem:applyGameplayEffectSpec(
             GameplayEffectSpec.new(
                 effect, GameplayEventData.new(self, self, GameplayConstants.SPECIAL_INITIALISE_EVENT), 1,
                 GameplayConstants.SPECIAL_PREFIX .. specialID

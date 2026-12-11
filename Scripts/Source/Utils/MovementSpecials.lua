@@ -153,7 +153,14 @@ function MovementSpecials.Preview(enemies, player, playerPosition, ignoredEnemie
     for _, pair in ipairs(flankPairs) do
         local first = positionMap:get(pair[1])
         local second = positionMap:get(pair[2])
-        if first ~= nil and second ~= nil then
+        if first and second and first.enemy.profile and second.enemy.profile then
+            if first.enemy.ID == second.enemy.ID and not (ignoredEnemySet and
+                (ignoredEnemySet[first.enemy] or ignoredEnemySet[second.enemy])) then
+                local damage = math.max(0, player.attributes.HP - totalDamage) // 2
+                totalDamage = totalDamage + damage
+                sources[#sources + 1] = { enemy = first.enemy, special = Special.Flank, damage = damage }
+            end
+        elseif first ~= nil and second ~= nil then
             for _, candidate in ipairs({ first, second }) do
                 if ignoredEnemySet == nil or not ignoredEnemySet[candidate.enemy] then
                     totalDamage = totalDamage + candidate.damage
@@ -182,7 +189,13 @@ function MovementSpecials.CollectEnemies(gameMap)
         if Class.isInstance(actor, Enemy) and not actor:isDestroyed() and actor:isVisibleInHierarchy() then
             ---@cast actor Source.MapActors.Enemy
             local abilitySystem = actor:getAbilitySystemComponent()
-            if abilitySystem:hasMatchingGameplayTag(GameplayConstants.MOVEMENT_HAZARD_TAG) then
+            local active = true
+            if Class.isInstance(actor, require("Source.MapActors.TowerEnemy")) then
+                ---@cast actor Source.MapActors.TowerEnemy
+                active = actor.page ~= nil and not actor.page.decoration
+                    and gameMap:getScene():getGameInstance():getVariable("S57") ~= 1
+            end
+            if active and abilitySystem:hasMatchingGameplayTag(GameplayConstants.MOVEMENT_HAZARD_TAG) then
                 enemies[#enemies + 1] = actor
             end
         end

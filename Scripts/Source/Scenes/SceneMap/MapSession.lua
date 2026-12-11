@@ -102,7 +102,8 @@ function MapSession:replaceMap(mapPath, initialPosition)
     end
     local player = self._scene:getPlayer()
     gameMap:setPlayer(player)
-    gameMap:spawnActor(player, "default")
+    local actorLayer = gameMap:isWorldMap() and "default" or mapData.layerOrder[#mapData.layerOrder]
+    gameMap:spawnActor(player, actorLayer)
     refreshBillboardLocales(gameMap)
     return mapFile, mapData
 end

@@ -69,7 +69,8 @@ local function admit(scene, map, reserve)
     local actor = assert(Data.GenActorFromClassPath("Data.Blueprints.Tower." .. reserve.profile,
         "Spawn" .. serial, { ID = reserve.id }))
     actor:setMapPosition(sf.Vector2f.new(origin.x, origin.y))
-    map:spawnActor(actor, "default")
+    local layers = map:getTilemap():getLayerNameList()
+    map:spawnActor(actor, layers[#layers])
     scene:recordAddedActor(actor)
     inst:setVariable("SpawnSerial", serial)
     reserve.count = reserve.count - 1

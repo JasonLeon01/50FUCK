@@ -16,8 +16,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, monster = 4 },
     },
     F01_E09 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F01_E16 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -182,12 +182,12 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
     },
     F03_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F03_E10 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F03_E13 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -367,8 +367,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F06_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F06_E18 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
@@ -432,12 +432,12 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
     },
     F07_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F07_E08 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F07_E24 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255 },
@@ -484,23 +484,23 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F08_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F08_E07 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F08_E10 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { V138 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 223 },
-        { trigger = "action", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 960, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { V138 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 223, yellowDoor = true },
+        { trigger = "action", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 960, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F08_E11 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, quickOpen = true },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true, quickOpen = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F08_E15 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -543,8 +543,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, monster = 16 },
     },
     F09_E10 = {
-        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,right", speed = 6, frequency = 6, loop = true, skip = true },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,right", speed = 6, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F09_E18 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -827,19 +827,19 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F11_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F11_E08 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { S105 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S105 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F11_E12 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { S105 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 223 },
-        { trigger = "action", requires = { S105 = 1, B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 960, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S105 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 223, yellowDoor = true },
+        { trigger = "action", requires = { S105 = 1, B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 960, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F11_E13 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -950,9 +950,9 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F12_E11 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "touch", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F12_E18 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 32, 0, 32, 32 }, animated = true, opacity = 255 },
@@ -1029,15 +1029,15 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F12_E82 = {
-        { trigger = "parallel", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F12_E95 = {
-        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S111 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F12_E102 = {
         { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
@@ -1050,8 +1050,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
     },
     F13_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F13_E07 = {
         { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
@@ -1063,9 +1063,9 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F13_E10 = {
-        { trigger = "parallel", requires = { S107 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S107 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F13_E12 = {
         { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 200 },
@@ -1118,9 +1118,9 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F14_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "contact", requires = { S115 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { S115 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F14_E23 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
@@ -1372,12 +1372,12 @@ return {
         { trigger = "action", requires = { S136 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F16_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { S121 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223 },
-        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S121 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223, yellowDoor = true },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F16_E14 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -1533,13 +1533,13 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F18_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "contact", requires = { S126 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, speed = 4 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, speed = 4 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { S126 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, speed = 4, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, speed = 4, yellowDoor = true },
     },
     F18_E09 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F18_E14 = {
         { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -1638,9 +1638,9 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
     },
     F19_E06 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "parallel", requires = { S127 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S127 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F19_E13 = {
         { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -1780,8 +1780,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F21_E10 = {
-        { trigger = "contact", requires = { S131 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 3, frequency = 5, loop = true, skip = true, forward = "down", moveInterval = 0.75 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S131 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 3, frequency = 5, loop = true, skip = true, forward = "down", moveInterval = 0.75, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F21_E11 = {
         { trigger = "contact", requires = { S131 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 3, frequency = 5, loop = true, skip = true, forward = "down", moveInterval = 0.75 },
@@ -2002,6 +2002,1762 @@ return {
     },
     F30_E20 = {
         { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E14 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,left,up,right", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E15 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,up,right,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E16 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,right,down,left", speed = 3, frequency = 6, loop = true, skip = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E17 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "right,down,left,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E18 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,down,left,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E20 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "left,up,right,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E23 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255, patrol = "downRight,upLeft", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E24 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255, patrol = "upLeft,downRight", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E25 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E26 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E27 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E28 = {
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "right,left", speed = 5, frequency = 4, loop = true, skip = true, moveInterval = 1.6, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 6 },
+    },
+    F31_E29 = {
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "left,right", speed = 4, frequency = 5, loop = true, skip = true, moveInterval = 0.75, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 6 },
+    },
+    F31_E30 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "contact", requires = { S135 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "right", speed = 5, frequency = 6, loop = true, skip = true, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F31_E31 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "contact", requires = { S135 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "left", speed = 5, frequency = 6, loop = true, skip = true, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F31_E32 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "auto", requires = { S137 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F31_E36 = {
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "wander", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0, monster = 24 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 24 },
+    },
+    F31_E37 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, monster = 24 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 24 },
+    },
+    F31_E38 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 19 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 19 },
+    },
+    F31_E40 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 25 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 25 },
+    },
+    F31_E41 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/036-Monster06.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 28 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 28 },
+    },
+    F31_E42 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E43 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E45 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E46 = {
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 5, terrainPassable = false, breakable = true },
+        { trigger = "parallel", requires = { S135 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F31_E47 = {
+        { trigger = "parallel", requires = { S135 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F31_E48 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E49 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E50 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E51 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E62 = {
+        { trigger = "auto", requires = { V216 = 12 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F31_E63 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F31_E64 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 26 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 26 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 26 },
+    },
+    F32_E02 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 32, 992, 32, 32 }, animated = false, opacity = 255, terrainPassable = true },
+        { trigger = "touch", requires = { S140 = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 32, 992, 32, 32 }, animated = false, opacity = 255, terrainPassable = true },
+    },
+    F32_E22 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E26 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 6 },
+    },
+    F32_E28 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F32_E29 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F32_E31 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "touch", requires = { V221 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "auto", requires = { S139 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+    },
+    F32_E32 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/036-Monster06.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 21 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 21 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 21 },
+    },
+    F32_E34 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V145 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E35 = {
+        { trigger = "action", requires = { V173 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 0, speed = 5, decoration = true, monster = 52 },
+        { trigger = "contact", requires = { V173 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase", speed = 5, frequency = 6, loop = true, skip = true, monster = 52, charge = true },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, decoration = true, monster = 52 },
+        { trigger = "action", requires = { V173 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+    },
+    F32_E36 = {
+        { trigger = "auto", requires = { V173 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V173 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V219 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V173 = 3 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V173 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E37 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E38 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/002-npc02.png", rect = { 0, 64, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { S141 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/002-npc02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/002-npc02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255 },
+    },
+    F32_E40 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 12 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E41 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 11 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E44 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true },
+        { trigger = "contact", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F32_E45 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 992, 32, 32 }, animated = true, opacity = 255, terrainPassable = false },
+    },
+    F32_E48 = {
+        { trigger = "parallel", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E49 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 10 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E50 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 9 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E51 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E52 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 7 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E53 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E54 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 5 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E55 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E56 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 3 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E57 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E58 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V221 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E66 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F32_E67 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V145 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E68 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 32, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,left,left", speed = 3, frequency = 4, loop = true, skip = true, turnOnMove = true, moveInterval = 1.6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F32_E69 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F33_E07 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { V223 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E08 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { V223 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { V164 = 5 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E09 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,right,right,right,down,down,down,down,left,left,left,left,left,up,up,up,up", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E11 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,right,right,down,down,down,down,left,left,left,left,left,up,up,up,up,right", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E19 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S143 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "jumpPlayer,pause:1,jumpPlayer,pause:1,pause:1,jumpPlayer,jumpPlayer,pause:1", speed = 3, frequency = 4, loop = true, skip = true, moveInterval = 1.6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E20 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S143 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "jumpPlayer,pause:1,pause:1,jumpPlayer,pause:1,jumpPlayer,jumpPlayer,pause:1", speed = 3, frequency = 4, loop = true, skip = true, moveInterval = 1.6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E21 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S142 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E22 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S143 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "jumpPlayer,pause:1,jumpPlayer,pause:1,pause:1,jumpPlayer,jumpPlayer,pause:1,jumpPlayer,pause:1,pause:1,pause:1,pause:1,pause:1", speed = 3, frequency = 5, loop = true, skip = true, moveInterval = 0.75 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E27 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 15 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 15 },
+    },
+    F33_E30 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, monster = 24 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 24 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 24 },
+    },
+    F33_E39 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V162 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E40 = {
+        { trigger = "auto", requires = { V223 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V223 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V223 = 3 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V223 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V223 = 5 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V223 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E41 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F33_E42 = {
+        { trigger = "action", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V162 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V164 = 5 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V164 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E44 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E47 = {
+        { trigger = "action", requires = { V223 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 0, speed = 5, decoration = true, monster = 53 },
+        { trigger = "auto", requires = { V223 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, monster = 53 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, decoration = true, monster = 53 },
+        { trigger = "auto", requires = { V223 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, monster = 53 },
+        { trigger = "action", requires = { C = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, decoration = true, monster = 53 },
+        { trigger = "action", requires = { V223 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 53 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 53 },
+    },
+    F33_E48 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F33_E49 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,right,down,down,down,down,left,left,left,left,left,up,up,up,up,right,right", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E50 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,down,down,down,down,left,left,left,left,left,up,up,up,up,right,right,right", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E51 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,down,down,down,down,left,left,left,left,left,up,up,up,up,right,right,right,right", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E52 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,down,down,left,left,left,left,left,up,up,up,up,right,right,right,right,right", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E53 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,down,left,left,left,left,left,up,up,up,up,right,right,right,right,right,down", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E54 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,left,left,left,left,left,up,up,up,up,right,right,right,right,right,down,down", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E55 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,left,left,left,left,left,up,up,up,up,right,right,right,right,right,down,down,down", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E56 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,left,left,left,up,up,up,up,right,right,right,right,right,down,down,down,down", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E57 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,left,left,up,up,up,up,right,right,right,right,right,down,down,down,down,left", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E58 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,left,up,up,up,up,right,right,right,right,right,down,down,down,down,left,left", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E59 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,up,up,up,up,right,right,right,right,right,down,down,down,down,left,left,left", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E60 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,up,up,up,up,right,right,right,right,right,down,down,down,down,left,left,left,left", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E61 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,up,up,right,right,right,right,right,down,down,down,down,left,left,left,left,left", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E62 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,up,right,right,right,right,right,down,down,down,down,left,left,left,left,left,up", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E63 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,right,right,right,right,right,down,down,down,down,left,left,left,left,left,up,up", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E64 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,right,right,right,right,right,down,down,down,down,left,left,left,left,left,up,up,up", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F33_E65 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F33_E66 = {
+        { trigger = "touch", requires = { S142 = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 32, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,down,down,left,left,up,up", speed = 5, frequency = 2, loop = true, skip = true, moveInterval = 3.6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F33_E67 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F33_E68 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F34_E07 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "upRight,upRight,upLeft,upLeft,downLeft,downLeft,downRight,downRight", speed = 4, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F34_E25 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F34_E29 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 25 },
+        { trigger = "touch", requires = { V146 = 8 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 25 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 25 },
+    },
+    F34_E32 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "sound:盐铁桶子32F:80:100,pause:80,jumpPlayer,pause:80", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E33 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:40,sound:盐铁桶子32F:80:100,pause:80,jumpPlayer,pause:40", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E34 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:35,sound:盐铁桶子32F:80:110,pause:70,jumpPlayer,pause:35", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E35 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:50,sound:盐铁桶子32F:80:110,pause:70,jumpPlayer,pause:20", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E38 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:60,sound:盐铁桶子32F:80:130,pause:60,jumpPlayer", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E40 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:40,sound:盐铁桶子32F:80:130,pause:60,jumpPlayer,pause:20", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E44 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:10,sound:盐铁桶子32F:80:150,pause:40,jumpPlayer,pause:30", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E46 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 54 },
+        { trigger = "contact", requires = { S144 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "pause:100,sound:盐铁桶子32F:80:80,pause:100,jumpPlayer", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, monster = 54 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "parallel", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 54 },
+        { trigger = "action", requires = { V226 = 20 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 54 },
+    },
+    F34_E47 = {
+        { trigger = "touch", requires = { V146 = 8 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F34_E52 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "parallel", requires = { S144 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F34_E53 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/nima.png", rect = { 0, 0, 32, 48 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F34_E55 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, breakable = true },
+    },
+    F34_E56 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F34_E74 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 220, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E09 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/039-Monster09.png", rect = { 0, 0, 96, 96 }, animated = true, opacity = 255, monster = 33 },
+        { trigger = "auto", requires = { S145 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/039-Monster09.png", rect = { 0, 0, 96, 96 }, animated = true, opacity = 255, monster = 33 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 33 },
+    },
+    F35_E10 = {
+        { trigger = "touch", requires = { V147 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E11 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V147 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E12 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 0, terrainPassable = false },
+        { trigger = "action", requires = { V147 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E20 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 200, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E21 = {
+        { trigger = "touch", requires = { V165 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, speed = 5 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E22 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E29 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E40 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S146 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E46 = {
+        { trigger = "parallel", requires = { S146 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E48 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S146 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F35_E60 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 200, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E61 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F35_E62 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E68 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E72 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E73 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E74 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E75 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E76 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 52 },
+    },
+    F35_E78 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { V165 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "contact", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 1184, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F36_E06 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true, passageTile = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, yellowDoor = true, passageTile = true },
+    },
+    F36_E09 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true, passageTile = false },
+        { trigger = "touch", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255, yellowDoor = true, passageTile = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, yellowDoor = true, passageTile = true },
+    },
+    F36_E10 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, passageTile = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true },
+    },
+    F36_E12 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 5, terrainPassable = false, passageTile = false, breakable = true },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, passageTile = false, breakable = true },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, passageTile = false, breakable = true },
+    },
+    F36_E32 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "down,right,right,up,up,left,left,down", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, passageTile = false, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 6 },
+    },
+    F36_E33 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "up,left,left,down,down,right,right,up", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, passageTile = false, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 6 },
+    },
+    F36_E34 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, passageTile = false, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 6 },
+    },
+    F36_E36 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/033-Monster03.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "left,down,down,right,right,up,up,left", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, passageTile = false, monster = 15 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 15 },
+    },
+    F36_E37 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, passageTile = false, monster = 24 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 24 },
+    },
+    F36_E39 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, passageTile = false, monster = 25 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 25 },
+    },
+    F36_E42 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "right,up,up,left,left,down,down,right", speed = 3, frequency = 3, loop = true, skip = true, moveInterval = 2.55, passageTile = false, monster = 25 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 25 },
+    },
+    F36_E43 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/036-Monster06.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, passageTile = false, monster = 28 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 28 },
+    },
+    F36_E46 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, passageTile = false, monster = 19 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 64, 1184, 32, 32 }, animated = false, opacity = 255, terrainPassable = true, passageTile = true, decoration = true, monster = 19 },
+    },
+    F36_E48 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F37_E07 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E16 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E19 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E29 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E31 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E32 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 0, 64, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E33 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E37 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E38 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F37_E49 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E07 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F38_E12 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E13 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E14 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E15 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E16 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E17 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+    },
+    F38_E18 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+    },
+    F38_E19 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+    },
+    F38_E24 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 64, 64, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E36 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, monster = 18 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 18 },
+    },
+    F38_E39 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/036-Monster06.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 21 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 21 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 21 },
+    },
+    F38_E41 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V166 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E42 = {
+        { trigger = "action", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "parallel", requires = { V167 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F38_E43 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E44 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E46 = {
+        { trigger = "auto", requires = { S147 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 55 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 55 },
+    },
+    F38_E54 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 55 },
+        { trigger = "auto", requires = { S148 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 55 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 55 },
+    },
+    F38_E55 = {
+        { trigger = "parallel", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E60 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 32, 32, 32 }, animated = false, opacity = 255, patrol = "right,up,down,right,left,up,down,left", speed = 3, frequency = 4, loop = true, skip = true, turnOnMove = true, moveInterval = 1.6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F38_E61 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 32, 32, 32 }, animated = false, opacity = 255, patrol = "right,up,down,right,left,up,down,left", speed = 3, frequency = 3, loop = true, skip = true, turnOnMove = true, moveInterval = 2.55 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E06 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { V176 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E07 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { V176 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E08 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { V176 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E13 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,right,right,down,down,down,down,left,left,left,left,up,up,up,up", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 6, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E14 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,right,down,down,down,down,left,left,left,left,up,up,up,up,right", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E15 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223, yellowDoor = true },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E18 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "touch", requires = { V176 = 6 }, solid = false, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E19 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E20 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E22 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E23 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F39_E24 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F39_E34 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E35 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E37 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 1184, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E38 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,down,down,left,left,left,left,up,up,up,up,right,right,right,right", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 6, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E39 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,down,left,left,left,left,up,up,up,up,right,right,right,right,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E40 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,left,left,up,up,up,up,right,right,right,right,down,down,down,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 6, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E41 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,left,up,up,up,up,right,right,right,right,down,down,down,down,left", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E42 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,up,up,right,right,right,right,down,down,down,down,left,left,left,left", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 6, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E43 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,up,right,right,right,right,down,down,down,down,left,left,left,left,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "contact", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255, patrol = "wander", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E44 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,right,down,down,down,down,left,left,left,left,up,up,up,up,right,right", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E45 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "right,down,down,down,down,left,left,left,left,up,up,up,up,right,right,right", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E46 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,down,left,left,left,left,up,up,up,up,right,right,right,right,down,down", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E47 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "down,left,left,left,left,up,up,up,up,right,right,right,right,down,down,down", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E48 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,left,up,up,up,up,right,right,right,right,down,down,down,down,left,left", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E49 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "left,up,up,up,up,right,right,right,right,down,down,down,down,left,left,left", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E50 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,up,right,right,right,right,down,down,down,down,left,left,left,left,up,up", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E51 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "up,right,right,right,right,down,down,down,down,left,left,left,left,up,up,up", speed = 3, frequency = 6, loop = true, skip = true, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F39_E52 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 56 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 56 },
+    },
+    F39_E53 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 56 },
+        { trigger = "auto", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, breakable = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true, decoration = true, monster = 56 },
+    },
+    F39_E55 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "contact", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { C = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F39_E56 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F39_E57 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 1184, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E59 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F39_E60 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E11 = {
+        { trigger = "parallel", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E14 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/034-Monster04.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 6 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 6 },
+    },
+    F40_E16 = {
+        { trigger = "auto", requires = { S151 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S152 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S153 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V187 = 3 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E17 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S154 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V228 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223 },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F40_E19 = {
+        { trigger = "action", requires = { S152 = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F40_E21 = {
+        { trigger = "contact", requires = { S152 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase,chase,chase,chase,chase,chase,chase,chase,chase,chase,sound:盐铁桶子冷笑:90:100,jumpPlayer,pause:15", speed = 3, frequency = 6, loop = true, skip = true, monster = 56 },
+        { trigger = "parallel", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 56 },
+    },
+    F40_E22 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E24 = {
+        { trigger = "contact", requires = { S152 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase", speed = 4, frequency = 6, loop = true, skip = true, monster = 56 },
+        { trigger = "parallel", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 56 },
+    },
+    F40_E28 = {
+        { trigger = "contact", requires = { S152 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase,chase,chase,chase,chase,chase,sound:盐铁桶子冷笑:90:100,jumpPlayer,pause:15,chase,chase,chase,chase", speed = 3, frequency = 6, loop = true, skip = true, monster = 56 },
+        { trigger = "parallel", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 56 },
+    },
+    F40_E32 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E33 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 57 },
+        { trigger = "contact", requires = { S152 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "flee,flee,flee,flee,flee,flee,sound:盐铁桶子绷不住笑了:100:100,jumpAway:8,pause:10", speed = 4, frequency = 6, loop = true, skip = true, monster = 57 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 57 },
+    },
+    F40_E35 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E36 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E37 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E38 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E39 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E40 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E41 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E42 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E43 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E44 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E45 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E46 = {
+        { trigger = "parallel", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V187 = 4, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E47 = {
+        { trigger = "auto", requires = { V187 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E49 = {
+        { trigger = "contact", requires = { S152 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase,chase,sound:盐铁桶子冷笑:90:100,jumpPlayer,pause:15,chase,chase,chase,chase,chase,chase,chase,chase", speed = 3, frequency = 6, loop = true, skip = true, monster = 56 },
+        { trigger = "parallel", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 56 },
+    },
+    F40_E52 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S151 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V187 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F40_E56 = {
+        { trigger = "contact", requires = { S152 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase,chase,chase,chase,chase,chase,sound:盐铁桶子冷笑:90:100,jumpPlayer,pause:15,chase,chase,chase,chase,chase,chase,chase,chase,chase,chase", speed = 3, frequency = 6, loop = true, skip = true, monster = 56 },
+        { trigger = "parallel", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 56 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 56 },
+    },
+    F41_E12 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F41_E33 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V168 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E34 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V168 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { C = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E35 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E39 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E41 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E42 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E43 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/031-Monster01.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 7 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 7 },
+    },
+    F41_E45 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "upRight,downRight,downLeft,upLeft", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E46 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "upLeft,upRight,downRight,downLeft", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E47 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "upLeft,downLeft,downRight,upRight", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E48 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "upRight,upLeft,downLeft,downRight", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E49 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 29 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 29 },
+    },
+    F41_E51 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 30 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
+    },
+    F41_E52 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = true, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
+        { trigger = "touch", requires = { V168 = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = true, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 30 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
+    },
+    F41_E53 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F41_E55 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V168 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E57 = {
+        { trigger = "action", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "parallel", requires = { V168 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
+    },
+    F41_E58 = {
+        { trigger = "touch", requires = { V168 = 4 }, solid = false, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E59 = {
+        { trigger = "auto", requires = { V168 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V168 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E61 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 1184, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E62 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 1184, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E63 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F41_E64 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "right,right,right,right,right,right,right,right,right,right,right,right,right,left,left,left,left,left,left,left,left,left,left,left,left,left", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E66 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "left,left,left,left,left,left,left,left,left,left,left,left,left,right,right,right,right,right,right,right,right,right,right,right,right,right", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E69 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "right,right,right,right,right,right,right,right,right,right,right,right,right,left,left,left,left,left,left,left,left,left,left,left,left,left", speed = 5, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E70 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "left,left,left,left,left,left,left,left,left,left,left,left,left,right,right,right,right,right,right,right,right,right,right,right,right,right", speed = 5, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E75 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "right,right,right,down,down,down,down,left,left,left,up,up,up,up", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E76 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "left,left,left,down,down,down,down,right,right,right,up,up,up,up", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E77 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "right,right,right,up,up,up,up,left,left,left,down,down,down,down", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E78 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "left,left,left,up,up,up,up,right,right,right,down,down,down,down", speed = 6, frequency = 6, loop = true, skip = true, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F41_E88 = {
+        { trigger = "auto", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E10 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E24 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E27 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E31 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F42_E35 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 30 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
+    },
+    F42_E38 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 27 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 27 },
+    },
+    F42_E39 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E40 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5 },
+        { trigger = "action", requires = { V177 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5 },
+        { trigger = "action", requires = { V177 = 6 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E41 = {
+        { trigger = "auto", requires = { V177 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V177 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E42 = {
+        { trigger = "action", requires = { V177 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 0 },
+        { trigger = "action", requires = { V177 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F42_E43 = {
+        { trigger = "action", requires = { V177 = 4 }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 0, decoration = true, monster = 34 },
+        { trigger = "contact", requires = { V177 = 8 }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F43_E08 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "parallel", requires = { S64 = 1, V169 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { S64 = 1, B = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, yellowDoor = true },
+    },
+    F43_E14 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "right,down,down,down,down,left,left,up,up,up,up,right", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E19 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "down,down,down,down,left,left,up,up,up,up,right,right", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E21 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 96, 64, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E29 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F43_E30 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 10 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 10 },
+    },
+    F43_E33 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F43_E39 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "right,right,down,down,down,down,left,left,up,up,up,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E40 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "down,down,down,left,left,up,up,up,up,right,right,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E41 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "down,down,left,left,up,up,up,up,right,right,down,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E42 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "down,left,left,up,up,up,up,right,right,down,down,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E43 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "left,left,up,up,up,up,right,right,down,down,down,down", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E44 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "left,up,up,up,up,right,right,down,down,down,down,left", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E45 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "up,up,up,up,right,right,down,down,down,down,left,left", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E46 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "up,up,up,right,right,down,down,down,down,left,left,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E47 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "up,up,right,right,down,down,down,down,left,left,up,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 64, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E48 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "up,right,right,down,down,down,down,left,left,up,up,up", speed = 3, frequency = 6, loop = true, skip = true },
+        { trigger = "touch", requires = { S157 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = { S156 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 96, 32, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F43_E56 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 200 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F44_E06 = {
+        { trigger = "parallel", requires = { S162 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223 },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S170 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F44_E07 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 58 },
+        { trigger = "touch", requires = { S162 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP-2.png", rect = { 0, 0, 256, 256 }, animated = true, opacity = 255, monster = 58 },
+        { trigger = "contact", requires = { S165 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP-2.png", rect = { 0, 0, 256, 256 }, animated = true, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0, monster = 58 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 58 },
+    },
+    F44_E10 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 0, 96, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F44_E11 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V148 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F44_E12 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/036-Monster06.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 22 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 22 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 22 },
+    },
+    F45_E06 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F45_E16 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E17 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 64, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E35 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V149 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S161 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E36 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V150 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S161 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E37 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E38 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F45_E42 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "auto", requires = { S158 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F46_E10 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F46_E11 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F46_E12 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F46_E13 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F46_E16 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F46_E17 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F46_E18 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 64, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F46_E35 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F46_E36 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/002-npc02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255 },
+    },
+    F46_E38 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F47_E06 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+        { trigger = "contact", requires = { S163 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, patrol = "approach", speed = 5, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0, yellowDoor = true },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
+    },
+    F47_E18 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E20 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S163 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E21 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S163 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E22 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S163 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E23 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S163 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E24 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { S163 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E25 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/031-Monster01.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 7 },
+        { trigger = "contact", requires = { S163 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/031-Monster01.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "up", moveInterval = 0.0, monster = 7 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 7 },
+    },
+    F47_E27 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/032-Monster02.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 61 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 61 },
+    },
+    F47_E29 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, monster = 29 },
+        { trigger = "contact", requires = { S163 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 4, frequency = 6, loop = true, skip = true, forward = "right", moveInterval = 0.0, monster = 29 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 29 },
+    },
+    F47_E32 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 30 },
+        { trigger = "contact", requires = { S163 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 4, frequency = 6, loop = true, skip = true, forward = "up", moveInterval = 0.0, monster = 30 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
+    },
+    F47_E34 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, speed = 6, monster = 31 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 31 },
+    },
+    F47_E35 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E37 = {
+        { trigger = "action", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F47_E38 = {
+        { trigger = "auto", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E11 = {
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E15 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/104-item04.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E16 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V230 = 5 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E17 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E26 = {
+        { trigger = "contact", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/038-Monster08.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "wander", speed = 6, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0, monster = 62 },
+        { trigger = "contact", requires = { S164 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 512, 256, 256 }, animated = true, opacity = 255, patrol = "approach", speed = 6, frequency = 6, loop = true, skip = true, forward = "right", moveInterval = 0.0, monster = 62 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 62 },
+    },
+    F48_E31 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F48_E33 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E02 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 32, 992, 32, 32 }, animated = false, opacity = 255, terrainPassable = true },
+    },
+    F49_E06 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { S167 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223 },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F49_E07 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V179 = 3 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E08 = {
+        { trigger = "touch", requires = { V179 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 512, 256, 256 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "auto", requires = { V179 = 3 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 512, 256, 256 }, animated = true, opacity = 255, monster = 34 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+        { trigger = "action", requires = { V179 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 34 },
+    },
+    F49_E09 = {
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 27 },
+        { trigger = "auto", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 27 },
+        { trigger = "action", requires = { B = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 27 },
+    },
+    F49_E18 = {
+        { trigger = "contact", requires = { V179 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E19 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 36 },
+        { trigger = "touch", requires = { V179 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 256, 256, 256 }, animated = true, opacity = 0, monster = 36 },
+        { trigger = "touch", requires = { V179 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 256, 256, 256 }, animated = true, opacity = 255, monster = 36 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 36 },
+    },
+    F49_E20 = {
+        { trigger = "parallel", requires = { S167 = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 96, 32, 32 }, animated = false, opacity = 223 },
+        { trigger = "action", requires = { D = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false },
+    },
+    F49_E21 = {
+        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { V153 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/202-other02.png", rect = { 96, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E22 = {
+        { trigger = "touch", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V179 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E23 = {
+        { trigger = "auto", requires = { V179 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { V179 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "auto", requires = { V179 = 7 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "parallel", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E24 = {
+        { trigger = "touch", requires = { V179 = 8 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E25 = {
+        { trigger = "touch", requires = { V179 = 8 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E26 = {
+        { trigger = "touch", requires = { V179 = 8 }, solid = false, texture = "/Game/Assets/Characters/Tower/103-item03.png", rect = { 32, 32, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E27 = {
+        { trigger = "parallel", requires = { V179 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V179 = 8, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 64, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E28 = {
+        { trigger = "parallel", requires = { V179 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "touch", requires = { V179 = 8, B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/102-item02.png", rect = { 64, 64, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E35 = {
+        { trigger = "auto", requires = { V179 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E36 = {
+        { trigger = "parallel", requires = { V179 = 2 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E37 = {
+        { trigger = "auto", requires = { V179 = 8 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+    },
+    F49_E38 = {
+        { trigger = "contact", requires = { S167 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/SUPER-BIG-CUP.png", rect = { 0, 256, 256, 256 }, animated = true, opacity = 255, patrol = "approach", speed = 6, frequency = 6, loop = true, skip = true, forward = "left", moveInterval = 0.0, monster = 36 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 36 },
     },
     F50_E06 = {
         { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/001-npc01.png", rect = { 0, 64, 32, 32 }, animated = true, opacity = 255, decoration = true, monster = 38 },

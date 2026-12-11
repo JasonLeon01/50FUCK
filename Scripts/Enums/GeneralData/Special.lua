@@ -3,7 +3,9 @@
 ---@enum Enums.GeneralData.Special
 local Special = {
     ArmorBreak = "ArmorBreak",
+    Backstep = "Backstep",
     Blockade = "Blockade",
+    Chaos = "Chaos",
     Compete = "Compete",
     Domain = "Domain",
     First = "First",
@@ -15,6 +17,7 @@ local Special = {
     MultiHit = "MultiHit",
     Multiply = "Multiply",
     Poisoning = "Poisoning",
+    Progressive = "Progressive",
     Reborn = "Reborn",
     Retaliation = "Retaliation",
     Vampire = "Vampire",

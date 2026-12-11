@@ -49,6 +49,11 @@ for name in [
     "104-01Weapon",
     "104-02Weapon",
     "104-05Weapon",
+    "104-03Weapon",
+    "104-04Weapon",
+    "104-11Shield",
+    "104-12Shield",
+    "104-13Shield",
     "104-09Shield",
     "104-10Shield",
 ]:
@@ -57,6 +62,10 @@ for name in [
     "section1",
     "section2",
     "section3",
+    "section4",
+    "section5",
+    "boss5",
+    "tunak tunak tun",
     "NON-STOP NYAN CAT",
     "啦啦啦",
     "标题",
@@ -78,6 +87,18 @@ for name in [
     "004-System04",
     "door",
     "item",
+    "盐铁桶子32F",
+    "盐铁桶子32F-1",
+    "盐铁桶子32F-2",
+    "盐铁桶子32F-3",
+    "盐铁桶子32F-3-slow",
+    "原版圣经（上）",
+    "原版圣经（下）",
+    "盐铁桶子狂妄笑声",
+    "诶~嘿~你们欺负我~",
+    "哎呦我草",
+    "盐铁桶子绷不住笑了",
+    "这次先饶了你",
     "3F",
     "10F",
     "20F",
@@ -159,11 +180,20 @@ flash = read("Data/Materials/Global/Standard.json")
 flash["parameters"].append(
     dict(id="flashAmount", type="float", default=0.0, min=0.0, max=1.0, group="Surface")
 )
+flash["parameters"].append(
+    dict(id="flashTint", type="vec3", default=[1, 1, 1], group="Surface")
+)
 nodes = flash["graph"]["nodes"]
 surface = next(node for node in nodes if node["type"] == "Surface")
 base = surface["inputs"]["BaseColor"]
 nodes.extend(
     [
+        dict(
+            id="flashTint",
+            type="Parameter",
+            inputs={},
+            properties=dict(id="flashTint"),
+        ),
         dict(
             id="flashAmount",
             type="Parameter",
@@ -174,7 +204,9 @@ nodes.extend(
             id="flashMix",
             type="Lerp",
             inputs=dict(
-                A=base, B=[1.0, 1.0, 1.0], T=dict(node="flashAmount", port="Value")
+                A=base,
+                B=dict(node="flashTint", port="Value"),
+                T=dict(node="flashAmount", port="Value"),
             ),
             properties={},
         ),
@@ -216,7 +248,14 @@ special_db["members"]["Retaliation"] = dict(
     desc="{S_RETALIATION_DESC}",
     icon="/Game/Assets/Icons/Specials/FixDmg.png",
 )
-for key in ("HalfDefense", "ArmorBreak", "Multiply"):
+for key in (
+    "HalfDefense",
+    "ArmorBreak",
+    "Multiply",
+    "Backstep",
+    "Progressive",
+    "Chaos",
+):
     special_db["members"][key] = dict(
         name="{S_" + key.upper() + "}",
         desc="{S_" + key.upper() + "_DESC}",
@@ -233,17 +272,33 @@ for i, key in ENEMIES.items():
         7: "HalfDefense",
         10: "ArmorBreak",
         15: "Retaliation",
+        8: "MultiHit",
+        9: "Domain",
+        17: "Backstep",
         18: "Multiply",
+        21: "Progressive",
+        24: "Flank",
+        25: "Blockade",
+        27: "Chaos",
     }
     db["members"][key] = dict(
         name="{MON_%03d}" % i,
         desc="",
         MAXHP=e["maxhp"],
-        ATK=1919 if i == 38 else e["atk"],  # common event 17
-        DEF=e["pdef"],
+        ATK={38: 1919, 36: 5000}.get(i, e["atk"]),  # common event 17
+        DEF=1000 if i == 36 else e["pdef"],
         GOLD=e["gold"],
         EXP=e["exp"],
-        special={special_types[k]: "" for k in specials},
+        special={
+            special_types[k]: {
+                8: e["eva"],
+                9: e["maxsp"],
+                17: e["maxsp"],
+                18: e["eva"],
+                25: e["maxsp"],
+            }.get(k, "")
+            for k in specials
+        },
         drops={},
         ANIMATION_KEY="attack",
     )
@@ -260,7 +315,16 @@ for i, key in ITEMS.items():
             "Graphics/Icons/" + item["icon_name"] + ".png", f"Icons/Tower/{i:03}.png"
         ),
     )
-db["members"]["HolyWater"]["usable"] = True
+# CE9 deliberately makes item 21 ascend and item 22 descend.
+for item, method in (
+    ("DownFly", "GoUpstairsSamePos"),
+    ("UpFly", "GoDownstairsSamePos"),
+):
+    db["members"][item]["_graph"]["nodeGraph"]["onUse"]["nodes"][0]["nodeFunction"] = (
+        "GlobalFunctions.Mota." + method
+    )
+for item in ("HolyWater", "Bomb", "YellowMaster"):
+    db["members"][item]["usable"] = True
 write("Data/General/Item.json", db)
 for direction, tile in [("Up", 633), ("Down", 632)]:
     path = f"Data/Blueprints/Teleportations/BP_{direction}stair.json"

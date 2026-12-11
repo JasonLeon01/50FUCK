@@ -23,7 +23,8 @@ end
 
 function MovementSpecialAbility:activate(_abilitySystem, eventData)
     local radius = 1
-    if self._specialID == Special.Domain then
+    local tower = _abilitySystem:getOwner().profile ~= nil
+    if self._specialID == Special.Domain and not tower then
         assert(math.type(self._magnitude) == "integer", "Domain special magnitude must be an integer")
         radius = math.max(1, self._magnitude)
     end
@@ -32,17 +33,19 @@ function MovementSpecialAbility:activate(_abilitySystem, eventData)
     end
     local active = false
     if self._specialID == Special.Domain then
-        active = eventData.payload.distance <= radius
+        active = tower and eventData.payload.distance == 1 or not tower and eventData.payload.distance <= radius
     elseif self._specialID == Special.Blockade then
         active = eventData.payload.distance == 1
     elseif self._specialID == Special.Flank then
         active = true
     end
+    local damage = eventData.payload.damagePerRound
+    if tower and self._specialID ~= Special.Flank then damage = self._magnitude end
     return assert(GameplayAbilityResult.Success(MovementResultCode.HAZARD, {
             active = active,
             special = self._specialID,
             magnitude = self._magnitude,
-            damage = active and eventData.payload.damagePerRound or 0
+            damage = active and damage or 0
         }))
 end
 

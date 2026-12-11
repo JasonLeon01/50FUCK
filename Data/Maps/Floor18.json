@@ -2384,7 +2384,8 @@
   ],
   "actors": {
     "floor": [],
-    "default": [
+    "default": [],
+    "upper": [
       {
         "tag": "E01",
         "bp": "Data.Blueprints.Teleportations.BP_Downstair",
@@ -2770,53 +2771,19 @@
         ]
       },
       {
-        "tag": "E53",
-        "bp": "Data.Blueprints.Tower.F18_E53",
-        "position": [
-          13,
-          3
-        ]
-      },
-      {
-        "tag": "E59",
-        "bp": "Data.Blueprints.Tower.F18_E59",
-        "position": [
-          8,
-          4
-        ]
-      },
-      {
-        "tag": "E60",
-        "bp": "Data.Blueprints.Tower.F18_E59",
-        "position": [
-          9,
-          4
-        ]
-      },
-      {
-        "tag": "E61",
-        "bp": "Data.Blueprints.Tower.F18_E59",
-        "position": [
-          8,
-          10
-        ]
-      },
-      {
-        "tag": "E62",
-        "bp": "Data.Blueprints.Tower.F18_E59",
-        "position": [
-          14,
-          12
-        ]
-      }
-    ],
-    "upper": [
-      {
         "tag": "E52",
         "bp": "Data.Blueprints.Tower.F18_E52",
         "position": [
           6,
           1
+        ]
+      },
+      {
+        "tag": "E53",
+        "bp": "Data.Blueprints.Tower.F18_E53",
+        "position": [
+          13,
+          3
         ]
       },
       {
@@ -2857,6 +2824,38 @@
         "position": [
           11,
           1
+        ]
+      },
+      {
+        "tag": "E59",
+        "bp": "Data.Blueprints.Tower.F18_E59",
+        "position": [
+          8,
+          4
+        ]
+      },
+      {
+        "tag": "E60",
+        "bp": "Data.Blueprints.Tower.F18_E59",
+        "position": [
+          9,
+          4
+        ]
+      },
+      {
+        "tag": "E61",
+        "bp": "Data.Blueprints.Tower.F18_E59",
+        "position": [
+          8,
+          10
+        ]
+      },
+      {
+        "tag": "E62",
+        "bp": "Data.Blueprints.Tower.F18_E59",
+        "position": [
+          14,
+          12
         ]
       }
     ]

@@ -398,6 +398,69 @@ local _METADATA = {
             ["return"] = {},
             ExecSplit = { "default", default = "nil" }
         },
+        setEventName = {
+            type = "function",
+            parameters = { "self", "event", "name", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, event = "int", name = "string" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        setCaptainPitch = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEvent", "TowerEvent" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        playCaptainVoice = {
+            type = "function",
+            parameters = { "self", "file", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, file = "string" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        playerJumpTo = {
+            type = "function",
+            parameters = { "self", "event", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, event = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        jumpToCell = {
+            type = "function",
+            parameters = { "self", "x", "y", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, x = "int", y = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        jumpRandom = {
+            type = "function",
+            parameters = { "self", "distance", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, distance = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        coverMap = {
+            type = "function",
+            parameters = { "self", "event", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, event = "int" },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        refreshCaptains = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEvent", "TowerEvent" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
+        smashDamage = {
+            type = "function",
+            parameters = { "self", self = { "Source.MapActors.TowerEvent", "TowerEvent" } },
+            default = { [1] = "self" },
+            ["return"] = {},
+            ExecSplit = { "default", default = "nil" }
+        },
         eraseUntilExit = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEvent", "TowerEvent" } },

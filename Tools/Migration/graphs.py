@@ -6,6 +6,7 @@ from text import messages, prefix
 
 class Flow:
     def __init__(self):
+        self.subgraphs = {}
         self.nodes = []
         self.links = []
         self.tails = []
@@ -50,6 +51,18 @@ def route(commands, *, extended=False):
         if extended and c == 29:
             out.append("speed:" + str(a[0]))
             continue
+        if c == 44:
+            sound = a[0]
+            out.append(f"sound:{sound['name']}:{sound['volume']}:{sound['pitch']}")
+            continue
+        if c == 45:
+            out.append(
+                {
+                    "event_jump_to_you(@id)": "jumpPlayer",
+                    "event_jump_rand_dist(@id, 8)": "jumpAway:8",
+                }[a[0]]
+            )
+            continue
         if c == 41:
             assert a == ["nima", 0, 4, 0]
             out.append("finalForm")
@@ -80,6 +93,41 @@ def route(commands, *, extended=False):
         }[c]
         out.append(":".join(map(str, [label, *a])))
     return ",".join(out)
+
+
+def late_script(add, s):
+    line = s.replace(chr(92) + "\n", "").strip()
+    if m := re.fullmatch(
+        r'\$game_map\.events\[(@event_id|\d+)\]\.event\.name\s*=\s*"([^"]+)"', line
+    ):
+        event = 0 if m[1] == "@event_id" else int(m[1])
+        if monster := re.fullmatch(r"怪物(\d+)b?", m[2]):
+            add("changeMonster", event, ENEMIES[int(monster[1])])
+        else:
+            add("setEventName", event, m[2])
+    elif line.startswith("for i in 46..53"):
+        for event in range(46, 54):
+            add("changeMonster", event, ENEMIES[55])
+    elif m := re.fullmatch(
+        r'\$game_self_switches\[\[\$game_map.map_id, 35,\s*"([AB])"\]\] = false', line
+    ):
+        add("setEventSwitch", 35, m[1], False)
+    elif line.startswith("zz = 12 - $game_variables[221]"):
+        add("setCaptainPitch")
+    elif m := re.fullmatch(
+        r'Audio.se_play\("Audio/SE/([^"]+)",\s*@vvvv, @pppp\)', line
+    ):
+        add("playCaptainVoice", "/Game/Assets/Sounds/" + m[1] + ".wav")
+    elif m := re.fullmatch(r"you_jump_to_event\((\d+)\)", line):
+        add("playerJumpTo", int(m[1]))
+    elif m := re.fullmatch(r"event_jump_to\(@event_id, (\d+), (\d+)\)", line):
+        add("jumpToCell", int(m[1]), int(m[2]))
+    elif line == "event_jump_rand(@event_id)":
+        add("jumpRandom", 0)
+    elif m := re.fullmatch(r"DynamicEventManager.copy_cover\((\d+)\)", line):
+        add("coverMap", int(m[1]))
+    else:
+        script(add, s)
 
 
 def script(add, s):
@@ -198,6 +246,11 @@ SPEAKERS = {
     (31, 57): 30,
     (19, 2): 8,
     (41, 2): 7,
+    (50, 36): 35,  # 32F captain at the wave entrance
+    (51, 40): 47,  # 33F mobile captain
+    (58, 16): 33,
+    (66, 18): 19,
+    (66, 23): 19,
     (44, 12): 11,  # captain's second encounter
 }
 
@@ -208,6 +261,8 @@ def speaker_tag(map_id, event_id, speaker):
     # The protagonist and the ruler have deliberately different spellings.
     if speaker in ("盐铁桶子", "勇士"):
         return "PLAYER"
+    if (map_id, event_id) == (59, 41):
+        return "E42" if speaker == "盐金桶子" else "E40"
     if (map_id, event_id) == (45, 11) and speaker == "公主":
         return "E09"
     # Off-screen voices use their own source event as the sound origin.
@@ -230,6 +285,26 @@ def compile_page(n, e, pid, p):
         code = c["code"]
         a = c["parameters"]
         key = prefix(n, e["id"], pid, i)
+        if n in FLOORS[31:] and code == 111 and a == [0, 9, 0]:
+            # CE17 owns the XP map-refresh lock. Ludork initializes the map before dispatch.
+            assert cmds[i + 1]["code"] == 115
+            skip_until = i + 1
+            continue
+        if n in FLOORS[31:] and code == 115:
+            if not stack:
+                break
+            f.tails = []
+            continue
+        if n in FLOORS[31:] and code == 112:
+            end = next(j for j in range(i + 1, len(cmds)) if cmds[j]["code"] == 413)
+            body = cmds[i + 1 : end]
+            assert (
+                not any(c["code"] for c in cmds[end + 1 :]) and body[0]["code"] == 106
+            )
+            # Each iteration needs fresh Ludork latent operations and their node-result cache.
+            f.subgraphs["onRepeat"] = compile_page(n, e, pid, {"list": body})
+            add("repeatEvent")
+            break
         if code in (411, 412) and not stack:
             continue
         if code in (0, 108, 408, 401, 509, 655, 104, 115):
@@ -289,18 +364,39 @@ def compile_page(n, e, pid, p):
             if a[0] == 0:
                 idx = add("testRequirement", "S" + str(a[1]), 1 - a[2])
             elif a[0] == 6:
-                assert a == [6, -1, 4]
-                idx = add("testRequirement", "FacingLeft", 1)
+                assert a[1] == -1
+                idx = add(
+                    "testRequirement",
+                    {2: "FacingDown", 4: "FacingLeft", 6: "FacingRight"}[a[2]],
+                    1,
+                )
+            elif a[0] == 12:
+                if a[1] == "do_sexy_enemy(@event_id, 0)":
+                    idx = add("testRequirement", "Backstep", 0)
+                elif a[1] == "$game_party.actors[0].hp > 2000":
+                    idx = add("testRequirement", "HPAbove", 2000)
+                else:
+                    match = re.fullmatch(
+                        r"\[([0-9,]+)\].include\?\(\$game_variables\[176\]\)", a[1]
+                    )
+                    idx = add("testRequirement", "V176in" + match[1], 0)
             elif a[0] == 1:
                 if a == [1, 136, 1, 172, 1]:
                     idx = add("testRequirement", "MerchantPrice", 1)
+                elif n in FLOORS[31:]:
+                    assert a[2] == 0
+                    idx = add(
+                        "testRequirement",
+                        f"V{a[1]}" + {0: "=", 1: ">=", 4: "<"}[a[4]],
+                        a[3],
+                    )
                 else:
                     assert a[1:3] == [136, 0] and a[4] == 1
                     idx = add("testRequirement", "V136", a[3])
             else:
                 idx = add(
                     "testRequirement",
-                    {2: "A", 7: "GOLD", 8: "KEY_B"}[a[0]],
+                    ITEMS[a[1]] if a[0] == 8 else {2: "A", 7: "GOLD"}[a[0]],
                     a[1] if a[0] == 7 else 1 - a[2] if a[0] == 2 else 1,
                 )
             stack.append([idx, [], f.col, f.row, 0, False])
@@ -383,8 +479,18 @@ def compile_page(n, e, pid, p):
                     }.get(e["name"], ""),
                 )
             elif common == 7:
-                assert n in (19, 41) and e["id"] == 2
+                assert n in (19, 41, 50) and e["id"] == 2
                 add("queueAscent")
+            elif common == 10:
+                add("refreshDamage")
+            elif common == 36:
+                add("refreshCaptains")
+            elif common == 35:
+                add("playEffect", -1, 18)
+                add("GlobalFunctions.Scene.AddTimer", 1, False)
+                add("smashDamage")
+                add("GlobalFunctions.Scene.AddTimer", 0.35, False)
+                add("checkDefeat")
             elif common == 34:
                 damage = int(re.fullmatch(r"齿轮(\d+)", e["name"])[1])
                 add("changeStat", "HP", -damage)
@@ -493,7 +599,7 @@ def compile_page(n, e, pid, p):
                 template = source_map(n)["events"]["9"]
                 add("spawnCopies", 9, 50, template["x"], template["y"])
             else:
-                script(add, "\n".join(lines))
+                (late_script if n in FLOORS[31:] else script)(add, "\n".join(lines))
         else:
             raise ValueError((n, e["id"], code, a))
     assert not stack

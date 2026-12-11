@@ -419,7 +419,7 @@
       "GOLD": 100,
       "EXP": 0,
       "special": {
-        "Multiply": ""
+        "Multiply": 2
       },
       "drops": {},
       "ANIMATION_KEY": "attack"
@@ -448,6 +448,335 @@
       "GOLD": 500000,
       "EXP": 0,
       "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "DomainBat": {
+      "name": "{MON_010}",
+      "desc": "",
+      "MAXHP": 200,
+      "ATK": 690,
+      "DEF": 60,
+      "GOLD": 250,
+      "EXP": 0,
+      "special": {
+        "Domain": 100
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SiliconWarrior": {
+      "name": "{MON_015}",
+      "desc": "",
+      "MAXHP": 220,
+      "ATK": 130,
+      "DEF": 80,
+      "GOLD": 35,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "EliteGuard": {
+      "name": "{MON_022}",
+      "desc": "",
+      "MAXHP": 180,
+      "ATK": 460,
+      "DEF": 360,
+      "GOLD": 400,
+      "EXP": 0,
+      "special": {
+        "Hard": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Warrior": {
+      "name": "{MON_024}",
+      "desc": "",
+      "MAXHP": 210,
+      "ATK": 230,
+      "DEF": 100,
+      "GOLD": 45,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "FourHitKnight": {
+      "name": "{MON_025}",
+      "desc": "",
+      "MAXHP": 160,
+      "ATK": 290,
+      "DEF": 55,
+      "GOLD": 130,
+      "EXP": 0,
+      "special": {
+        "MultiHit": 4
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "KnightCaptain": {
+      "name": "{MON_026}",
+      "desc": "",
+      "MAXHP": 120,
+      "ATK": 150,
+      "DEF": 50,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "DarkKnight": {
+      "name": "{MON_027}",
+      "desc": "",
+      "MAXHP": 360,
+      "ATK": 860,
+      "DEF": 420,
+      "GOLD": 1200,
+      "EXP": 0,
+      "special": {
+        "HalfDefense": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Swordsman": {
+      "name": "{MON_028}",
+      "desc": "",
+      "MAXHP": 150,
+      "ATK": 980,
+      "DEF": 50,
+      "GOLD": 110,
+      "EXP": 0,
+      "special": {
+        "Chaos": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "JuniorBucket": {
+      "name": "{MON_029}",
+      "desc": "",
+      "MAXHP": 440,
+      "ATK": 370,
+      "DEF": 110,
+      "GOLD": 400,
+      "EXP": 0,
+      "special": {
+        "Backstep": 200
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "EliteBucket": {
+      "name": "{MON_030}",
+      "desc": "",
+      "MAXHP": 400,
+      "ATK": 380,
+      "DEF": 130,
+      "GOLD": 450,
+      "EXP": 0,
+      "special": {
+        "Backstep": 400
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "BlockadeBucket": {
+      "name": "{MON_031}",
+      "desc": "",
+      "MAXHP": 400,
+      "ATK": 410,
+      "DEF": 130,
+      "GOLD": 450,
+      "EXP": 0,
+      "special": {
+        "Blockade": 400
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "Dragon": {
+      "name": "{MON_033}",
+      "desc": "",
+      "MAXHP": 1500,
+      "ATK": 600,
+      "DEF": 250,
+      "GOLD": 800,
+      "EXP": 0,
+      "special": {
+        "HalfDefense": "",
+        "Multiply": 6
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "MagicGuard": {
+      "name": "{MON_034}",
+      "desc": "",
+      "MAXHP": 690,
+      "ATK": 450,
+      "DEF": 100,
+      "GOLD": 0,
+      "EXP": 0,
+      "special": {
+        "Multiply": 4,
+        "Flank": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "GoldBucket": {
+      "name": "{MON_036}",
+      "desc": "",
+      "MAXHP": 8000,
+      "ATK": 5000,
+      "DEF": 1000,
+      "GOLD": 5000,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "DemonKing": {
+      "name": "{MON_037}",
+      "desc": "",
+      "MAXHP": 800,
+      "ATK": 500,
+      "DEF": 100,
+      "GOLD": 500,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "EarthCaptain": {
+      "name": "{MON_052}",
+      "desc": "",
+      "MAXHP": 150,
+      "ATK": 120,
+      "DEF": 32,
+      "GOLD": 50,
+      "EXP": 0,
+      "special": {},
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "WallCaptain": {
+      "name": "{MON_053}",
+      "desc": "",
+      "MAXHP": 200,
+      "ATK": 250,
+      "DEF": 60,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {
+        "First": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "EggCaptain": {
+      "name": "{MON_054}",
+      "desc": "",
+      "MAXHP": 110,
+      "ATK": 290,
+      "DEF": 70,
+      "GOLD": 150,
+      "EXP": 0,
+      "special": {
+        "MultiHit": 4,
+        "Domain": 50
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "ShieldCaptain": {
+      "name": "{MON_055}",
+      "desc": "",
+      "MAXHP": 170,
+      "ATK": 0,
+      "DEF": 0,
+      "GOLD": 200,
+      "EXP": 0,
+      "special": {
+        "Retaliation": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "HorseCaptain": {
+      "name": "{MON_056}",
+      "desc": "",
+      "MAXHP": 150,
+      "ATK": 190,
+      "DEF": 50,
+      "GOLD": 0,
+      "EXP": 0,
+      "special": {
+        "Progressive": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "BucketCaptain": {
+      "name": "{MON_057}",
+      "desc": "",
+      "MAXHP": 500,
+      "ATK": 400,
+      "DEF": 100,
+      "GOLD": 1250,
+      "EXP": 0,
+      "special": {
+        "ArmorBreak": ""
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "MountedCaptain": {
+      "name": "{MON_058}",
+      "desc": "",
+      "MAXHP": 500,
+      "ATK": 999,
+      "DEF": 360,
+      "GOLD": 300,
+      "EXP": 0,
+      "special": {
+        "Multiply": 3
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "IronBat": {
+      "name": "{MON_061}",
+      "desc": "",
+      "MAXHP": 114514,
+      "ATK": 0,
+      "DEF": 0,
+      "GOLD": 114,
+      "EXP": 0,
+      "special": {
+        "Domain": 50,
+        "Backstep": 50,
+        "Multiply": 3
+      },
+      "drops": {},
+      "ANIMATION_KEY": "attack"
+    },
+    "SurpriseGuard": {
+      "name": "{MON_062}",
+      "desc": "",
+      "MAXHP": 1380,
+      "ATK": 550,
+      "DEF": 200,
+      "GOLD": 100,
+      "EXP": 0,
+      "special": {
+        "Multiply": 1
+      },
       "drops": {},
       "ANIMATION_KEY": "attack"
     }

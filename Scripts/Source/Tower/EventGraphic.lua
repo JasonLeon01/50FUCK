@@ -18,7 +18,7 @@ function EventGraphic.Apply(actor, file, rect, hue, opacity)
         local child = Engine.Actor.new(nil, nil, actor:getMapTag() .. "_graphic")
         actor:addChild(child)
         local map = actor:getMap()
-        map:spawnActor(child, map:getActorLayer(actor) or "default", false)
+        map:spawnActor(child, assert(map:getActorLayer(actor)), false)
         actor.largeGraphic = child
     end
     if actor.largeGraphic then actor.largeGraphic:setVisible(wide, false) end
@@ -44,25 +44,54 @@ end
 function EventGraphic.StartFlashes(actor, tags)
     local pulses = {}
     for _, tag in ipairs(tags) do
-        local duration = tonumber(tag.tag:match("^RMTargetFlash:(%d+)$"))
-        if duration then pulses[#pulses + 1] = { start = tag.time, duration = duration / 20 } end
+        local kind, duration, values = tag.tag:match("^(RM%a+):(%d+):?(.*)$")
+        if kind == "RMTargetFlash" or kind == "RMHide" then
+            local rgba = {}
+            for value in values:gmatch("%d+") do rgba[#rgba + 1] = assert(tonumber(value)) / 255 end
+            pulses[#pulses + 1] = { start = tag.time, duration = assert(tonumber(duration)) / 20,
+                hide = kind == "RMHide", tint = { rgba[1] or 1, rgba[2] or 1, rgba[3] or 1 },
+                alpha = rgba[4] or 1 }
+        end
     end
-    if #pulses > 0 then actor.targetFlashes = { time = 0, pulses = pulses } end
+    if #pulses > 0 then
+        local graphic = actor.pageGraphic or actor
+        local material = "Data/Materials/TowerTargetFlash.json"
+        if not pulses[1].hide and graphic:getMaterial() ~= material then
+            local settings = {}
+            for _, key in ipairs({"hue","opacity","lightBlock","lightingWeight","reflectionStrength"}) do
+                settings[key] = graphic:getMaterialParameter(key)
+            end
+            graphic:setMaterial(material)
+            for key, value in pairs(settings) do graphic:setMaterialParameter(key, value) end
+        end
+        actor.targetFlashes = { time = 0, pulses = pulses }
+    end
 end
 
 function EventGraphic.UpdateFlash(actor, delta)
     local flash = actor.targetFlashes
     if not flash then return end
     flash.time = flash.time + delta
-    local amount, pending = 0.0, false
+    local amount, pending, hide = 0.0, false, false
+    local graphic = actor.pageGraphic or actor
     for _, pulse in ipairs(flash.pulses) do
         local age = flash.time - pulse.start
         if age < pulse.duration then
             pending = true
-            if age >= 0 then amount = math.max(amount, 1 - age / pulse.duration) end
+            if age >= 0 then
+                if pulse.hide then hide = true
+                else
+                    amount = math.max(amount, pulse.alpha * (1 - age / pulse.duration))
+                    graphic:setMaterialParameter("flashTint", pulse.tint)
+                end
+            end
         end
     end
-    actor:setMaterialParameter("flashAmount", amount)
+    if flash.pulses[1].hide then
+        graphic:setMaterialParameter("opacity", hide and 0 or (actor.page and actor.page.opacity or 255) / 255)
+    else
+        graphic:setMaterialParameter("flashAmount", amount)
+    end
     if not pending then actor.targetFlashes = nil end
 end
 

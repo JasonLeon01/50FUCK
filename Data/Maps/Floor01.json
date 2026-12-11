@@ -2384,7 +2384,8 @@
   ],
   "actors": {
     "floor": [],
-    "default": [
+    "default": [],
+    "upper": [
       {
         "tag": "E01",
         "bp": "Data.Blueprints.Teleportations.BP_Entrance",
@@ -2721,8 +2722,7 @@
           10
         ]
       }
-    ],
-    "upper": []
+    ]
   },
   "bgm": "/Game/Assets/Musics/section1.mp3",
   "bgmFilter": {

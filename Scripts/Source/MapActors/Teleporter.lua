@@ -6,6 +6,7 @@ local GameplayScene = require("Source.Gameplay.GameplayScene")
 
 local Teleporter = {}
 
+Teleporter.floorStepDistance = 1
 Teleporter.Offset = sf.Vector2i.new(0, 0)
 Teleporter.stairDirection = StairDirection.None
 Teleporter.stairSE = ""

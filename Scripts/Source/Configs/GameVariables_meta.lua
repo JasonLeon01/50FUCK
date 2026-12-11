@@ -39,17 +39,46 @@ local _METADATA = {
             "S131",
             "S132",
             "S134",
+            "S135",
             "S136",
+            "S137",
+            "S139",
+            "S140",
+            "S141",
+            "S142",
+            "S143",
+            "S144",
+            "S145",
+            "S146",
+            "S147",
+            "S148",
+            "S149",
             "S150",
+            "S151",
+            "S152",
+            "S153",
+            "S154",
+            "S156",
+            "S157",
+            "S158",
             "S160",
+            "S161",
+            "S162",
+            "S163",
+            "S164",
+            "S165",
             "S166",
+            "S167",
             "S168",
             "S169",
+            "S170",
             "S2",
             "S22",
             "S33",
             "S34",
             "S37",
+            "S57",
+            "S64",
             "S69",
             "S73",
             "S76",
@@ -89,6 +118,13 @@ local _METADATA = {
             "V142",
             "V143",
             "V144",
+            "V145",
+            "V146",
+            "V147",
+            "V148",
+            "V149",
+            "V150",
+            "V153",
             "V155",
             "V156",
             "V157",
@@ -96,15 +132,26 @@ local _METADATA = {
             "V159",
             "V160",
             "V161",
+            "V162",
+            "V164",
             "V165",
+            "V166",
+            "V167",
+            "V168",
+            "V169",
             "V171",
             "V172",
+            "V173",
             "V174",
             "V175",
+            "V176",
+            "V177",
+            "V178",
             "V179",
             "V180",
             "V181",
             "V182",
+            "V187",
             "V189",
             "V19",
             "V191",
@@ -126,11 +173,19 @@ local _METADATA = {
             "V212",
             "V214",
             "V215",
+            "V216",
             "V217",
             "V218",
+            "V219",
+            "V220",
+            "V221",
+            "V223",
             "V224",
             "V225",
+            "V226",
+            "V228",
             "V229",
+            "V230",
             "V28",
             "V29",
             "V61",
@@ -360,10 +415,88 @@ local _METADATA = {
                 Remark = "30F",
             },
         },
+        ["S135"] = {
+            type = "int",
+            Meta = {
+                Remark = "31F 1",
+            },
+        },
         ["S136"] = {
             type = "int",
             Meta = {
                 Remark = "15F 2",
+            },
+        },
+        ["S137"] = {
+            type = "int",
+            Meta = {
+                Remark = "31F 2",
+            },
+        },
+        ["S139"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F MIN",
+            },
+        },
+        ["S140"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F 2",
+            },
+        },
+        ["S141"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F 3",
+            },
+        },
+        ["S142"] = {
+            type = "int",
+            Meta = {
+                Remark = "33F QSJ",
+            },
+        },
+        ["S143"] = {
+            type = "int",
+            Meta = {
+                Remark = "33F 1",
+            },
+        },
+        ["S144"] = {
+            type = "int",
+            Meta = {
+                Remark = "34F 1",
+            },
+        },
+        ["S145"] = {
+            type = "int",
+            Meta = {
+                Remark = "35F 1",
+            },
+        },
+        ["S146"] = {
+            type = "int",
+            Meta = {
+                Remark = "35F 2",
+            },
+        },
+        ["S147"] = {
+            type = "int",
+            Meta = {
+                Remark = "38F 1",
+            },
+        },
+        ["S148"] = {
+            type = "int",
+            Meta = {
+                Remark = "38F 2",
+            },
+        },
+        ["S149"] = {
+            type = "int",
+            Meta = {
+                Remark = "38F 3",
             },
         },
         ["S150"] = {
@@ -372,16 +505,94 @@ local _METADATA = {
                 Remark = "20F fengyin",
             },
         },
+        ["S151"] = {
+            type = "int",
+            Meta = {
+                Remark = "40F 罠",
+            },
+        },
+        ["S152"] = {
+            type = "int",
+            Meta = {
+                Remark = "40F 马士",
+            },
+        },
+        ["S153"] = {
+            type = "int",
+            Meta = {
+                Remark = "40F 捉",
+            },
+        },
+        ["S154"] = {
+            type = "int",
+            Meta = {
+                Remark = "40F 1",
+            },
+        },
+        ["S156"] = {
+            type = "int",
+            Meta = {
+                Remark = "43F 1",
+            },
+        },
+        ["S157"] = {
+            type = "int",
+            Meta = {
+                Remark = "43F 2",
+            },
+        },
+        ["S158"] = {
+            type = "int",
+            Meta = {
+                Remark = "45F 1",
+            },
+        },
         ["S160"] = {
             type = "int",
             Meta = {
                 Remark = "0F",
             },
         },
+        ["S161"] = {
+            type = "int",
+            Meta = {
+                Remark = "45F 3",
+            },
+        },
+        ["S162"] = {
+            type = "int",
+            Meta = {
+                Remark = "44F 1",
+            },
+        },
+        ["S163"] = {
+            type = "int",
+            Meta = {
+                Remark = "47F 1",
+            },
+        },
+        ["S164"] = {
+            type = "int",
+            Meta = {
+                Remark = "48F 1",
+            },
+        },
+        ["S165"] = {
+            type = "int",
+            Meta = {
+                Remark = "44F 2",
+            },
+        },
         ["S166"] = {
             type = "int",
             Meta = {
                 Remark = "13F 1",
+            },
+        },
+        ["S167"] = {
+            type = "int",
+            Meta = {
+                Remark = "49F MIN",
             },
         },
         ["S168"] = {
@@ -394,6 +605,12 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "26F 1",
+            },
+        },
+        ["S170"] = {
+            type = "int",
+            Meta = {
+                Remark = "44F +",
             },
         },
         ["S2"] = {
@@ -424,6 +641,18 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "是否能传送到0层",
+            },
+        },
+        ["S57"] = {
+            type = "int",
+            Meta = {
+                Remark = "获得神圣盾",
+            },
+        },
+        ["S64"] = {
+            type = "int",
+            Meta = {
+                Remark = "43 F 触发圣盾罠",
             },
         },
         ["S69"] = {
@@ -660,6 +889,48 @@ local _METADATA = {
                 Remark = "30 F 上楼口",
             },
         },
+        ["V145"] = {
+            type = "int",
+            Meta = {
+                Remark = "32 F 钥匙",
+            },
+        },
+        ["V146"] = {
+            type = "int",
+            Meta = {
+                Remark = "34 F 红钥匙",
+            },
+        },
+        ["V147"] = {
+            type = "int",
+            Meta = {
+                Remark = "35 F 魔龙",
+            },
+        },
+        ["V148"] = {
+            type = "int",
+            Meta = {
+                Remark = "44 F 神圣盾",
+            },
+        },
+        ["V149"] = {
+            type = "int",
+            Meta = {
+                Remark = "45 F 上楼器魔法警卫",
+            },
+        },
+        ["V150"] = {
+            type = "int",
+            Meta = {
+                Remark = "45 F 上楼器黑暗骑士",
+            },
+        },
+        ["V153"] = {
+            type = "int",
+            Meta = {
+                Remark = "49 F 魔王门B",
+            },
+        },
         ["V155"] = {
             type = "int",
             Meta = {
@@ -702,10 +973,46 @@ local _METADATA = {
                 Remark = "29 F 暗道",
             },
         },
+        ["V162"] = {
+            type = "int",
+            Meta = {
+                Remark = "33 F 骑士剑 罠",
+            },
+        },
+        ["V164"] = {
+            type = "int",
+            Meta = {
+                Remark = "33 F 骑士剑计数",
+            },
+        },
         ["V165"] = {
             type = "int",
             Meta = {
                 Remark = "35 F 魔龙暗道",
+            },
+        },
+        ["V166"] = {
+            type = "int",
+            Meta = {
+                Remark = "38 F 骑士盾机关门",
+            },
+        },
+        ["V167"] = {
+            type = "int",
+            Meta = {
+                Remark = "38 F 骑士盾 罠",
+            },
+        },
+        ["V168"] = {
+            type = "int",
+            Meta = {
+                Remark = "41 F 下楼器",
+            },
+        },
+        ["V169"] = {
+            type = "int",
+            Meta = {
+                Remark = "43 F 圣盾 罠",
             },
         },
         ["V171"] = {
@@ -720,6 +1027,12 @@ local _METADATA = {
                 Remark = "12 F 价格修订",
             },
         },
+        ["V173"] = {
+            type = "int",
+            Meta = {
+                Remark = "32 F 骑士队长伏击",
+            },
+        },
         ["V174"] = {
             type = "int",
             Meta = {
@@ -730,6 +1043,24 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "15 F 章鱼 罠",
+            },
+        },
+        ["V176"] = {
+            type = "int",
+            Meta = {
+                Remark = "39 F 对称飞谜题",
+            },
+        },
+        ["V177"] = {
+            type = "int",
+            Meta = {
+                Remark = "42 F 落骑坡",
+            },
+        },
+        ["V178"] = {
+            type = "int",
+            Meta = {
+                Remark = "49 F 魔法警卫阵法",
             },
         },
         ["V179"] = {
@@ -754,6 +1085,12 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "50 F 魔王显身",
+            },
+        },
+        ["V187"] = {
+            type = "int",
+            Meta = {
+                Remark = "40 F 骑士队长BOSS战",
             },
         },
         ["V189"] = {
@@ -882,6 +1219,12 @@ local _METADATA = {
                 Remark = "22F REC",
             },
         },
+        ["V216"] = {
+            type = "int",
+            Meta = {
+                Remark = "31F V1",
+            },
+        },
         ["V217"] = {
             type = "int",
             Meta = {
@@ -892,6 +1235,30 @@ local _METADATA = {
             type = "int",
             Meta = {
                 Remark = "15F V3",
+            },
+        },
+        ["V219"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F QSDZ",
+            },
+        },
+        ["V220"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F KK+",
+            },
+        },
+        ["V221"] = {
+            type = "int",
+            Meta = {
+                Remark = "32F TRAP-",
+            },
+        },
+        ["V223"] = {
+            type = "int",
+            Meta = {
+                Remark = "33F QSDZ",
             },
         },
         ["V224"] = {
@@ -906,10 +1273,28 @@ local _METADATA = {
                 Remark = "5F+ 1",
             },
         },
+        ["V226"] = {
+            type = "int",
+            Meta = {
+                Remark = "34F V1",
+            },
+        },
+        ["V228"] = {
+            type = "int",
+            Meta = {
+                Remark = "40F V1",
+            },
+        },
         ["V229"] = {
             type = "int",
             Meta = {
                 Remark = "3F+ 1",
+            },
+        },
+        ["V230"] = {
+            type = "int",
+            Meta = {
+                Remark = "48F V1",
             },
         },
         ["V28"] = {
