@@ -2887,17 +2887,7 @@
     "seed": 0
   },
   "BPClassVarChanged": {
-    "E01": {
-      "Offset": [
-        0,
-        1
-      ]
-    },
     "E02": {
-      "Offset": [
-        1,
-        0
-      ],
       "conditionVariable": "DanceStairsHidden",
       "conditionOperator": "==",
       "conditionValue": 0

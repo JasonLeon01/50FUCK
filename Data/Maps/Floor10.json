@@ -2894,17 +2894,7 @@
     "seed": 0
   },
   "BPClassVarChanged": {
-    "E01": {
-      "Offset": [
-        0,
-        -1
-      ]
-    },
     "E02": {
-      "Offset": [
-        0,
-        -1
-      ],
       "conditionVariable": "V158",
       "conditionOperator": ">=",
       "conditionValue": 16

@@ -1,8 +1,8 @@
-"""Check the generated 11–20F maps and the squid's launch sequence against XP."""
+"""Verify stair arrivals across the tower and the generated 11–20F maps against XP."""
 
 import re
 
-from source import ROOT, read, source_map, xp
+from source import FLOORS, ROOT, read, source_map, xp
 
 
 def graph_for(actor):
@@ -20,7 +20,9 @@ def check_squid_sequence(actor, event, page_number, *, split):
             if split:
                 expected.append(("waitUntilFrame", frame))
             else:
-                expected.append(("GlobalFunctions.Scene.AddTimer", (args[0] / 20, False)))
+                expected.append(
+                    ("GlobalFunctions.Scene.AddTimer", (args[0] / 20, False))
+                )
         elif command["code"] == 250:
             expected.append(("playSound", args[0]["name"]))
         elif command["code"] == 355:
@@ -51,7 +53,66 @@ def check_squid_sequence(actor, event, page_number, *, split):
     assert actual == expected and len(actual) == len(page["nodes"])
 
 
+def check_stair_landings():
+    # Trace S34 through the opening before checking the actual arrival coordinates.
+    def switch34(commands):
+        return [
+            c["parameters"][2] == 0
+            for c in commands
+            if c["code"] == 121 and c["parameters"][0] <= 34 <= c["parameters"][1]
+        ]
+
+    common = xp("CommonEvents")
+    init = common[21]["list"]
+    assert all(
+        True not in switch34(event["list"])
+        for event in common
+        if event and event["id"] != 21
+    )
+    opening = source_map(2)["events"]["1"]["pages"][2]["list"]
+    call = next(
+        i for i, c in enumerate(opening) if c["code"] == 117 and c["parameters"] == [21]
+    )
+    transfer = next(i for i, c in enumerate(opening) if c["code"] == 201)
+    assert (
+        call < transfer
+        and switch34(init)[-1]
+        and switch34(opening[call:transfer])[-1] is False
+    )
+    assert read("Data/Blueprints/Teleportations/BP_Upstair.json")["attrs"].get(
+        "Offset", [0, 0]
+    ) == [0, 0]
+    assert read("Data/Blueprints/Teleportations/BP_Downstair.json")["attrs"].get(
+        "Offset", [0, 0]
+    ) == [0, 0]
+    for floor, map_id in enumerate(FLOORS):
+        original = source_map(map_id)["events"]
+        game = read(f"Data/Maps/Floor{floor:02}.json")
+        actors = {a["tag"]: a for layer in game["actors"].values() for a in layer}
+        for event in original.values():
+            for page in event["pages"]:
+                commands = page["list"]
+                assert True not in switch34(commands), (
+                    floor,
+                    event["id"],
+                    "S34 enabled",
+                )
+                assert not any(
+                    c["code"] == 117 and c["parameters"] == [21] for c in commands
+                )
+        for number in (1, 2):
+            tag = f"E{number:02}"
+            if floor == 0 and number == 1:
+                assert tag not in actors
+                continue
+            event = original[str(number)]
+            x, y = actors[tag]["position"]
+            dx, dy = game["BPClassVarChanged"].get(tag, {}).get("Offset", [0, 0])
+            assert [x + dx, y + dy] == [event["x"], event["y"]], (floor, tag)
+
+
 def check():
+    check_stair_landings()
     maps = {v["name"]: int(k) for k, v in xp("MapInfos").items()}
     order = read("Data/Maps/_info.json")["order"]
     locale = (ROOT / "Scripts/Source/Locale/zh_CN.lua").read_text()
@@ -92,12 +153,6 @@ def check():
             actor = actors[tag]
             assert actor["position"] == [event["x"], event["y"]]
             if int(number) in (1, 2):
-                landing_event = number if (floor, tag) == (16, "E01") else str(int(number) + 3)
-                marker = original["events"][landing_event]
-                assert game["BPClassVarChanged"][tag]["Offset"] == [
-                    marker["x"] - event["x"],
-                    marker["y"] - event["y"],
-                ]
                 continue
             graphs = graph_for(actor)["nodeGraph"]
             for j, page in enumerate(event["pages"], 1):
@@ -119,10 +174,12 @@ def check():
                             assert f'["{k}"]' in locale, k
         if floor == 15:
             for page_number in range(1, 8):
-                check_squid_sequence(actors["E47"], original["events"]["47"], page_number, split=False)
+                check_squid_sequence(
+                    actors["E47"], original["events"]["47"], page_number, split=False
+                )
             check_squid_sequence(actors["E69"], original["events"]["69"], 1, split=True)
     print(
-        "Verified 11–20F terrain, event placements, stair offsets, dialogue, audio and squid timing."
+        "Verified 0–20F stair arrivals and 11–20F terrain, event placements, dialogue, audio and squid timing."
     )
 
 

@@ -211,27 +211,20 @@ def generate(n, name):
             )
             if k == 1 and n == 17:
                 bp = "Data.Blueprints.Teleportations.BP_Entrance"
-            marker = src["events"][str(k + 3)]
-            offset = [marker["x"] - e["x"], marker["y"] - e["y"]]
-            if n == 1:
-                offset = [1, 0]  # XP's unused marker is inside the outer wall.
-            if n == 17 and k == 1:
-                offset = [0, 0]  # entrance, not a working staircase
-            if (n, k) == (36, 1):
-                offset = [0, 0]  # Arrive on the downstairs tile when entering 16F.
-            x, y = e["x"] + offset[0], e["y"] + offset[1]
+            # The opening turns S34 off after common event 21. Common event 7
+            # then resolves the destination stair itself (E01 up, E02 down).
+            x, y = e["x"], e["y"]
             assert all(layer["tiles"][y][x] in (None, 11) for layer in layers.values())
             assert not any(
                 other["id"] > 5 and (other["x"], other["y"]) == (x, y)
                 for other in src["events"].values()
             )
-            changes[tag] = {"Offset": offset}
             if k == 2 and n == 31:
-                changes[tag].update(
+                changes[tag] = dict(
                     conditionVariable="V158", conditionOperator=">=", conditionValue=16
                 )
             if k == 2 and n == 38:
-                changes[tag].update(
+                changes[tag] = dict(
                     conditionVariable="DanceStairsHidden",
                     conditionOperator="==",
                     conditionValue=0,

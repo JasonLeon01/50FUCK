@@ -2781,19 +2781,6 @@
     "turbulence": 0.5,
     "seed": 0
   },
-  "BPClassVarChanged": {
-    "E01": {
-      "Offset": [
-        1,
-        0
-      ]
-    },
-    "E02": {
-      "Offset": [
-        0,
-        -1
-      ]
-    }
-  },
+  "BPClassVarChanged": {},
   "type": "map"
 }
