@@ -2442,14 +2442,6 @@
         ]
       },
       {
-        "tag": "E11",
-        "bp": "Data.Blueprints.Tower.F25_E11",
-        "position": [
-          12,
-          7
-        ]
-      },
-      {
         "tag": "E12",
         "bp": "Data.Blueprints.Tower.F25_E12",
         "position": [
@@ -2482,7 +2474,16 @@
         ]
       }
     ],
-    "upper": []
+    "upper": [
+      {
+        "tag": "E11",
+        "bp": "Data.Blueprints.Tower.F25_E11",
+        "position": [
+          12,
+          7
+        ]
+      }
+    ]
   },
   "bgm": "/Game/Assets/Musics/section3.mp3",
   "bgmFilter": {
@@ -2509,6 +2510,5 @@
     "turbulence": 0.5,
     "seed": 0
   },
-  "BPClassVarChanged": {},
   "type": "map"
 }
