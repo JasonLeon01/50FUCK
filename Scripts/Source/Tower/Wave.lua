@@ -16,7 +16,7 @@ end
 
 function Wave.Schedule(source, count, x, y)
     local scene = source:getMap():getScene()
-    local origin = source:getMapPosition()
+    local origin = source:getMapCell()
     scene:getGameInstance():setVariable(reserveKey(scene), {
         profile = source.profile, id = source.ID, count = count,
         x = x < 0 and origin.x or x, y = y < 0 and origin.y or y
@@ -40,7 +40,7 @@ function Wave.Join(actor)
     -- A reload rebuilds live copies at their original entrance. Admit them
     -- one at a time, just like copies still in the reserve.
     for _, active in ipairs(queue) do
-        if active:getMapPosition() == actor:getMapPosition() then
+        if active:getMapCell() == actor:getMapCell() then
             actor:setVisible(false, false)
             actor:setCollisionEnabled(false)
             table.insert(queue.waiting, actor)
@@ -61,14 +61,14 @@ end
 
 local function admit(scene, map, reserve)
     local origin = sf.Vector2i.new(reserve.x, reserve.y)
-    if not map:isPassable(scene:getPlayer(), origin) or origin == scene:getPlayer():getMapPosition() then
+    if not map:isPassable(scene:getPlayer(), origin) or origin == scene:getPlayer():getMapCell() then
         return
     end
     local inst = scene:getGameInstance()
     local serial = (inst:getVariable("SpawnSerial") or 0) + 1
     local actor = assert(Data.GenActorFromClassPath("Data.Blueprints.Tower." .. reserve.profile,
         "Spawn" .. serial, { ID = reserve.id }))
-    actor:setMapPosition(origin)
+    actor:setMapPosition(sf.Vector2f.new(origin.x, origin.y))
     map:spawnActor(actor, "default")
     scene:recordAddedActor(actor)
     inst:setVariable("SpawnSerial", serial)
@@ -91,7 +91,7 @@ end
 -- one frame apart and leave two enemies occupying the same cell.
 local function advance(queue, map, player, contact)
     local first = queue[1]
-    local origin = first:getMapPosition()
+    local origin = first:getMapCell()
     if math.abs(player.x - origin.x) + math.abs(player.y - origin.y) <= 1 then
         contact(first)
         return
@@ -103,7 +103,7 @@ local function advance(queue, map, player, contact)
     local destination = sf.Vector2i.new(math.floor(origin.x + step.x), math.floor(origin.y + step.y))
     local rows = {}
     for _, actor in ipairs(queue) do
-        local pos = actor:getMapPosition()
+        local pos = actor:getMapCell()
         if math.abs(destination.x - pos.x) + math.abs(destination.y - pos.y) ~= 1 then
             break
         end
@@ -164,8 +164,8 @@ function Wave.Update(scene, delta, contact)
         local actor = queue.waiting[1]
         if actor:isDestroyed() or not actor.page or not actor.page.charge then
             table.remove(queue.waiting, 1)
-        elseif map:isPassable(scene:getPlayer(), actor:getMapPosition())
-            and actor:getMapPosition() ~= scene:getPlayer():getMapPosition() then
+        elseif map:isPassable(scene:getPlayer(), actor:getMapCell())
+            and actor:getMapCell() ~= scene:getPlayer():getMapCell() then
             table.remove(queue.waiting, 1)
             actor:setVisible(true, false)
             actor:setCollisionEnabled(actor.page.solid)
@@ -182,7 +182,7 @@ function Wave.Update(scene, delta, contact)
         end
         return
     end
-    advance(queue, map, scene:getPlayer():getMapPosition(), contact)
+    advance(queue, map, scene:getPlayer():getMapCell(), contact)
 end
 
 return Wave

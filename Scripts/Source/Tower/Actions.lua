@@ -268,12 +268,12 @@ end
 
 function Actions:explode(radius, animation)
     local map = self:getMap()
-    local pos = self:getMapPosition()
+    local pos = self:getMapCell()
     local function near(other)
         return math.abs(other.x - pos.x) <= radius and math.abs(other.y - pos.y) <= radius
     end
     for _, actor in ipairs(map:getAllActors()) do
-        if isTowerActor(actor) and near(actor:getMapPosition()) then
+        if isTowerActor(actor) and near(actor:getMapCell()) then
             ---@cast actor Source.MapActors.TowerEvent
             actor:setLocal("A", true)
         end
@@ -287,7 +287,7 @@ function Actions:explode(radius, animation)
     for _, layer in ipairs({ "default", "upper" }) do
         map:setTerrainTiles(layer, positions, nil)
     end
-    local hit = near(sceneOf(self):getPlayer():getMapPosition())
+    local hit = near(sceneOf(self):getPlayer():getMapCell())
     self:playEffect(hit and -1 or 0, animation)
     if hit then
         self:defeat()
@@ -326,7 +326,7 @@ function Actions:spawnCopies(event, count, x, y)
                     } or nil
             ))
         actor:setMapTag("Spawn" .. serial)
-        actor:setMapPosition(x < 0 and source:getMapPosition() or sf.Vector2i.new(x, y))
+        actor:setMapPosition(x < 0 and source:getMapPosition() or sf.Vector2f.new(x, y))
         map:spawnActor(actor, "default")
         scene:recordAddedActor(actor)
         if count == 1 then return actor end
@@ -422,7 +422,7 @@ local function copyCells(self, event, x1, y1, x2, y2, walls)
         if isTowerActor(other) then
             local removed = instance(self):getVariable(other.localPrefix .. "A") == 1
             if removed == walls then
-                local p = other:getMapPosition()
+                local p = other:getMapCell()
                 occupied[p.y * 20 + p.x] = true
             end
         end
@@ -443,7 +443,7 @@ function Actions:copyAround(event, radius)
     local source = target(self, event)
     if instance(self):getVariable(source.localPrefix .. "E") == 1 then return end
     source:setLocal("E", true)
-    local p = source:getMapPosition()
+    local p = source:getMapCell()
     copyCells(self, event, math.max(6, p.x-radius), math.max(1, p.y-radius),
         math.min(18, p.x+radius), math.min(13, p.y+radius), false)
 end
@@ -464,7 +464,7 @@ end
 function Actions:jumpToPlayer(event)
     local actor = target(self, event)
     if not actor.page or actor.page.texture == "" then return end
-    Motion.Travel(actor, sceneOf(self):getPlayer():getMapPosition(), true)
+    Motion.Travel(actor, sceneOf(self):getPlayer():getMapCell(), true)
 end
 
 function Actions:cyclePositions(events, jump)

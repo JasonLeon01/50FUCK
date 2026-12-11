@@ -76,11 +76,13 @@ local function lockMovement(scene)
     scene.towerMoveLock.releasing = false
     player:setForbiddenMoving(true)
 
-    -- Stop at the last cell actually entered. Native stop() otherwise
-    -- rounds a partial step to the nearest cell and may fire another trigger.
+    -- Snap to the cell already entered. stop() rounds a partial step to the
+    -- nearest cell and can fire another trigger.
     local map = scene:getGameMap()
     if player:isMoving() then
-        player:setMapPosition(player:getMapPosition())
+        local cell = player:getMapCell()
+        player:setMapPosition(sf.Vector2f.new(cell.x, cell.y))
+        player:stop()
     end
     MapClickAutoPath.CancelForMap(map)
     player:setMoveEnabled(false)

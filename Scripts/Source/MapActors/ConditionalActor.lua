@@ -1,8 +1,7 @@
 local Engine = require("Engine")
+local MotaActor = require("Source.MapActors.MotaActor")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 local ActorVisibility = require("Source.Utils.ActorVisibility")
-
-local Actor = Engine.Actor
 
 ---@type table<GameMap, table<Source.MapActors.ConditionalActor, boolean>>
 local monitoredActors = setmetatable({}, { __mode = "k" })
@@ -87,6 +86,21 @@ function ConditionalActor:refreshConditionMonitor()
     self:_registerConditionMonitor()
 end
 
+function ConditionalActor.OnLiveVariableChanged(actor, name, previous)
+    if name ~= "conditionVariable" and name ~= "conditionOperator" and name ~= "conditionValue" then
+        return
+    end
+    if Class.isInstance(actor, ConditionalActor) then
+        ---@cast actor Source.MapActors.ConditionalActor
+        local succeeded, failure = pcall(actor.refreshConditionMonitor, actor)
+        if not succeeded then
+            Engine.setRuntimeTypedAttribute(actor, name, previous)
+            actor:refreshConditionMonitor()
+            error(failure, 0)
+        end
+    end
+end
+
 function ConditionalActor.ReleaseMapMonitors(gameMap)
     local actors = monitoredActors[gameMap]
     if actors ~= nil then
@@ -116,4 +130,4 @@ function ConditionalActor:onWorldWake(elapsedSeconds)
     self:_registerConditionMonitor()
 end
 
-return class(ConditionalActor, Actor)
+return class(ConditionalActor, MotaActor)

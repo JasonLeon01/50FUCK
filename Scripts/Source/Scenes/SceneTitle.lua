@@ -184,7 +184,7 @@ function Scene:_cancelMapEntry()
 end
 
 function Scene:toggleConfig()
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
+    SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
     local window = self._configWindow:peek()
     if window ~= nil and window:isOpen() then
         window:close()
@@ -201,7 +201,7 @@ end
 
 ---@diagnostic disable-next-line: unused
 function Scene:exitGame()
-    AudioManager.playSound(SourceSystem.GetDecisionSE())
+    SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
     GlobalSystem.exit()
 end
 

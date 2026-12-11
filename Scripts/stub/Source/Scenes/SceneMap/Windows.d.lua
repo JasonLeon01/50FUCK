@@ -8,7 +8,7 @@
 ---@field operation Engine.AsyncOperation
 
 ---@alias Source.Scenes.SceneMap.Windows.AsyncWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowPlayerName
----@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowClues | Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
+---@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
 
 ---@class Source.Scenes.SceneMap.Windows.QuickSave
 ---@field scan?           Engine.SavePreviewReader
@@ -18,7 +18,7 @@
 ---@field request?        Engine.SaveWriteRequest
 
 --- Owns optional map windows and their active sessions without caching the current game instance or player.
----@class Source.Scenes.SceneMap.Windows
+---@class Source.Scenes.SceneMap.Windows: Source.Scenes.SceneMap.SaveWindows
 ---@field new                              fun(scene: Source.Scenes.SceneMap.SceneMap): Source.Scenes.SceneMap.Windows
 ---@field _scene                           Source.Scenes.SceneMap.SceneMap
 ---@field _windowPlayerName                Internal.UIBase.LazyWindow<Source.Windows.WindowPlayerName>
@@ -31,8 +31,6 @@
 ---@field _windowFloorTeleporter           Internal.UIBase.LazyWindow<Source.Windows.WindowFloorTeleporter>
 ---@field _windowShopRecords               Internal.UIBase.LazyWindow<Source.Windows.WindowShopRecords>
 ---@field _windowSaveLoad                  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
----@field _clues                           Internal.UIBase.LazyWindow<Source.Windows.WindowClues>
----@field _clueMovement                    Source.Scenes.SceneMap.Windows.Movement?
 ---@field _windowMenu                      Internal.UIBase.LazyWindow<Source.Windows.WindowMenu>
 ---@field _configWindow                    Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 ---@field _blockingWindows                 Internal.UIBase.LazyWindow<Source.Scenes.SceneMap.Windows.BlockingWindow>[]
@@ -65,7 +63,7 @@ Windows._FOCUS_GROUP_NAME = {
     FLOOR_COMMAND = "floor-command",
     FLOOR_PREVIEW = "floor-preview",
     SAVE_SLOT = "save-slot",
-    PLAYER_NAME = "player-name"
+    PLAYER_NAME = "player-name",
 }
 
 --- Register lazy factories and focus groups without constructing windows.
@@ -94,22 +92,8 @@ function Windows:isBlocking() end
 ---@return boolean
 function Windows:openMenu() end
 
----@private
----@param mode Enums.SaveLoadMode
----@return boolean
-function Windows:openSaveLoadUI(mode) end
-
----@return boolean
-function Windows:openSaveUI() end
-
----@return boolean
-function Windows:openLoadUI() end
-
 ---@return boolean
 function Windows:openItemUI() end
-
----@return boolean
-function Windows:openClues() end
 
 ---@return boolean
 function Windows:openEquipUI() end
@@ -131,6 +115,9 @@ function Windows:showFloorTeleporter() end
 
 ---@return boolean
 function Windows:showShopRecords() end
+
+---@return boolean
+function Windows:openClues() end
 
 ---@private
 function Windows:onShopRecordsClose() end

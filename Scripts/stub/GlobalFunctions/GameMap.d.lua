@@ -14,4 +14,10 @@ function GameMap.GetActorByTag(tag) end
 ---@return Engine.Actor[]
 function GameMap.GetAllActors() end
 
+---@brief Get the primary player from the current scene.
+---
+--- - @return The primary Player instance, or nil if no active game scene.
+---@return Source.MapActors.Player.Player | nil
+function GameMap.GetPlayer() end
+
 return GameMap

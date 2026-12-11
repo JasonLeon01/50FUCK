@@ -1,6 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
-local Tutorial = require("Global.Tutorial")
+local Tutorial = require("Source.Tutorial")
 local Config = require("Source.Configs.Tutorial")
 local Locale = require("Source.Locale.Core")
 local LazyWindow = require("Internal.UIBase.LazyWindow")
@@ -116,7 +116,7 @@ function TutorialController:update()
     end
     self._window:get():open(config.rect, text)
     if self._player == nil then
-        self._player = scene:getGameMap():getPlayer()
+        self._player = scene:getPlayer()
         if self._player ~= nil then
             self._moveEnabled = self._player:getMoveEnabled()
             self._player:setMoveEnabled(false)

@@ -29,4 +29,8 @@ function GameMap.GetAllActors()
     return gameMap:getAllActors()
 end
 
+function GameMap.GetPlayer()
+    return loadContext().RequireGameInstance():getPlayer()
+end
+
 return GameMap

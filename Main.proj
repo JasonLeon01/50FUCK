@@ -1,1 +1,27 @@
-{"version":"v1.0","Cpp":true,"ffmpeg":false,"IncludeServer":false,"RunLocalServer":false,"packaging":{"dev":true,"version":"1.0.0"},"IndividualWindow":true,"lastOpenedMapKey":"Opening"}
+{
+  "version": "v1.0",
+  "Cpp": true,
+  "ffmpeg": false,
+  "IncludeServer": false,
+  "RunLocalServer": false,
+  "packaging": {
+    "dev": true,
+    "version": "1.0.0"
+  },
+  "IndividualWindow": true,
+  "editor": {
+    "fileExplorer": {
+      "tabs": [
+        {
+          "number": 1,
+          "path": "Assets",
+          "iconView": true,
+          "zoom": 100,
+          "sourcesExpanded": false
+        }
+      ],
+      "activeTabNumber": 1
+    }
+  },
+  "lastOpenedMapKey": "Floor11"
+}

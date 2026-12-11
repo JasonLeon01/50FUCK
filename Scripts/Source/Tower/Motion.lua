@@ -30,7 +30,7 @@ function Motion.LogicalPosition(actor)
             if row.actor == actor then return row.to end
         end
     end
-    return actor:getMapPosition()
+    return actor:getMapCell()
 end
 
 function Motion.Land(actor, position)
@@ -38,7 +38,7 @@ function Motion.Land(actor, position)
         actor:setTranslation(actor.route.groundTranslation)
         actor.route.groundTranslation = nil
     end
-    actor:setMapPosition(position)
+    actor:setMapPosition(sf.Vector2f.new(position.x, position.y))
     actor:getMap():updateActorOccupancy(actor)
 end
 
@@ -122,7 +122,7 @@ function Motion.Update(actor, delta, contact)
         Motion.Land(actor, route.target)
         route.from = nil
         if route.scriptJump and contact and actor.page and actor.page.trigger == "contact"
-            and actor:getMapPosition() == actor:getMap():getPlayer():getMapPosition() then
+            and actor:getMapCell() == actor:getMap():getPlayer():getMapCell() then
             contact(actor)
         end
         if route.page and (route.page.moveInterval or 0) > 0 then
@@ -144,8 +144,8 @@ function Motion.Update(actor, delta, contact)
     route.index = route.index + 1
     local name = cmd[1]
     local map = actor:getMap()
-    local pos = actor:getMapPosition()
-    local player = map:getPlayer():getMapPosition()
+    local pos = actor:getMapCell()
+    local player = map:getPlayer():getMapCell()
     local alternate
     if name == "wander" or name == "approach" then
         -- XP chooses an action out of six at each autonomous movement tick.

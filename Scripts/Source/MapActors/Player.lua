@@ -2,16 +2,17 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local PlayerChangeKind = require("Enums.PlayerChangeKind")
-local GlobalData = require("Global.Data")
+local PlayerBlueprint = require("Source.PlayerBlueprint")
 local Data = require("Source.Data")
 local Battler = require("Source.Battler")
 local Effects = require("Source.Gameplay.Effects")
 local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility")
 local LocaleCore = require("Source.Locale.Core")
-local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
 local GameplayConstants = require("Source.Configs.GameplayConstants")
 local GeneralDataKey = require("Enums.GeneralDataKey")
 local PlayerNameValidationError = require("Enums.PlayerNameValidationError")
+local MotaActor = require("Source.MapActors.MotaActor")
 
 local GameplayEffectSpec = GlobalCore.GameplayEffectSpec
 local GameplayEventData = GlobalCore.GameplayEventData
@@ -29,7 +30,7 @@ local function publishPlayerChanged(player, kind, name)
     if player:getLoading() then
         return
     end
-    Engine.publish(EventKey.PlayerChanged, {
+    Engine.publish(MotaEventKey.PlayerChanged, {
         owner = player,
         kind = kind,
         name = name
@@ -125,8 +126,23 @@ function Player:applyInitialEquipment()
 end
 
 function Player:_onArrivedAtMapCell()
-    local position = self:getMapPosition()
-    self._movementSpecialPath[#self._movementSpecialPath + 1] = position:copy()
+    self._movementSpecialPath[#self._movementSpecialPath + 1] = self:getMapCell()
+end
+
+function Player:MapMove(offset)
+    if not self:getMoveEnabled() then
+        return false
+    end
+    local moved = MotaActor.MapMove(self, offset)
+    if not moved then
+        self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))
+    end
+    return moved
+end
+
+function Player:update(delta)
+    self:setMovementPresentation(self:isMoving(), self:getVelocity())
+    super(Player, self).update(delta)
 end
 
 function Player:consumeMovementSpecialPath()
@@ -187,13 +203,14 @@ end
 
 ---@return sf.Vector2i | nil
 function Player:_getContinueMoveOffset()
-    if self:isInRoute() then
+    if self:isInRoute() or self:getForbiddenMoving() then
         return nil
     end
-    if self:getForbiddenMoving() or self:_isSceneInputBlocked() then
+    local offset = getHeldKeyboardMoveOffset() or self._virtualJoystickMoveOffset
+    if offset == nil or self:_isSceneInputBlocked() then
         return nil
     end
-    return getHeldKeyboardMoveOffset() or self._virtualJoystickMoveOffset
+    return offset
 end
 
 function Player:setVirtualJoystickMoveOffset(offset)
@@ -226,7 +243,7 @@ function getHeldKeyboardMoveOffset()
 end
 
 function Player:asDict()
-    local position = self:getMapPosition()
+    local position = self:getStepOriginCell()
     local bases = self:getAbilitySystemComponent():getNumericAttributeBases()
     return {
         playerClass = self._classPath,
@@ -242,9 +259,7 @@ function Player:asDict()
 end
 
 function Player.InitPlayer(playerPath, applyInitialEquipment)
-    local actor = assert(GlobalData.GenActorFromClassPath(playerPath, "PLAYER"), "Player blueprint class is missing")
-    ---@cast actor Source.MapActors.Player.Player
-    actor:setClassPath(playerPath)
+    local actor = PlayerBlueprint.Create(playerPath)
     actor:setAnimatable(true, true)
     actor:setCollisionEnabled(true)
     assert(actor:hasGraph(), "Player blueprint graph is missing")
@@ -271,21 +286,19 @@ function Player:restoreFromData(data)
             "Saved player customName must be trimmed and contain at most %d graphemes", Player.MAX_NAME_GRAPHEMES
         )
     )
+    local abilitySystem = self:getAbilitySystemComponent()
+    for name in pairs(abilitySystem:getNumericAttributeBases()) do
+        assert(Class.hasOwnField(data.attr, name), "Saved player is missing numeric attribute Base: " .. name)
+    end
     self._customName = data.customName
     self.tag = data.tag
-    local positionX = data.position[1]
-    local positionY = data.position[2]
-    ---@cast positionX integer
-    ---@cast positionY integer
-    local position = sf.Vector2u.new(positionX, positionY)
-    ---@cast position sf.Vector2u
-    self:setMapPosition(position)
+    PlayerBlueprint.RestorePosition(self, data.position)
     self._loading = true
     self:_clearEquipmentEffects()
     Effects.ClearStates(self)
-    self:getAbilitySystemComponent():setNumericAttributeBases(data.attr)
+    abilitySystem:setNumericAttributeBases(data.attr)
     for itemID in pairs(self._items) do
-        self:getAbilitySystemComponent():removeAbilitiesBySource("Item." .. itemID)
+        abilitySystem:removeAbilitiesBySource("Item." .. itemID)
     end
     self._items = deepcopy(data.items)
     self._equips = deepcopy(data.equips)
@@ -368,7 +381,7 @@ function Player:activateItem(itemID)
         ---@cast map GameMap
         local scene = map:getScene()
         ---@cast scene Source.Scenes.SceneMap.SceneMap
-        local pos = self:getMapPosition()
+        local pos = self:getMapCell()
         local TowerEvent = require("Source.MapActors.TowerEvent")
         local broken = {}
         local used = false
@@ -384,7 +397,7 @@ function Player:activateItem(itemID)
                     goto nextActor
                 end
                 ---@cast actor Source.MapActors.TowerEvent
-                if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapPosition() == cell then
+                if actor.page and actor.page.breakable and actor:getVisible() and actor:getMapCell() == cell then
                     actor:setLocal("A", true)
                     used = true
                 end
@@ -528,4 +541,4 @@ function Player:_isSceneInputBlocked()
     return scene ~= nil and scene:isInputBlocked()
 end
 
-return class(Player, Character, Battler)
+return class(Player, MotaActor, Character, Battler)

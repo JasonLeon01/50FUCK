@@ -1,6 +1,6 @@
 ---@meta Source.MapActors.ConditionalActor
 
----@class Source.MapActors.ConditionalActor: Engine.Actor
+---@class Source.MapActors.ConditionalActor: Source.MapActors.MotaActor
 ---@field conditionVariable            string
 ---@field conditionOperator            "==" | "~=" | ">" | ">=" | "<" | "<="
 ---@field conditionValue               number | boolean | string
@@ -20,6 +20,12 @@ function ConditionalActor:releaseConditionMonitor() end
 
 --- Replace the live variable subscription and immediately evaluate the current condition without running lifecycle events.
 function ConditionalActor:refreshConditionMonitor() end
+
+--- Refresh an edited condition field in Live Debug. Failed edits restore the previous value and subscription.
+---@param actor    Engine.Actor
+---@param name     string
+---@param previous any
+function ConditionalActor.OnLiveVariableChanged(actor, name, previous) end
 
 --- Release all condition subscriptions owned by a departing map, including removed Actors.
 ---@param gameMap GameMap

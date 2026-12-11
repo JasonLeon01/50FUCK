@@ -1,6 +1,7 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
 local Data = require("Source.Data")
 local Locale = require("Source.Locale.Core")
 local History = require("Source.Tower.History")
@@ -23,7 +24,7 @@ local equipment = {
 local keys = { "KEY_R", "KEY_B", "KEY_Y" }
 ---@class Source.Windows.PlayerAttrHUD.Controller
 local Controller = {}
-Controller.refreshEvents = { EventKey.LocaleChanged, EventKey.AbilitySystemChanged, EventKey.PlayerChanged }
+Controller.refreshEvents = { EventKey.LocaleChanged, MotaEventKey.AbilitySystemChanged, MotaEventKey.PlayerChanged }
 
 function Controller:init(inst, openMenu, callbacks)
     self._inst = inst
