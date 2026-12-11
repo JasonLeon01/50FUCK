@@ -24,7 +24,7 @@ jobs:
       - name: Restore matching Ludork BuildTools and native dependencies
         env:
           GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
-        run: python .github/scripts/ludork_windows.py
+        run: python .github/scripts/build_tools.py install windows-x64
 
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         with:
@@ -34,8 +34,6 @@ jobs:
         run: |
           $tools = "$env:RUNNER_TEMP/ludork/BuildTools"
           $out = "$env:RUNNER_TEMP/standalone"
-          & "$tools/Toolchain/ludork-assets.exe" ui-assets generate "$env:GITHUB_WORKSPACE"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$tools/Toolchain/ludork-pack.exe" standalone-pack "$env:GITHUB_WORKSPACE" "$out" --tools-directory "$tools"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($file in 'Main.exe', 'Binaries/Main.exe', 'Main.proj', 'Scripts/Source/Locale/zh_CN.lua') {

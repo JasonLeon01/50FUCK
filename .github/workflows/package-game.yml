@@ -1,0 +1,171 @@
+name: Package 50FUCK (All)
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: package-ff-${{ github.event_name != 'workflow_dispatch' && 'publish' || github.ref }}
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  tools:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    name: Select Ludork BuildTools
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      archives: ${{ steps.select.outputs.archives }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+        run: python3 .github/scripts/build_tools.py select
+
+  windows:
+    needs: tools
+    uses: ./.github/workflows/package-windows.yml
+    with:
+      archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['windows-x64']) }}
+    secrets:
+      LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+
+  macos:
+    needs: tools
+    uses: ./.github/workflows/package-macos.yml
+    with:
+      archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['macos-arm64']) }}
+    secrets:
+      LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      MACOS_SIGNING_CERTIFICATE: ${{ secrets.MACOS_SIGNING_CERTIFICATE }}
+      MACOS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGNING_CERTIFICATE_PASSWORD }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+
+  webgl:
+    needs: tools
+    uses: ./.github/workflows/package-webgl.yml
+    with:
+      archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['macos-arm64']) }}
+    secrets:
+      LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+
+  deploy-webgl:
+    name: Deploy WebGL over SSH
+    needs: [windows, macos, webgl]
+    if: github.event_name == 'release' || (github.event_name == 'push' && !github.event.deleted)
+    environment: webgl
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.webgl.outputs.artifact }}
+          merge-multiple: true
+          path: site
+      - name: Publish resources before switching the entry page
+        shell: bash
+        env:
+          WEBGL_SSH_TARGET: ${{ secrets.WEBGL_SSH_TARGET }}
+          WEBGL_SSH_KEY: ${{ secrets.WEBGL_SSH_KEY }}
+          WEBGL_KNOWN_HOSTS: ${{ secrets.WEBGL_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${WEBGL_SSH_TARGET:?}" "${WEBGL_SSH_KEY:?}" "${WEBGL_KNOWN_HOSTS:?}"
+          # Refuse a copied target pointing to another game directory.
+          if [[ ! "$WEBGL_SSH_TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*@[a-zA-Z0-9.-]+:ff/$ ]]; then
+            echo "::error::Expected user@host:ff/"
+            exit 1
+          fi
+          test -s site/index.html
+          for ext in js wasm data; do
+            files=(site/Main.*."$ext")
+            [[ ${#files[@]} == 1 && -s "${files[0]}" ]] || exit 1
+            grep -Fq "\"Main.$ext\":\"${files[0]#site/}\"" site/index.html
+          done
+
+          umask 077
+          keys=$(mktemp -d "$RUNNER_TEMP/ssh.XXXXXXXX")
+          trap 'rm -rf "$keys"' EXIT
+          printf '%s\n' "$WEBGL_SSH_KEY" | tr -d '\r' > "$keys/key"
+          printf '%s\n' "$WEBGL_KNOWN_HOSTS" > "$keys/known_hosts"
+          unset WEBGL_SSH_KEY WEBGL_KNOWN_HOSTS
+          ssh-keygen -y -P '' -f "$keys/key" >/dev/null
+          export RSYNC_RSH="ssh -F /dev/null -i $keys/key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/known_hosts -o GlobalKnownHostsFile=/dev/null"
+
+          # Use earlier hashed bundles as delta bases. Keep incomplete files off the live paths.
+          publish() {
+            local attempt status
+            for attempt in 1 2 3; do
+              echo "Uploading $* (attempt $attempt/3)"
+              if rsync -rcpz --fuzzy --partial-dir=.rsync-partial --timeout=120 \
+                  --outbuf=L --info=progress2,name1 --stats "$@" "$WEBGL_SSH_TARGET" | tr '\r' '\n'; then
+                return 0
+              else
+                status=$?
+              fi
+              case "$status" in
+                10|12|30|35|255) ;;
+                *) return "$status" ;;
+              esac
+              if (( attempt < 3 )); then sleep 10; fi
+            done
+            return "$status"
+          }
+          publish --exclude=/index.html site/
+          publish site/index.html
+
+  release:
+    name: Publish GitHub Release
+    needs: [windows, macos, webgl]
+    if: github.event_name == 'release' || (github.event_name == 'push' && !github.event.deleted)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the three original ZIPs for the pushed tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          WINDOWS_ID: ${{ needs.windows.outputs.artifact }}
+          MACOS_ID: ${{ needs.macos.outputs.artifact }}
+          WEBGL_ID: ${{ needs.webgl.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          # Keep the signed macOS ZIP intact, including its executable modes and symlinks.
+          assets=()
+          fetch_zip() {
+            local platform=$1 id=$2 file
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "Missing $platform artifact ID" >&2; exit 1; }
+            file="50FUCK-${TAG//[^a-zA-Z0-9._-]/_}-$platform.zip"
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$file"
+            unzip -tq "$file"
+            assets+=("$file")
+          }
+          fetch_zip windows-x64 "$WINDOWS_ID"
+          fetch_zip macos-arm64 "$MACOS_ID"
+          fetch_zip webgl "$WEBGL_ID"
+
+          if ! draft=$(gh release view "$TAG" --json isDraft --jq .isDraft); then
+            gh release create "$TAG" --verify-tag --draft --title "50FUCK $TAG" --generate-notes
+            draft=true
+          fi
+          gh release upload "$TAG" "${assets[@]}" --clobber
+          if [[ "$draft" == true ]]; then gh release edit "$TAG" --draft=false; fi

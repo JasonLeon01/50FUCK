@@ -1,0 +1,76 @@
+name: Package macOS ARM64
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      artifact:
+        description: Uploaded package artifact ID
+        value: ${{ jobs.package.outputs.artifact }}
+    inputs:
+      archive:
+        description: BuildTools archive selected by the all-platform workflow
+        type: string
+        default: ''
+    secrets:
+      LUDORK_ACTIONS_TOKEN:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      MACOS_SIGNING_CERTIFICATE:
+        required: false
+      MACOS_SIGNING_CERTIFICATE_PASSWORD:
+        required: false
+      APP_STORE_CONNECT_PRIVATE_KEY:
+        required: false
+      APP_STORE_CONNECT_KEY_ID:
+        required: false
+      APP_STORE_CONNECT_ISSUER_ID:
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: package-ff-macos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 180
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify BuildTools
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: python .github/scripts/build_tools.py install macos-arm64
+
+      - name: Build, sign and notarize macOS application
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          MACOS_SIGNING_CERTIFICATE: ${{ secrets.MACOS_SIGNING_CERTIFICATE }}
+          MACOS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGNING_CERTIFICATE_PASSWORD }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: bash .github/scripts/macos.sh
+
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: 50FUCK-macos-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PACKAGE_PATH }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: true
