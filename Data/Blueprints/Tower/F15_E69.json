@@ -59,7 +59,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              38
+              18
             ],
             "pos": [
               1560,
@@ -94,7 +94,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              68
+              28
             ],
             "pos": [
               3120,
@@ -129,7 +129,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              98
+              38
             ],
             "pos": [
               4680,
@@ -164,7 +164,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              128
+              48
             ],
             "pos": [
               6240,
@@ -199,7 +199,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              158
+              58
             ],
             "pos": [
               7800,
@@ -234,7 +234,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              188
+              68
             ],
             "pos": [
               9360,
@@ -269,7 +269,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              218
+              78
             ],
             "pos": [
               10920,
@@ -304,7 +304,7 @@
             "nodeFunction": "waitUntilFrame",
             "params": [
               "self",
-              240
+              80
             ],
             "pos": [
               12480,

@@ -9,38 +9,42 @@ def graph_for(actor):
     return read(actor["bp"].replace(".", "/") + ".json")["graph"]
 
 
-def check_squid_sequence(actor, event):
+def check_squid_sequence(actor, event, page_number, *, split):
     # Compare actual execution order, including the delay before the next cycle.
     expected = []
     frame = 0
-    launches = 0
-    for command in event["pages"][0]["list"]:
+    for command in event["pages"][page_number - 1]["list"]:
         args = command["parameters"]
         if command["code"] == 106:
             frame += 2 * args[0]
-            expected.append(("waitUntilFrame", frame + 20 * launches))
+            if split:
+                expected.append(("waitUntilFrame", frame))
+            else:
+                expected.append(("GlobalFunctions.Scene.AddTimer", (args[0] / 20, False)))
         elif command["code"] == 250:
             expected.append(("playSound", args[0]["name"]))
         elif command["code"] == 355:
             match = re.fullmatch(r"event_jump_to_you\((\d+)\)", args[0])
             expected.append(("jumpToPlayer", int(match[1])))
-            launches += 1
         elif command["code"] == 117:
             assert args == [22]
             expected.append(("rememberPositions", None))
         else:
             assert command["code"] == 0
     graph = graph_for(actor)
-    page = graph["nodeGraph"]["onPage1"]
+    page_key = f"onPage{page_number}"
+    page = graph["nodeGraph"][page_key]
     next_node = {link["left"]: link["right"] for link in page["links"]}
     actual = []
-    i = graph["startNodes"]["onPage1"]
+    i = graph["startNodes"][page_key]
     while i is not None:
         assert len(actual) < len(page["nodes"])
         node = page["nodes"][i]
         method = node["nodeFunction"]
         arg = node["params"][1] if len(node["params"]) > 1 else None
-        if method == "playSound":
+        if method == "GlobalFunctions.Scene.AddTimer":
+            arg = tuple(node["params"])
+        elif method == "playSound":
             arg = arg.rsplit("/", 1)[-1].removesuffix(".wav")
         actual.append((method, arg))
         i = next_node.get(i)
@@ -114,7 +118,9 @@ def check():
                         for k in re.findall(r"\{(M\d+_E\w+)\}", str(p)):
                             assert f'["{k}"]' in locale, k
         if floor == 15:
-            check_squid_sequence(actors["E69"], original["events"]["69"])
+            for page_number in range(1, 8):
+                check_squid_sequence(actors["E47"], original["events"]["47"], page_number, split=False)
+            check_squid_sequence(actors["E69"], original["events"]["69"], 1, split=True)
     print(
         "Verified 11–20F terrain, event placements, stair offsets, dialogue, audio and squid timing."
     )

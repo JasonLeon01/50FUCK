@@ -242,10 +242,8 @@ def compile_page(n, e, pid, p):
             stack.append([idx, [], f.col, f.row, 0, False])
         elif code == 106:
             if (n, e["id"], pid) == (35, 69, 1):
-                # Keep the opening cue. Give each launched arm another half
-                # second (20 XP frames), including before the sequence repeats.
-                if sequence_frames:
-                    sequence_frames += 20
+                # RM command 106 waits two 40 Hz ticks per editor unit.
+                # jumpToPlayer is non-blocking: every arm lands on its own route.
                 sequence_frames += a[0] * 2
                 add("waitUntilFrame", sequence_frames)
             else:
