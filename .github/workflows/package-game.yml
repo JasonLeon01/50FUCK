@@ -16,8 +16,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  tools:
+  trigger:
     if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    name: Check release tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      release_tag: ${{ steps.tags.outputs.release_tag }}
+    steps:
+      - name: Check whether a release tag points to the pushed branch commit
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        id: tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" |
+            jq -r --arg sha "$GITHUB_SHA" '.[] | select(.commit.sha == $sha) | .name | select(test("^v[^/]*$"))')
+          if [[ -n "$tag" ]]; then
+            echo "Release tag on $GITHUB_SHA: $tag. Skipping the branch build."
+            echo "release_tag=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  tools:
+    needs: trigger
+    if: needs.trigger.outputs.release_tag != 'true'
     name: Select Ludork BuildTools
     runs-on: ubuntu-latest
     timeout-minutes: 10

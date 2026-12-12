@@ -117,9 +117,6 @@ function Scene:_tickMap(deltaTime)
     if not self.towerOpening and self._windows:canOpenMenu() and self._playerHUD:updateMarkers() then
         self:blockMapInput(1)
     end
-    if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
-        self._playerHUD:setVirtualJoystickBounds(Input.getVirtualJoystickBounds())
-    end
     if self._maps:isTransferInProgress() then
         self:_updateVirtualJoystickMovement(false)
         return

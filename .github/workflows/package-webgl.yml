@@ -50,10 +50,10 @@ jobs:
           git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git "$sdk"
           "$sdk/emsdk" install 7.0.0
           "$sdk/emsdk" activate 7.0.0
-      - name: Build and verify WebGL with virtual joystick
+      - name: Build and verify WebGL
         run: |
           "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --dev --compile-lua \
-            --enable-virtual-joystick --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
+            --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
           bash .github/scripts/webgl.sh
 
       - id: upload
