@@ -120,8 +120,8 @@ local _METADATA = {
         },
         startRoute = {
             type = "function",
-            parameters = { "self", "event", "route", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, event = "int", route = "string" },
-            default = { [1] = "self" },
+            parameters = { "self", "event", "route", "skipBlocked", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, event = "int", route = "string", skipBlocked = "bool" },
+            default = { [1] = "self", [4] = false },
             ["return"] = {},
             ExecSplit = { "default", default = "nil" }
         },

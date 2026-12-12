@@ -554,13 +554,17 @@ def compile_page(n, e, pid, p):
         elif code == 207:
             add("playEffect", a[0], a[1])
         elif code == 209:
-            add(
-                "startRoute",
+            movement = a[1]
+            params = [
                 a[0],
                 route(
-                    a[1]["list"], extended=n in FLOOR_NUMBER and FLOOR_NUMBER[n] >= 21
+                    movement["list"],
+                    extended=n in FLOOR_NUMBER and FLOOR_NUMBER[n] >= 21,
                 ),
-            )
+            ]
+            if movement["skippable"]:
+                params.append(True)
+            add("startRoute", *params)
         elif code == 210:
             add("waitForRoutes")
         elif code == 223:

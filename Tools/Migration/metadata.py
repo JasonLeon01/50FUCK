@@ -17,7 +17,7 @@ methods = {
     "playMusic": "file:string volume:int pitch:float",
     "transfer": "map:string x:int y:int",
     "placeActor": "event:int x:int y:int",
-    "startRoute": "event:int route:string",
+    "startRoute": "event:int route:string skipBlocked:bool",
     "waitForRoutes": "",
     "fight": "",
     "repeatEvent": "",
@@ -122,12 +122,13 @@ for name, base in [
         types = ", ".join(
             [f'self = {{ "{path}", "{name}" }}', *[f'{k} = "{v}"' for k, v in params]]
         )
+        defaults = '[1] = "self", [4] = false' if fn == "startRoute" else '[1] = "self"'
         lines.extend(
             [
                 f"        {fn} = {{",
                 '            type = "function",',
                 f"            parameters = {{ {names}, {types} }},",
-                '            default = { [1] = "self" },',
+                f"            default = {{ {defaults} }},",
             ]
         )
         if fn in latent:

@@ -72,7 +72,15 @@ def verify_pages(floor, actor, event, locale):
             c["code"] in (355, 655) and "$movedevents" in c["parameters"][0]
             for c in cmds
         ), key
-        assert methods["startRoute"] == sum(c["code"] == 209 for c in cmds), key
+        source_routes = [c["parameters"] for c in cmds if c["code"] == 209]
+        compiled_routes = [
+            n["params"] for n in nodes if n["nodeFunction"] == "startRoute"
+        ]
+        assert len(compiled_routes) == len(source_routes), key
+        for args, (target, route) in zip(compiled_routes, source_routes):
+            assert args[1] == target and args[3:] == (
+                [True] if route["skippable"] else []
+            ), key
         assert methods["waitForRoutes"] == sum(c["code"] == 210 for c in cmds), key
         for code, method in (
             (101, "GlobalFunctions.Dialogue.ShowMessageByTag"),

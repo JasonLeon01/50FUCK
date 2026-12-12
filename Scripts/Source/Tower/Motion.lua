@@ -22,7 +22,10 @@ function Motion.Create(sequence, page, through)
         end
         commands[#commands + 1] = command
     end
-    return { commands = commands, index = 1, time = 0, page = page, through = through }
+    return {
+        commands = commands, index = 1, time = 0,
+        page = page, through = through, skipBlocked = page and page.skip,
+    }
 end
 
 -- XP sets event x/y when a step or jump starts. The sprite can still be in flight.
@@ -195,20 +198,17 @@ function Motion.Update(actor, delta, contact)
         end
         local target = sf.Vector2i.new(math.floor(pos.x + dx), math.floor(pos.y + dy))
         local size = map:getSize()
-        if target.x < 0 or target.y < 0 or target.x >= size.x or target.y >= size.y then
-            route.time = 0.15
-            return
-        end
+        local outside = target.x < 0 or target.y < 0 or target.x >= size.x or target.y >= size.y
         if contact and not route.through
             and target.x == player.x and target.y == player.y
             and actor.page and actor.page.trigger == "contact" then
             contact(actor)
         end
-        if not route.through and actor:getCollisionEnabled() and not map:isPassable(actor, target) then
-            if not route.page or not route.page.skip then
+        if outside or (not route.through and actor:getCollisionEnabled() and not map:isPassable(actor, target)) then
+            if not route.skipBlocked then
                 route.index = route.index - 1
+                route.time = 0.1
             end
-            route.time = 0.1
             return
         end
         route.origin = pos
@@ -235,7 +235,8 @@ function Motion.Update(actor, delta, contact)
         route.time = cmd[2] / 20
     elseif name == "through" or name == "solid" then
         route.through = name == "through"
-        actor:setCollisionEnabled(not route.through and (not actor.page or actor.page.solid))
+        -- XP commands 37/38 override the current page's initial through setting.
+        actor:setCollisionEnabled(not route.through)
     elseif name == "opacity" then
         local graphic = actor.pageGraphic or actor
         graphic:setMaterialParameter("opacity", cmd[2] / 255)

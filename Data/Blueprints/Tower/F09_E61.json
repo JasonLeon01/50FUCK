@@ -37,7 +37,8 @@
             "params": [
               "self",
               -1,
-              "through,jump:2:8,solid"
+              "through,jump:2:8,solid",
+              true
             ],
             "pos": [
               520,
@@ -74,7 +75,8 @@
             "params": [
               "self",
               -1,
-              "through,jump:6:6,solid"
+              "through,jump:6:6,solid",
+              true
             ],
             "pos": [
               520,

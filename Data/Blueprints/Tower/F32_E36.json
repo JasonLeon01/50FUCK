@@ -842,7 +842,8 @@
             "params": [
               "self",
               35,
-              "solid,up,up,up,up,up,up,up,up"
+              "solid,up,up,up,up,up,up,up,up",
+              true
             ],
             "pos": [
               0,
@@ -908,7 +909,8 @@
             "params": [
               "self",
               35,
-              "through,right,right,right,right,right,pause:4,opacity:0"
+              "through,right,right,right,right,right,pause:4,opacity:0",
+              true
             ],
             "pos": [
               3120,

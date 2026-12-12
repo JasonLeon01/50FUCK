@@ -85,7 +85,8 @@
             "params": [
               "self",
               9,
-              "through,left,right,left,right"
+              "through,left,right,left,right",
+              true
             ],
             "pos": [
               2600,
@@ -107,7 +108,8 @@
             "params": [
               "self",
               9,
-              "through,speed:4,right,left,right,left,right,left"
+              "through,speed:4,right,left,right,left,right,left",
+              true
             ],
             "pos": [
               3640,
@@ -144,7 +146,8 @@
             "params": [
               "self",
               9,
-              "through,speed:6,right,left,right,left,left,right,left,right,right,left,left,right,right,left,right,left,left,right,left,right,right,left,left,right"
+              "through,speed:6,right,left,right,left,left,right,left,right,right,left,left,right,right,left,right,left,left,right,left,right,right,left,left,right",
+              true
             ],
             "pos": [
               5200,
@@ -319,7 +322,8 @@
             "params": [
               "self",
               9,
-              "through,speed:6,right,left,right,left,left,right,left,right,right,left,left,right,right,left"
+              "through,speed:6,right,left,right,left,left,right,left,right,right,left,left,right,right,left",
+              true
             ],
             "pos": [
               13000,

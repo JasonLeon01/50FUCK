@@ -119,7 +119,8 @@
             "params": [
               "self",
               47,
-              "through,up,right,right,right,right,right,right,down"
+              "through,up,right,right,right,right,right,right,down",
+              true
             ],
             "pos": [
               4160,
@@ -324,7 +325,8 @@
             "params": [
               "self",
               47,
-              "through,up,left,left,left,left,left,left,left,down,down,down,down,down,down,down,down,down,down,down,down,right,right,right,right,right,right,right,right,right,right,up,up"
+              "through,up,left,left,left,left,left,left,left,down,down,down,down,down,down,down,down,down,down,down,down,right,right,right,right,right,right,right,right,right,right,up,up",
+              true
             ],
             "pos": [
               4160,
@@ -392,7 +394,8 @@
             "params": [
               "self",
               47,
-              "through,up,up,up,up,up,up,up,up,up,left"
+              "through,up,up,up,up,up,up,up,up,up,left",
+              true
             ],
             "pos": [
               7280,
@@ -567,7 +570,8 @@
             "params": [
               "self",
               47,
-              "through,up,left,left,left,left,left,left,left,left,down,pause:4,opacity:0"
+              "through,up,left,left,left,left,left,left,left,left,down,pause:4,opacity:0",
+              true
             ],
             "pos": [
               1040,

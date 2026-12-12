@@ -176,9 +176,10 @@ function Actions:placeActor(event, x, y)
     Motion.Land(actor, sf.Vector2i.new(x, y))
 end
 
-function Actions:startRoute(event, route)
+function Actions:startRoute(event, route, skipBlocked)
     local actor = target(self, event)
     actor.route = Motion.Create(route)
+    actor.route.skipBlocked = skipBlocked
     self.movingActors = self.movingActors or {}
     self.movingActors[actor] = true
 end

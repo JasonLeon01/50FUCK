@@ -164,7 +164,8 @@
             "params": [
               "self",
               -1,
-              "through,jump:-3:0,solid"
+              "through,jump:-3:0,solid",
+              true
             ],
             "pos": [
               520,
