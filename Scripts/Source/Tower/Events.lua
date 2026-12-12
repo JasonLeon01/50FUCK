@@ -184,8 +184,13 @@ function Events.Install(definition, base)
     end
     function definition:onTick(delta)
         refresh(self)
-        EventGraphic.UpdateFlash(self, delta)
         local page = self.page
+        -- The victory graph still has to increment the wave counter after setting A.
+        if page and page.discardWaveCopy and not self.executing and self:getMapTag():match("^Spawn%d+$") then
+            Wave.DiscardCopy(self)
+            return
+        end
+        EventGraphic.UpdateFlash(self, delta)
         if not page then
             if self.route then Motion.Update(self, delta) end
             return

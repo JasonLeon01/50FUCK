@@ -2197,7 +2197,7 @@ return {
         { trigger = "contact", requires = { V173 = 2 }, solid = true, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, patrol = "chase", speed = 5, frequency = 6, loop = true, skip = true, monster = 52, charge = true },
         { trigger = "action", requires = { B = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/037-Monster07.png", rect = { 0, 32, 32, 32 }, animated = true, opacity = 255, speed = 5, decoration = true, monster = 52 },
         { trigger = "action", requires = { V173 = 4 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
-        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 52 },
+        { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, discardWaveCopy = true, decoration = true, monster = 52 },
     },
     F32_E36 = {
         { trigger = "auto", requires = { V173 = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },

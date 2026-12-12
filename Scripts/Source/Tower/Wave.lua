@@ -59,6 +59,23 @@ function Wave.IsLeader(actor)
     return actor.wave[1] == actor and actor.wave.step == nil
 end
 
+function Wave.DiscardCopy(actor)
+    local inst = actor:getMap():getScene():getGameInstance()
+    local path = inst:getCurrentMapPath()
+    local tag = actor:getMapTag()
+    local records = inst:getAddedActors(path)
+    for i, record in ipairs(records) do
+        if record.tag == tag then
+            table.remove(records, i)
+            break
+        end
+    end
+    inst:getActorPositions(path)[tag] = nil
+    inst:setVariable(actor.localPrefix .. "A", nil)
+    inst:setVariable(actor.localPrefix .. "B", nil)
+    actor:destroy()
+end
+
 local function admit(scene, map, reserve)
     local origin = sf.Vector2i.new(reserve.x, reserve.y)
     if not map:isPassable(scene:getPlayer(), origin) or origin == scene:getPlayer():getMapCell() then

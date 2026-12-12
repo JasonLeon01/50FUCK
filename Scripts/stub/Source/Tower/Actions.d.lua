@@ -17,6 +17,7 @@
 ---@field passageTile boolean?
 ---@field terrainPassable boolean?
 ---@field decoration boolean?
+---@field discardWaveCopy boolean?
 ---@field quickOpen boolean?
 ---@field patrolStartDelay number?
 ---@field requires  table<string, integer>

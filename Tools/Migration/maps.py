@@ -57,6 +57,11 @@ counts = Counter()
 
 def blueprint(n, e, map_tile):
     pages = list(map(page_info, e["pages"]))
+    if (n, e["id"]) == (50, 35):
+        # The cutscene revives E35 by tag. Its anonymous wave copies end on this page.
+        assert pages[-1]["requires"] == {"A": 1} and not pages[-1]["texture"]
+        assert not any(c["code"] for c in e["pages"][-1]["list"])
+        pages[-1]["discardWaveCopy"] = True
     if n in FLOORS[11:]:
         for page, original in zip(pages, e["pages"]):
             if original["move_speed"] != 3:
