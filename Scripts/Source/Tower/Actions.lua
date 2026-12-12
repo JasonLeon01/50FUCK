@@ -2,6 +2,8 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local BattleResultCode = require("Enums.BattleResultCode")
 local Motion = require("Source.Tower.Motion")
+local MapPath = require("Global.Utils.MapPath")
+local UnplacedEvents = require("Source.Configs.TowerUnplacedEvents")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local Constants = require("Source.Configs.GameplayConstants")
 local Audio = GlobalCore.AudioManager
@@ -552,21 +554,25 @@ end
 
 local function copyCells(self, event, x1, y1, x2, y2, walls, spent)
     local map = self:getMap()
+    local inst = instance(self)
+    local path = assert(inst:getCurrentMapPath())
     local occupied = {}
+    local function mark(tag, x, y)
+        local removed = inst:getVariable(path .. "_" .. tag .. "_A") == 1
+        if removed == walls then occupied[y * 20 + x] = true end
+    end
+    for tag, cell in pairs(UnplacedEvents[MapPath.BasenameWithoutExtension(path)] or {}) do
+        mark(tag, cell[1], cell[2])
+    end
     for _, other in ipairs(map:getAllActors()) do
-        if not other.localPrefix and other:getMapTag():match("^E%d+$") then
-            local p = other:getMapCell()
-            occupied[p.y * 20 + p.x] = true
-        elseif isTowerActor(other) then
-            local removed = instance(self):getVariable(other.localPrefix .. "A") == 1
-            if removed == walls then
-                local p = other:getMapCell()
-                occupied[p.y * 20 + p.x] = true
-            end
+        local tag = other:getMapTag()
+        if other.localPrefix or tag:match("^E%d+$") then
+            local p = Motion.LogicalPosition(other)
+            mark(tag, p.x, p.y)
         end
     end
-    for y = y1, y2 do
-        for x = x1, x2 do
+    for x = x1, x2 do
+        for y = y1, y2 do
             local pos = sf.Vector2i.new(x, y)
             if not occupied[y * 20 + x] and terrainPassable(map, pos) ~= walls then
                 local clone = self:spawnCopies(event, 1, x, y)

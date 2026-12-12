@@ -1,14 +1,22 @@
 """Compare the last two sectors with XP, including the conditional and skipped stairs."""
 
 from collections import Counter
+import re
 from source import ROOT, read, source_map, xp
-from verify_second_sector import check_stair_landings
+from verify_second_sector import check_stair_landings, graph_for
 from verify_third_sector import verify_pages
 
 
 def check():
     check_stair_landings()
     locale = (ROOT / "Scripts/Source/Locale/zh_CN.lua").read_text()
+    unplaced = dict(
+        re.findall(
+            r"^    (\w+) = (.+),$",
+            (ROOT / "Scripts/Source/Configs/TowerUnplacedEvents.lua").read_text(),
+            re.M,
+        )
+    )
     maps = {v["name"]: int(k) for k, v in xp("MapInfos").items()}
     totals = Counter()
     for name in read("Data/Maps/_info.json")["order"]:
@@ -41,6 +49,30 @@ def check():
             ] == src["data"]["data"][z * w * h : (z + 1) * w * h], name
         actors = {int(a["tag"][1:]): a for a in game["actors"][top]}
         assert len(actors) == len(game["actors"][top])
+        assert {
+            int(eid): (int(x), int(y))
+            for eid, x, y in re.findall(
+                r"E(\d+) = \{ (\d+), (\d+) \}", unplaced.get(name, "")
+            )
+        } == {
+            e["id"]: (e["x"], e["y"])
+            for e in src["events"].values()
+            if e["id"] not in actors and 6 <= e["x"] <= 18 and 1 <= e["y"] <= 13
+        }, name
+        if floor == 35:
+            triggers = {
+                (eid, page)
+                for eid, actor in actors.items()
+                for page, graph in graph_for(actor)["nodeGraph"].items()
+                if any(
+                    n["nodeFunction"] == "setFlag"
+                    and n["params"] == ["self", "S145", 1]
+                    for n in graph["nodes"]
+                )
+            }
+            assert triggers == {(9, "onPage1")} | {
+                (eid, "onPage2") for eid in (20, 23, 29, 60)
+            }
         for event in src["events"].values():
             eid = event["id"]
             pages = event["pages"]
