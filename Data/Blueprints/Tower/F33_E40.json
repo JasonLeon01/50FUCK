@@ -115,12 +115,12 @@
             ]
           },
           {
-            "nodeFunction": "startRoute",
+            "nodeFunction": "walkThroughTo",
             "params": [
               "self",
               47,
-              "through,up,right,right,right,right,right,right,down",
-              true
+              7,
+              1
             ],
             "pos": [
               4160,
@@ -128,12 +128,28 @@
             ]
           },
           {
-            "nodeFunction": "waitForRoutes",
+            "nodeFunction": "walkThroughTo",
             "params": [
-              "self"
+              "self",
+              47,
+              13,
+              1
             ],
             "pos": [
               4680,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              13,
+              2
+            ],
+            "pos": [
+              5200,
               0
             ]
           },
@@ -145,7 +161,7 @@
               2
             ],
             "pos": [
-              5200,
+              5720,
               0
             ]
           }
@@ -210,14 +226,21 @@
           {
             "left": 8,
             "right": 9,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 9,
             "right": 10,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           }
@@ -321,12 +344,12 @@
             ]
           },
           {
-            "nodeFunction": "startRoute",
+            "nodeFunction": "walkThroughTo",
             "params": [
               "self",
               47,
-              "through,up,left,left,left,left,left,left,left,down,down,down,down,down,down,down,down,down,down,down,down,right,right,right,right,right,right,right,right,right,right,up,up",
-              true
+              13,
+              1
             ],
             "pos": [
               4160,
@@ -334,12 +357,54 @@
             ]
           },
           {
-            "nodeFunction": "waitForRoutes",
+            "nodeFunction": "walkThroughTo",
             "params": [
-              "self"
+              "self",
+              47,
+              6,
+              1
             ],
             "pos": [
               4680,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              6,
+              13
+            ],
+            "pos": [
+              5200,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              16,
+              13
+            ],
+            "pos": [
+              5720,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              16,
+              11
+            ],
+            "pos": [
+              6240,
               0
             ]
           },
@@ -352,7 +417,7 @@
               1.0
             ],
             "pos": [
-              5200,
+              6760,
               0
             ]
           },
@@ -364,7 +429,7 @@
               1
             ],
             "pos": [
-              5720,
+              7280,
               0
             ]
           },
@@ -374,7 +439,7 @@
               "self"
             ],
             "pos": [
-              6240,
+              7800,
               0
             ]
           },
@@ -385,30 +450,33 @@
               false
             ],
             "pos": [
-              6760,
+              8320,
               0
             ]
           },
           {
-            "nodeFunction": "startRoute",
+            "nodeFunction": "walkThroughTo",
             "params": [
               "self",
               47,
-              "through,up,up,up,up,up,up,up,up,up,left",
-              true
+              16,
+              2
             ],
             "pos": [
-              7280,
+              8840,
               0
             ]
           },
           {
-            "nodeFunction": "waitForRoutes",
+            "nodeFunction": "walkThroughTo",
             "params": [
-              "self"
+              "self",
+              47,
+              15,
+              2
             ],
             "pos": [
-              7800,
+              9360,
               0
             ]
           },
@@ -420,7 +488,7 @@
               4
             ],
             "pos": [
-              8320,
+              9880,
               0
             ]
           }
@@ -485,35 +553,35 @@
           {
             "left": 8,
             "right": 9,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 9,
             "right": 10,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 10,
             "right": 11,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 11,
             "right": 12,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 12,
             "right": 13,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
@@ -535,6 +603,27 @@
             "left": 15,
             "right": 16,
             "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 16,
+            "right": 17,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 17,
+            "right": 18,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 18,
+            "right": 19,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           }
@@ -566,15 +655,54 @@
             ]
           },
           {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              15,
+              1
+            ],
+            "pos": [
+              1040,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              7,
+              1
+            ],
+            "pos": [
+              1560,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkThroughTo",
+            "params": [
+              "self",
+              47,
+              7,
+              2
+            ],
+            "pos": [
+              2080,
+              0
+            ]
+          },
+          {
             "nodeFunction": "startRoute",
             "params": [
               "self",
               47,
-              "through,up,left,left,left,left,left,left,left,left,down,pause:4,opacity:0",
+              "pause:4,opacity:0",
               true
             ],
             "pos": [
-              1040,
+              2600,
               0
             ]
           },
@@ -584,7 +712,7 @@
               "self"
             ],
             "pos": [
-              1560,
+              3120,
               0
             ]
           },
@@ -596,7 +724,7 @@
               6
             ],
             "pos": [
-              2080,
+              3640,
               0
             ]
           }
@@ -619,13 +747,34 @@
           {
             "left": 2,
             "right": 3,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
             "left": 3,
             "right": 4,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"

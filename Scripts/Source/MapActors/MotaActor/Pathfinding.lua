@@ -87,7 +87,11 @@ local function buildResult(start, goal)
     return result
 end
 
-function Pathfinding.FindPathResult(actor, map, start, goal, excludedAnchors)
+local function allowThrough()
+    return true
+end
+
+function Pathfinding.FindPathResult(actor, map, start, goal, excludedAnchors, through)
     if map == nil then
         return { offsets = {}, points = {}, route = {} }
     end
@@ -97,7 +101,8 @@ function Pathfinding.FindPathResult(actor, map, start, goal, excludedAnchors)
         return { offsets = {}, points = {}, route = {} }
     end
     local startCell, goalCell = sf.Vector2i.new(startX, startY), sf.Vector2i.new(goalX, goalY)
-    local canStep = map:preparePathTransitionQuery(actor, startCell, goalCell)
+    local canStep = through and not actor:getCollisionEnabled() and allowThrough
+        or map:preparePathTransitionQuery(actor, startCell, goalCell)
     if canStep == nil then
         return { offsets = {}, points = {}, route = {} }
     end

@@ -102,6 +102,33 @@ def verify_pages(floor, actor, event, locale):
                 1:
             ]  # Only the exit's visual tail still uses a forced route.
             waits -= 1
+        if floor == 33 and event["id"] == 40 and j in (1, 3, 5):
+            expected = {
+                1: [(7, 1), (13, 1), (13, 2)],
+                3: [(13, 1), (6, 1), (6, 13), (16, 13), (16, 11), (16, 2), (15, 2)],
+                5: [(15, 1), (7, 1), (7, 2)],
+            }[j]
+            walks = [
+                i for i, n in enumerate(nodes) if n["nodeFunction"] == "walkThroughTo"
+            ]
+            assert [nodes[i]["params"] for i in walks] == [
+                ["self", 47, x, y] for x, y in expected
+            ], key
+            for i in walks:
+                assert [
+                    (link["leftOutPin"], link["right"])
+                    for link in graph["links"]
+                    if link["left"] == i
+                ] == [(1, i + 1)], key
+            if j == 5:
+                assert compiled_routes == [["self", 47, "pause:4,opacity:0", True]], key
+            else:
+                waits -= 1 if j == 1 else 2
+                source_routes = [
+                    (target, r)
+                    for target, r in source_routes
+                    if r["list"][0]["code"] != 37
+                ]
         assert len(compiled_routes) == len(source_routes), key
         for args, (target, route) in zip(compiled_routes, source_routes):
             assert args[1] == target and args[3:] == (

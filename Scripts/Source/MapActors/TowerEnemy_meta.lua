@@ -134,6 +134,14 @@ local _METADATA = {
             Latent = true,
             LatentStates = { "Started", "Finished", Started = { 0 }, Finished = { 1 } }
         },
+        walkThroughTo = {
+            type = "function",
+            parameters = { "self", "event", "x", "y", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, event = "int", x = "int", y = "int" },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },
+            Latent = true,
+            LatentStates = { "Started", "Finished", Started = { 0 }, Finished = { 1 } }
+        },
         waitForRoutes = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },

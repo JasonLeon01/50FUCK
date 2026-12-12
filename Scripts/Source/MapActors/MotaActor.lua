@@ -21,12 +21,12 @@ function MotaActor:getStepOriginCell()
     return self._stepOrigin ~= nil and self._stepOrigin:copy() or self:getMapCell()
 end
 
-function MotaActor:setRouteTo(destination)
+function MotaActor:setRouteTo(destination, through)
     if not self._moveEnabled or self:isDestroyed() or self:getMap() == nil then
         return self:setRoute({}), false
     end
     local start = self._stepTarget or self:getMapCell()
-    local path = self:findPathResult(start, destination)
+    local path = self:findPathResult(start, destination, nil, nil, through)
     return self:setRoute(path.offsets), #path.route > 0
 end
 
@@ -144,10 +144,10 @@ function MotaActor:getRoute()
     return remaining
 end
 
-function MotaActor:findPathResult(start, goal, excludedAnchors, map)
+function MotaActor:findPathResult(start, goal, excludedAnchors, map, through)
     local gameMap = map or self:getMap()
     ---@cast gameMap GameMap | nil
-    return Pathfinding.FindPathResult(self, gameMap, start, goal, excludedAnchors)
+    return Pathfinding.FindPathResult(self, gameMap, start, goal, excludedAnchors, through)
 end
 
 function MotaActor:_detachMovement()

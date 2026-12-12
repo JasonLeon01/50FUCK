@@ -1,5 +1,7 @@
 """Compile XP editor commands to editable Ludork graph nodes and execution links."""
 
+from itertools import groupby
+
 from source import *
 from text import messages, prefix
 
@@ -269,6 +271,37 @@ def speaker_tag(map_id, event_id, speaker):
     return f"E{SPEAKERS.get((map_id, event_id), event_id):02}"
 
 
+def wall_captain_paths(controller, captain):
+    """Convert E47's through routes to absolute corners, carrying its position across battles."""
+    directions = {1: (0, 1), 2: (-1, 0), 3: (1, 0), 4: (0, -1)}
+    x, y = captain["x"], captain["y"]
+    paths = {}
+    for page, data in enumerate(controller["pages"], 1):
+        for i, cmd in enumerate(data["list"]):
+            a = cmd["parameters"]
+            if cmd["code"] == 202 and a[:2] == [47, 0]:
+                x, y = a[2:4]
+            if cmd["code"] != 209 or a[0] != 47:
+                continue
+            commands = a[1]["list"]
+            if commands[0]["code"] != 37:
+                continue
+            end = next(
+                j
+                for j in range(1, len(commands))
+                if commands[j]["code"] not in directions
+            )
+            corners = []
+            for direction, steps in groupby(commands[1:end], key=lambda c: c["code"]):
+                dx, dy = directions[direction]
+                distance = sum(1 for _ in steps)
+                x, y = x + dx * distance, y + dy * distance
+                corners.append((x, y))
+            assert corners
+            paths[page, i] = corners, commands[end:]
+    return paths
+
+
 def compile_page(n, e, pid, p):
     f = Flow()
     add = f.add
@@ -279,6 +312,11 @@ def compile_page(n, e, pid, p):
     stack = []
     sequence_frames = 0
     skip_until = -1
+    wall_paths = (
+        wall_captain_paths(e, source_map(n)["events"]["47"])
+        if (n, e["id"]) == (51, 40)
+        else {}
+    )
     for i, c in enumerate(cmds):
         if i <= skip_until:
             continue
@@ -555,6 +593,7 @@ def compile_page(n, e, pid, p):
             add("playEffect", a[0], a[1])
         elif code == 209:
             movement = a[1]
+            remaining = None
             if (n, e["id"], pid) == (50, 36, 4):
                 # The captain can finish combat anywhere along the L-shaped corridor.
                 # First reach the stair row in his own column, then walk to E02 itself.
@@ -569,7 +608,14 @@ def compile_page(n, e, pid, p):
                     for j in range(1, len(commands))
                     if commands[j]["code"] != direction
                 )
-                tail = route(commands[end_of_walk:], extended=True)
+                remaining = commands[end_of_walk:]
+            elif (pid, i) in wall_paths:
+                corners, remaining = wall_paths[pid, i]
+                for x, y in corners:
+                    walk = add("walkThroughTo", a[0], x, y)
+                    f.tails = [(walk, 1)]
+            if remaining is not None:
+                tail = route(remaining, extended=True)
                 if tail:
                     add("startRoute", a[0], tail, movement["skippable"])
                 else:

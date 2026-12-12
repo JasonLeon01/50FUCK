@@ -7,7 +7,8 @@ local Pathfinding = {}
 ---@param start            sf.Vector2i | sf.Vector2f
 ---@param goal             sf.Vector2i | sf.Vector2f
 ---@param excludedAnchors? sf.Vector2i[]
+---@param through? boolean
 ---@return ActorPathResult
-function Pathfinding.FindPathResult(actor, map, start, goal, excludedAnchors) end
+function Pathfinding.FindPathResult(actor, map, start, goal, excludedAnchors, through) end
 
 return Pathfinding

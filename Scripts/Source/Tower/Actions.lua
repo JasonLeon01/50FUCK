@@ -194,6 +194,14 @@ function Actions:walkToStair(event, stair, rowOnly)
     return operation
 end
 
+function Actions:walkThroughTo(event, x, y)
+    local actor = target(self, event)
+    actor.speed = 10 * 2 ^ (actor.page and actor.page.speed or 3)
+    actor:setCollisionEnabled(false)
+    local operation = actor:setRouteTo(sf.Vector2i.new(x, y), true)
+    return operation
+end
+
 function Actions:waitForRoutes()
     local actors = self.movingActors or {}
     self.movingActors = nil

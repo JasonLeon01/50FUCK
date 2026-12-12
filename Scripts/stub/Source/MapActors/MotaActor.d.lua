@@ -21,9 +21,10 @@ function MotaActor:getStepOriginCell() end
 
 --- Queue a tile route to the destination rounded down to a cell. During a step, start the new route at that step's destination.
 ---@param destination sf.Vector2i | sf.Vector2f
+---@param through? boolean Allow a collision-disabled actor to cross terrain and other actors.
 ---@return Engine.AsyncOperation operation
 ---@return boolean found
-function MotaActor:setRouteTo(destination) end
+function MotaActor:setRouteTo(destination, through) end
 
 --- Queue a path to a map cell, checking the same passage and collision rules as individual steps.
 ---@param destination sf.Vector2f
@@ -51,8 +52,9 @@ function MotaActor:getRoute() end
 ---@param goal             sf.Vector2i | sf.Vector2f
 ---@param excludedAnchors? sf.Vector2i[]
 ---@param map?             GameMap
+---@param through?         boolean
 ---@return ActorPathResult
-function MotaActor:findPathResult(start, goal, excludedAnchors, map) end
+function MotaActor:findPathResult(start, goal, excludedAnchors, map, through) end
 
 --- Cancel the route and snap to the nearest tile, delivering any new-cell arrival once.
 function MotaActor:stop() end

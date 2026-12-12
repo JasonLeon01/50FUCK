@@ -19,6 +19,7 @@ methods = {
     "placeActor": "event:int x:int y:int",
     "startRoute": "event:int route:string skipBlocked:bool",
     "walkToStair": "event:int stair:int rowOnly:bool",
+    "walkThroughTo": "event:int x:int y:int",
     "waitForRoutes": "",
     "fight": "",
     "repeatEvent": "",
@@ -80,6 +81,7 @@ latent = {
     "openGate",
     "waitForRoutes",
     "walkToStair",
+    "walkThroughTo",
     "openShop",
     "collectItem",
 }
@@ -136,7 +138,7 @@ for name, base in [
         if fn in latent:
             states = (
                 '{ "Started", "Finished", Started = { 0 }, Finished = { 1 } }'
-                if fn == "walkToStair"
+                if fn in ("walkToStair", "walkThroughTo")
                 else '{ "Finished", Finished = { true } }'
             )
             lines.extend(
