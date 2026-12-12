@@ -76,12 +76,38 @@ def verify_pages(floor, actor, event, locale):
         compiled_routes = [
             n["params"] for n in nodes if n["nodeFunction"] == "startRoute"
         ]
+        waits = sum(c["code"] == 210 for c in cmds)
+        if key == (32, 36, 4):
+            walks = [
+                i for i, n in enumerate(nodes) if n["nodeFunction"] == "walkToStair"
+            ]
+            message = next(
+                i
+                for i, n in enumerate(nodes)
+                if n["nodeFunction"] == "GlobalFunctions.Dialogue.ShowMessageByTag"
+            )
+            assert [nodes[i]["params"] for i in walks] == [
+                ["self", 35, 2, True],
+                ["self", 35, 2, False],
+            ]
+            assert walks[0] < message < walks[1], key
+            for i in walks:
+                assert [
+                    (link["leftOutPin"], link["right"])
+                    for link in graph["links"]
+                    if link["left"] == i
+                ] == [(1, i + 1)], key
+            assert compiled_routes == [["self", 35, "pause:4,opacity:0", True]], key
+            source_routes = source_routes[
+                1:
+            ]  # Only the exit's visual tail still uses a forced route.
+            waits -= 1
         assert len(compiled_routes) == len(source_routes), key
         for args, (target, route) in zip(compiled_routes, source_routes):
             assert args[1] == target and args[3:] == (
                 [True] if route["skippable"] else []
             ), key
-        assert methods["waitForRoutes"] == sum(c["code"] == 210 for c in cmds), key
+        assert methods["waitForRoutes"] == waits, key
         for code, method in (
             (101, "GlobalFunctions.Dialogue.ShowMessageByTag"),
             (102, "GlobalFunctions.Dialogue.ShowSelection"),

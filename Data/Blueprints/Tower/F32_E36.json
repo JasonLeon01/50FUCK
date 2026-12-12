@@ -838,25 +838,15 @@
       "onPage4": {
         "nodes": [
           {
-            "nodeFunction": "startRoute",
+            "nodeFunction": "walkToStair",
             "params": [
               "self",
               35,
-              "solid,up,up,up,up,up,up,up,up",
+              2,
               true
             ],
             "pos": [
               0,
-              0
-            ]
-          },
-          {
-            "nodeFunction": "waitForRoutes",
-            "params": [
-              "self"
-            ],
-            "pos": [
-              520,
               0
             ]
           },
@@ -866,7 +856,7 @@
               "self"
             ],
             "pos": [
-              1040,
+              520,
               0
             ]
           },
@@ -877,7 +867,7 @@
               "/Game/Assets/Sounds/盐铁桶子32F-3.wav"
             ],
             "pos": [
-              1560,
+              1040,
               0
             ]
           },
@@ -888,7 +878,7 @@
               false
             ],
             "pos": [
-              2080,
+              1560,
               0
             ]
           },
@@ -900,6 +890,19 @@
               "E35"
             ],
             "pos": [
+              2080,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "walkToStair",
+            "params": [
+              "self",
+              35,
+              2,
+              false
+            ],
+            "pos": [
               2600,
               0
             ]
@@ -909,7 +912,7 @@
             "params": [
               "self",
               35,
-              "through,right,right,right,right,right,pause:4,opacity:0",
+              "pause:4,opacity:0",
               true
             ],
             "pos": [
@@ -988,7 +991,7 @@
           {
             "left": 0,
             "right": 1,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
@@ -1023,7 +1026,7 @@
           {
             "left": 5,
             "right": 6,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },

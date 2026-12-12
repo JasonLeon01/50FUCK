@@ -184,6 +184,16 @@ function Actions:startRoute(event, route, skipBlocked)
     self.movingActors[actor] = true
 end
 
+function Actions:walkToStair(event, stair, rowOnly)
+    local actor = target(self, event)
+    local destination = target(self, stair):getMapCell()
+    local x = rowOnly and actor:getMapCell().x or destination.x
+    -- XP disables through on the approach and enables it for the final exit.
+    actor:setCollisionEnabled(rowOnly)
+    local operation = actor:setRouteTo(sf.Vector2f.new(x, destination.y))
+    return operation
+end
+
 function Actions:waitForRoutes()
     local actors = self.movingActors or {}
     self.movingActors = nil

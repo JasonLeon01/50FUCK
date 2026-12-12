@@ -555,6 +555,29 @@ def compile_page(n, e, pid, p):
             add("playEffect", a[0], a[1])
         elif code == 209:
             movement = a[1]
+            if (n, e["id"], pid) == (50, 36, 4):
+                # The captain can finish combat anywhere along the L-shaped corridor.
+                # First reach the stair row in his own column, then walk to E02 itself.
+                commands = movement["list"]
+                row_only = commands[0]["code"] == 38
+                assert a[0] == 35 and commands[0]["code"] in (37, 38)
+                walk = add("walkToStair", a[0], 2, row_only)
+                f.tails = [(walk, 1)]  # Ludork's Finished movement output
+                direction = 4 if row_only else 3
+                end_of_walk = next(
+                    j
+                    for j in range(1, len(commands))
+                    if commands[j]["code"] != direction
+                )
+                tail = route(commands[end_of_walk:], extended=True)
+                if tail:
+                    add("startRoute", a[0], tail, movement["skippable"])
+                else:
+                    skip_until = next(
+                        j for j in range(i + 1, len(cmds)) if cmds[j]["code"] != 509
+                    )
+                    assert cmds[skip_until]["code"] == 210
+                continue
             params = [
                 a[0],
                 route(

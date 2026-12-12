@@ -18,6 +18,7 @@ methods = {
     "transfer": "map:string x:int y:int",
     "placeActor": "event:int x:int y:int",
     "startRoute": "event:int route:string skipBlocked:bool",
+    "walkToStair": "event:int stair:int rowOnly:bool",
     "waitForRoutes": "",
     "fight": "",
     "repeatEvent": "",
@@ -78,6 +79,7 @@ latent = {
     "lightning",
     "openGate",
     "waitForRoutes",
+    "walkToStair",
     "openShop",
     "collectItem",
 }
@@ -132,11 +134,16 @@ for name, base in [
             ]
         )
         if fn in latent:
+            states = (
+                '{ "Started", "Finished", Started = { 0 }, Finished = { 1 } }'
+                if fn == "walkToStair"
+                else '{ "Finished", Finished = { true } }'
+            )
             lines.extend(
                 [
                     '            ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },',
                     "            Latent = true,",
-                    '            LatentStates = { "Finished", Finished = { true } }',
+                    f"            LatentStates = {states}",
                 ]
             )
         elif fn == "testRequirement":

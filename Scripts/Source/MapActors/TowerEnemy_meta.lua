@@ -126,6 +126,14 @@ local _METADATA = {
             ["return"] = {},
             ExecSplit = { "default", default = "nil" }
         },
+        walkToStair = {
+            type = "function",
+            parameters = { "self", "event", "stair", "rowOnly", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" }, event = "int", stair = "int", rowOnly = "bool" },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },
+            Latent = true,
+            LatentStates = { "Started", "Finished", Started = { 0 }, Finished = { 1 } }
+        },
         waitForRoutes = {
             type = "function",
             parameters = { "self", self = { "Source.MapActors.TowerEnemy", "TowerEnemy" } },
