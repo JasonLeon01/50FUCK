@@ -6,6 +6,7 @@ local Effects = require("Source.Gameplay.Effects")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 local GameplayConstants = require("Source.Configs.GameplayConstants")
+local MovementSpecialAbility = require("Source.Gameplay.SpecialAbilities.MovementSpecialAbility")
 local MovementResultCode = require("Enums.MovementResultCode")
 
 local GameplayAbilityResult = GlobalCore.GameplayAbilityResult
@@ -51,7 +52,13 @@ local function queryEnemy(enemy, player, playerPosition, previewContext)
         damage = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
     else
         assert(previewContext.player == player, "Movement preview context belongs to another player")
-        damage = assert(previewContext.damageByEnemy[enemy], "Movement preview context is missing an enemy")
+        damage = previewContext.damageByEnemy[enemy]
+        if damage == nil and previewContext.fixedAdjacent and previewContext.fixedAdjacent[enemy] then
+            -- A mixed cell needs the full ability query. Only then compute its combat input.
+            damage = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
+            previewContext.damageByEnemy[enemy] = damage
+        end
+        assert(damage ~= nil, "Movement preview context is missing an enemy")
     end
     local eventData = GameplayEventData.new(enemy, player, GameplayConstants.MOVEMENT_QUERY_HAZARD_EVENT, {
         distance = Engine.ManhattanDistance(playerPosition, enemyPosition),
@@ -65,7 +72,7 @@ end
 ---@param enemy  Source.MapActors.Enemy
 ---@param player Source.MapActors.Player.Player
 ---@return integer
-local function queryEnemyRadius(enemy, player)
+local function queryEnemyRadius(enemy, player, fixedAdjacent)
     local abilitySystem = enemy:getAbilitySystemComponent()
     local queryAbilities = abilitySystem:getGameplayEventAbilities(GameplayConstants.MOVEMENT_QUERY_HAZARD_EVENT)
     local boundsAbilities = abilitySystem:getGameplayEventAbilities(
@@ -74,6 +81,18 @@ local function queryEnemyRadius(enemy, player)
     assert(bool(queryAbilities), "Movement hazard enemy must have a hazard query ability")
     for _, spec in ipairs(queryAbilities) do
         assert(table.contains(boundsAbilities, spec), "Every movement hazard ability must declare its query bounds")
+    end
+    if fixedAdjacent and #queryAbilities == 1 and #boundsAbilities == 1 then
+        local ability = queryAbilities[1].ability
+        if ability and Class.type(ability) == MovementSpecialAbility
+            and #ability.requiredTags == 0 and #ability.blockedTags == 0 then
+            ---@cast ability Source.Gameplay.SpecialAbilities.MovementSpecialAbility
+            local source = ability:getFixedAdjacentSource(enemy)
+            if source then
+                fixedAdjacent[enemy] = source
+                return 1
+            end
+        end
     end
     local eventData = GameplayEventData.new(enemy, player, GameplayConstants.MOVEMENT_QUERY_HAZARD_BOUNDS_EVENT)
     ---@type integer | nil
@@ -95,14 +114,17 @@ local function queryEnemyRadius(enemy, player)
     return radius
 end
 
-function MovementSpecials.CreatePreviewContext(enemies, player)
+function MovementSpecials.CreatePreviewContext(enemies, player, cacheFixedAdjacent)
+    local fixedAdjacent = cacheFixedAdjacent and {} or nil
     local damageByEnemy = {}
     local radiusByEnemy = {}
     for _, enemy in ipairs(enemies) do
-        radiusByEnemy[enemy] = queryEnemyRadius(enemy, player)
-        damageByEnemy[enemy] = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
+        radiusByEnemy[enemy] = queryEnemyRadius(enemy, player, fixedAdjacent)
+        if not fixedAdjacent or not fixedAdjacent[enemy] then
+            damageByEnemy[enemy] = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
+        end
     end
-    return { player = player, damageByEnemy = damageByEnemy, radiusByEnemy = radiusByEnemy }
+    return { player = player, damageByEnemy = damageByEnemy, radiusByEnemy = radiusByEnemy, fixedAdjacent = fixedAdjacent }
 end
 
 ---@param enemies        Source.MapActors.Enemy[]

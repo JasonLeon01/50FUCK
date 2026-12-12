@@ -155,7 +155,7 @@ end
 
 function MovementDangerState:_getPreviewContext()
     if self._previewContext == nil and self._player ~= nil and bool(self._enemies) then
-        self._previewContext = MovementSpecials.CreatePreviewContext(self._enemies, self._player)
+        self._previewContext = MovementSpecials.CreatePreviewContext(self._enemies, self._player, true)
     end
     return self._previewContext
 end

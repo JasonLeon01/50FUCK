@@ -45,6 +45,7 @@ end
 function Actions:startCountdown()
     local scene = sceneOf(self)
     scene.towerCountdown = 15
+    self:wakeTowerTick()
     self.erased = true
 end
 
@@ -181,6 +182,7 @@ end
 
 function Actions:startRoute(event, route, skipBlocked)
     local actor = target(self, event)
+    if actor.wakeTowerTick then actor:wakeTowerTick() end
     actor.route = Motion.Create(route)
     actor.route.skipBlocked = skipBlocked
     self.movingActors = self.movingActors or {}
@@ -730,6 +732,7 @@ function Actions:openShop()
 end
 
 function Actions:eraseUntilExit()
+    self:wakeTowerTick()
     self.erased = true
 end
 

@@ -6,6 +6,7 @@
 ---@field damage  integer
 
 ---@class Source.Utils.MovementSpecials.PreviewContext
+---@field fixedAdjacent table<Source.MapActors.Enemy, Source.Utils.MovementSpecials.DangerSource>?
 ---@field player        Source.MapActors.Player.Player
 ---@field damageByEnemy table<Source.MapActors.Enemy, integer>
 ---@field radiusByEnemy table<Source.MapActors.Enemy, integer>
@@ -26,8 +27,9 @@ function MovementSpecials.CollectEnemies(gameMap) end
 --- Recreate the context when player/enemy state or enemy membership changes.
 ---@param enemies Source.MapActors.Enemy[]
 ---@param player  Source.MapActors.Player.Player
+---@param cacheFixedAdjacent? boolean Enable sparse projections for the danger grid.
 ---@return Source.Utils.MovementSpecials.PreviewContext
-function MovementSpecials.CreatePreviewContext(enemies, player) end
+function MovementSpecials.CreatePreviewContext(enemies, player, cacheFixedAdjacent) end
 
 ---@param enemies         Source.MapActors.Enemy[]
 ---@param player          Source.MapActors.Player.Player

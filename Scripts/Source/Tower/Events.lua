@@ -9,6 +9,9 @@ local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
 
 local Actor = Engine.Actor
 local Events = {}
+---@alias SleepingTowerPages table<Engine.Actor, {profile: string, prefix: string, index: integer, erased: boolean?}>
+---@type table<Engine.ActorMapService, SleepingTowerPages>
+local sleepingByMap = setmetatable({}, { __mode = "k" })
 
 local function matches(page, variables, prefix)
     for key, minimum in pairs(page.requires) do
@@ -131,6 +134,15 @@ local function releaseMovement(scene)
     end
 end
 
+---@param actor Engine.Actor
+---@param sleeping? SleepingTowerPages
+local function wake(actor, sleeping)
+    local group = sleeping or sleepingByMap[actor:getMap()]
+    if group == nil or group[actor] == nil then return end
+    group[actor] = nil
+    if not actor:isDestroyed() then actor:setTickable(true, false) end
+end
+
 local function begin(actor)
     local page = actor.page
     if not page or actor.executing or actor.erased or actor:getMap():getScene().towerDefeat then
@@ -158,6 +170,7 @@ local function begin(actor)
         scene.towerOwner = actor
         lockMovement(scene)
     end
+    wake(actor)
     actor.executing = true
     actor.sequenceStart = nil
     Actor.BlueprintEvent(actor, Actor, key, {}, function ()
@@ -205,15 +218,40 @@ function Events.AfterTick(scene)
     releaseMovement(scene)
 end
 
+-- Keep stationary event pages interactive while avoiding a native Blueprint tick per actor.
+local function sleep(actor)
+    local map = actor:getMap()
+    local sleeping = sleepingByMap[map]
+    if not sleeping then
+        sleeping = setmetatable({}, { __mode = "k" })
+        sleepingByMap[map] = sleeping
+    end
+    sleeping[actor] = { profile = actor.profile, prefix = actor.localPrefix, index = actor.pageIndex, erased = actor.erased }
+    actor:setTickable(false, false)
+end
+
+function Events.WakeChangedPages(map, variables)
+    local sleeping = sleepingByMap[map]
+    if not sleeping then return end
+    for actor, state in pairs(sleeping) do
+        local _, index = Events.Resolve(state.profile, variables, state.prefix)
+        if not state.erased and index ~= state.index then wake(actor, sleeping) end
+    end
+end
+
 function Events.Install(definition, base)
     definition.profile = ""
     definition.tickable = true
     definition.animatable = false
+    definition.wakeTowerTick = wake
     for name, method in pairs(Actions) do
         definition[name] = method
     end
     function definition:onCreate()
         base.onCreate(self)
+        local graph = self:getGraph()
+        self.hasCustomTicks = graph and (graph:hasExecutableEvent("onTick") or graph:hasExecutableEvent("onLateTick")
+            or graph:hasExecutableEvent("onFixedTick"))
         self.localPrefix = self:getMap():getScene():getGameInstance():getCurrentMapPath() .. "_"
             .. self:getMapTag() .. "_"
         refresh(self)
@@ -235,6 +273,11 @@ function Events.Install(definition, base)
         -- The victory graph still has to increment the wave counter after setting A.
         if page and page.discardWaveCopy and not self.executing and self:getMapTag():match("^Spawn%d+$") then
             Wave.DiscardCopy(self)
+            return
+        end
+        if not self.hasCustomTicks and not self.route and not self.patrol and not self.targetFlashes and not self.executing
+            and (not page or not page.animated and page.trigger ~= "auto" and page.trigger ~= "parallel") then
+            sleep(self)
             return
         end
         EventGraphic.UpdateFlash(self, delta)

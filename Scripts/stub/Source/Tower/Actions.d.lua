@@ -25,6 +25,7 @@
 ---@class Source.Tower.Actions
 ---@field localPrefix               string
 ---@field page                      Source.Tower.Page?
+---@field wakeTowerTick fun(self: Source.Tower.Actions)
 ---@field erased boolean?
 ---@field graphicRect integer[]?
 ---@field pageGraphic Engine.Actor?

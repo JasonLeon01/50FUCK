@@ -60,6 +60,7 @@ local function jumpTiming(actor, route, dx, dy)
 end
 
 function Motion.Travel(actor, destination, jump)
+    if actor.wakeTowerTick then actor:wakeTowerTick() end
     local origin = Motion.LogicalPosition(actor)
     Motion.Land(actor, origin)
     local dx = assert(math.tointeger(destination.x - origin.x))

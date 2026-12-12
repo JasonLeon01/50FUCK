@@ -10,6 +10,10 @@ local MovementSpecialAbility = {}
 ---@param magnitude any
 function MovementSpecialAbility:init(specialID, magnitude) end
 
+---@param enemy Source.MapActors.Enemy
+---@return Source.Utils.MovementSpecials.DangerSource?
+function MovementSpecialAbility:getFixedAdjacentSource(enemy) end
+
 ---@param abilitySystem GlobalCore.AbilitySystemComponent
 ---@param eventData     GlobalCore.GameplayEventData
 ---@return GlobalCore.GameplayAbilityResult

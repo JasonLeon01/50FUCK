@@ -21,6 +21,14 @@ function MovementSpecialAbility:init(specialID, magnitude)
     self._magnitude = magnitude
 end
 
+-- These XP specials contribute the same amount to each of the four neighbouring cells.
+function MovementSpecialAbility:getFixedAdjacentSource(enemy)
+    ---@cast enemy Source.MapActors.Enemy & { profile: string? }
+    if enemy.profile and (self._specialID == Special.Domain or self._specialID == Special.Blockade) then
+        return { enemy = enemy, special = self._specialID, damage = self._magnitude }
+    end
+end
+
 function MovementSpecialAbility:activate(_abilitySystem, eventData)
     local radius = 1
     local tower = _abilitySystem:getOwner().profile ~= nil

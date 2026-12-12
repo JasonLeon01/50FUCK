@@ -54,6 +54,7 @@ function EventGraphic.StartFlashes(actor, tags)
         end
     end
     if #pulses > 0 then
+        if actor.wakeTowerTick then actor:wakeTowerTick() end
         local graphic = actor.pageGraphic or actor
         local material = "Data/Materials/TowerTargetFlash.json"
         if not pulses[1].hide and graphic:getMaterial() ~= material then

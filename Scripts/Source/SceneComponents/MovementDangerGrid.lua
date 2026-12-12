@@ -15,6 +15,7 @@ local function collectCandidates(enemies, areaX, areaY, areaWidth, areaHeight, p
     ---@type table<integer, table<integer, { x: integer, y: integer, enemies: Source.MapActors.Enemy[] }>>
     local rows = {}
     for _, enemy in ipairs(enemies) do
+        local adjacentOnly = previewContext.fixedAdjacent and previewContext.fixedAdjacent[enemy]
         local radius = previewContext.radiusByEnemy[enemy]
         local position = enemy:getMapCell()
         local left = position.x - math.min(radius, position.x - areaX)
@@ -28,13 +29,15 @@ local function collectCandidates(enemies, areaX, areaY, areaWidth, areaHeight, p
                 rows[y] = row
             end
             for x = left, right do
-                local candidate = row[x]
-                if candidate == nil then
-                    candidate = { x = x, y = y, enemies = {} }
-                    row[x] = candidate
-                    candidates[#candidates + 1] = candidate
+                if not adjacentOnly or math.abs(position.x - x) + math.abs(position.y - y) == 1 then
+                    local candidate = row[x]
+                    if candidate == nil then
+                        candidate = { x = x, y = y, enemies = {} }
+                        row[x] = candidate
+                        candidates[#candidates + 1] = candidate
+                    end
+                    candidate.enemies[#candidate.enemies + 1] = enemy
                 end
-                candidate.enemies[#candidate.enemies + 1] = enemy
             end
         end
     end
@@ -48,14 +51,21 @@ local function collectCandidates(enemies, areaX, areaY, areaWidth, areaHeight, p
 end
 
 local function calculateEntry(enemies, player, position, previewContext)
-    local result = MovementSpecials.Preview(enemies, player, position, nil, previewContext)
-    local damage = result.data.damage
-    if damage <= 0 then
-        return nil
+    local damage = 0
+    local sources = {}
+    for _, enemy in ipairs(enemies) do
+        local source = previewContext.fixedAdjacent and previewContext.fixedAdjacent[enemy]
+        if not source then
+            -- Preserve the complete query for mixed cells: flank damage depends on earlier damage.
+            local result = MovementSpecials.Preview(enemies, player, position, nil, previewContext)
+            damage, sources = result.data.damage, result.data.sources
+            break
+        end
+        damage = damage + source.damage
+        sources[#sources + 1] = source
     end
-    local entryPosition = sf.Vector2i.new(position.x, position.y)
-    ---@cast entryPosition sf.Vector2i
-    return { position = entryPosition, damage = damage, sources = result.data.sources }
+    if damage <= 0 then return nil end
+    return { position = position:copy(), damage = damage, sources = sources }
 end
 
 function MovementDangerGrid.HasMovementSpecial(enemy)
