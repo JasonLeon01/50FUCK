@@ -5,6 +5,7 @@ on:
   release:
     types: [published]
   push:
+    branches: ['**']
     tags: ['v*']
 
 permissions:
@@ -12,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: package-ff-${{ github.event_name != 'workflow_dispatch' && 'publish' || github.ref }}
+  group: package-ff-${{ github.ref_type == 'tag' && github.event_name != 'workflow_dispatch' && 'publish' || github.ref }}
   queue: max
   cancel-in-progress: false
 
@@ -66,7 +67,7 @@ jobs:
   deploy-webgl:
     name: Deploy WebGL over SSH
     needs: [windows, macos, webgl]
-    if: github.event_name == 'release' || (github.event_name == 'push' && !github.event.deleted)
+    if: github.event_name == 'release' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted)
     environment: webgl
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -131,7 +132,7 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [windows, macos, webgl]
-    if: github.event_name == 'release' || (github.event_name == 'push' && !github.event.deleted)
+    if: github.event_name == 'release' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
