@@ -1017,7 +1017,7 @@ return {
         { trigger = "touch", requires = { B = 1 }, solid = true, texture = "", animated = false, opacity = 255, interactionOnly = true },
     },
     F12_E79 = {
-        { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 96, 992, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "action", requires = {  }, solid = true, texture = "", animated = false, opacity = 255, interactionOnly = true },
     },
     F12_E80 = {
         { trigger = "action", requires = {  }, solid = true, texture = "/Game/Assets/Characters/Tower/203-other03.png", rect = { 32, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
@@ -2233,7 +2233,7 @@ return {
         { trigger = "contact", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, breakable = true },
     },
     F32_E45 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 160, 992, 32, 32 }, animated = true, opacity = 255, terrainPassable = false },
+        { trigger = "touch", requires = {  }, solid = true, texture = "", animated = false, opacity = 255, terrainPassable = false, interactionOnly = true },
     },
     F32_E48 = {
         { trigger = "parallel", requires = {  }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
@@ -3250,8 +3250,8 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
     },
     F41_E52 = {
-        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = true, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
-        { trigger = "touch", requires = { V168 = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = true, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
+        { trigger = "touch", requires = {  }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
+        { trigger = "touch", requires = { V168 = 1 }, solid = true, texture = "/Game/Assets/Tilesets/Tower.png", rect = { 192, 0, 32, 32 }, animated = false, opacity = 255, terrainPassable = false, decoration = true, monster = 30 },
         { trigger = "touch", requires = { B = 1 }, solid = true, texture = "/Game/Assets/Characters/Tower/035-Monster05.png", rect = { 0, 96, 32, 32 }, animated = true, opacity = 255, monster = 30 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, decoration = true, monster = 30 },
     },

@@ -25,7 +25,8 @@ def page_info(p):
         ),
         texture=tex,
         rect=rect,
-        animated=p["step_anime"],
+        # Sprite_Character only advances animation frames on character sheets.
+        animated=p["step_anime"] and not g["tile_id"],
         opacity=g["opacity"],
     )
     if g["character_hue"]:
@@ -109,11 +110,11 @@ def blueprint(n, e, map_tile):
             pages[0]["quickOpen"] = True
         elif e["id"] in (15, 16, 17):
             pages[1]["patrolStartDelay"] = 0.2
-    # The shop facade already lives in the terrain. Only its interaction
-    # belongs to the event, including on the repeat-visit page.
-    tile_shop = map_tile is not None and all(
-        page["graphic"]["tile_id"] == map_tile + 384
-        and any(c["code"] == 117 and c["parameters"] == [14] for c in page["list"])
+    # These three XP tiles form the shop facade. Both shop counters and decoys
+    # can use the same tile as the terrain beneath their stationary event.
+    facade_tile = map_tile + 384 if map_tile is not None else None
+    tile_shop = facade_tile in (635, 636, 637) and all(
+        page["graphic"]["tile_id"] == facade_tile and page["move_type"] == 0
         for page in e["pages"]
     )
     if tile_shop:
@@ -208,8 +209,10 @@ def blueprint(n, e, map_tile):
                 graph["startNodes"][event_name] = body.start
     if n == 2:
         pages = pages[:1]
-    if not graph["nodeGraph"] and all(
-        not x["texture"] and not x.get("patrol") for x in pages
+    if (
+        not tile_shop
+        and not graph["nodeGraph"]
+        and all(not x["texture"] and not x.get("patrol") for x in pages)
     ):
         return None
     # The editor and the runtime must both start on the active page. Do not

@@ -17,6 +17,19 @@ def check():
         assert all(
             not rows for layer, rows in game["actors"].items() if layer != top
         ), name
+        # These XP shop tiles also carry collision or dialogue, including the 32F trap.
+        for tag in {
+            "Floor04": ("E36",),
+            "Floor12": ("E46", "E79"),
+            "Floor32": ("E45",),
+        }.get(name, ()):
+            actor = next(a for a in game["actors"][top] if a["tag"] == tag)
+            attrs = read(actor["bp"].replace(".", "/") + ".json")["attrs"]
+            assert (
+                attrs["texturePath"] == ""
+                and not attrs["animatable"]
+                and attrs["collisionEnabled"]
+            ), (name, tag)
         if name == "Opening" or not 31 <= (floor := int(name[5:])) <= 49:
             continue
         src = source_map(maps[f"1:{floor}"])

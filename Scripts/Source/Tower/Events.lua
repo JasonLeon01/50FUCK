@@ -53,7 +53,7 @@ local function refresh(actor)
         if not page.passageTile then tile = 6 end
         if map:getTerrainTile("barrier", cell) ~= tile then map:setTerrainTile("barrier", cell, tile) end
     end
-    local visible = page ~= nil and (page.texture ~= "" or page.trigger ~= "action")
+    local visible = page ~= nil and (page.interactionOnly or page.texture ~= "" or page.trigger ~= "action")
     actor:setVisible(visible, false)
     actor:setCollisionEnabled(page ~= nil and page.solid)
     if not visible or page.interactionOnly then
