@@ -35,11 +35,29 @@ function MotaActor:moveTo(destination)
     return found
 end
 
+---@param map GameMap
+---@param target sf.Vector2i
+---@return Engine.Actor[]
+function MotaActor:getBumpTargets(map, target)
+    local others = map:getCollision(self, target)
+    if #others == 0 and self == map:getPlayer() and map:getTilemap():getLayer("passages") then
+        -- A through pickup or patrol on forbidden ground is triggered from the neighbouring cell in XP.
+        for _, event in ipairs(map:getOverlapsAt(target.x, target.y, self)) do
+            ---@cast event Engine.Actor & { page: Source.Tower.Page? }
+            local page = event.page
+            if page and (page.trigger == "touch" or page.trigger == "contact") then
+                others[#others + 1] = event
+            end
+        end
+    end
+    return others
+end
+
 ---@param actor  Source.MapActors.MotaActor
----@param map    Engine.ActorMapService
+---@param map    GameMap
 ---@param target sf.Vector2i
 local function dispatchCollision(actor, map, target)
-    local others = map:getCollision(actor, target)
+    local others = actor:getBumpTargets(map, target)
     if #others == 0 then
         return
     end

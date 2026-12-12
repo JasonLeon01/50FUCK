@@ -29,6 +29,26 @@ function Events.Resolve(profile, variables, prefix)
     return nil, 0
 end
 
+-- XP checks event tile 682 before checking any of the map layers. Derive this
+-- layer from event pages on entry/load, including the saved cells of moving enemies.
+local function updatePassage(actor, cell)
+    local previous = actor.passageCell
+    if previous == cell then return end
+    local map = actor:getMap()
+    actor.passageCell = cell
+    if previous then
+        local covered = false
+        for _, other in ipairs(map:getAllActors()) do
+            if other.passageCell == previous then
+                covered = true
+                break
+            end
+        end
+        if not covered then map:setTerrainTile("passages", previous, nil) end
+    end
+    if cell then map:setTerrainTile("passages", cell, 298) end
+end
+
 local function refresh(actor)
     local instance = actor:getMap():getScene():getGameInstance()
     local current, index = Events.Resolve(actor.profile, instance:getVariables(), actor.localPrefix)
@@ -39,21 +59,17 @@ local function refresh(actor)
         return
     end
     if actor.patrol and actor.patrol.from then
-        Motion.Land(actor, actor.patrol.origin)
+        Motion.Land(actor, current and current.passageTile and actor.patrol.target or actor.patrol.origin)
     end
     actor.pageIndex = index
     actor.page = current
     actor.patrol = nil
     actor.frameClock = 0
     local page = actor.page
-    if page and page.passageTile ~= nil then
-        local cell = actor:getMapCell()
-        local map = actor:getMap()
-        local tile
-        if not page.passageTile then tile = 6 end
-        if map:getTerrainTile("barrier", cell) ~= tile then map:setTerrainTile("barrier", cell, tile) end
+    if actor.passageCell or (page and page.passageTile) then
+        updatePassage(actor, page and page.passageTile and actor:getMapCell() or nil)
     end
-    local visible = page ~= nil and (page.interactionOnly or page.texture ~= "" or page.trigger ~= "action")
+    local visible = page ~= nil and not page.passageTile and (page.interactionOnly or page.texture ~= "" or page.trigger ~= "action")
     actor:setVisible(visible, false)
     actor:setCollisionEnabled(page ~= nil and page.solid)
     if not visible or page.interactionOnly then

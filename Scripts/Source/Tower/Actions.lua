@@ -524,8 +524,13 @@ local function terrainPassable(map, pos)
         end
     end
     local tilemap = map:getTilemap()
-    for _, name in ipairs(tilemap:getLayerNameList()) do
-        if not tilemap:getLayer(name):isDirectionPassable(pos, 0) then
+    local layers = tilemap:getLayerNameList()
+    for i = #layers, 1, -1 do
+        local layer = tilemap:getLayer(layers[i])
+        if layer:getVisible() and layer:hasContent(pos) then
+            for direction = 0, 3 do
+                if layer:isDirectionPassable(pos, direction) then return true end
+            end
             return false
         end
     end

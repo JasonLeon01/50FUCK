@@ -42,6 +42,19 @@ def check():
             continue
         src = source_map(maps[f"1:{floor}"])
         w, h = src["width"], src["height"]
+        if floor == 36:
+            tileset = read("Data/Tilesets/Tower36.json")
+            passages = xp("Tilesets")[src["tileset_id"]]["passages"]["data"][384:]
+            assert all(
+                layer["layerTileset"] == "Tower36" for layer in game["layers"].values()
+            )
+            assert tileset["passable"] == [p & 15 != 15 for p in passages]
+            assert tileset["dir4"] == [
+                [not p & bit for bit in (1, 2, 4, 8)] for p in passages
+            ]
+            assert top == "passages" and all(
+                t is None for row in game["layers"][top]["tiles"] for t in row
+            )
         for z, layer in enumerate(("floor", "default", "upper")):
             tiles = game["layers"][layer]["tiles"]
             assert [

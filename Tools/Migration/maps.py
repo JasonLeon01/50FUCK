@@ -2,7 +2,7 @@ from graphs import *
 from collections import Counter
 
 
-def page_info(p):
+def page_info(p, tileset):
     g = p["graphic"]
     tex, rect = graphic(g)
     c = p["condition"]
@@ -21,7 +21,7 @@ def page_info(p):
         and bool(
             g["character_name"]
             or g["tile_id"]
-            and xp("Tilesets")[1]["passages"]["data"][g["tile_id"]]
+            and tileset["passages"]["data"][g["tile_id"]]
         ),
         texture=tex,
         rect=rect,
@@ -57,7 +57,8 @@ unplaced_events = {}
 
 
 def blueprint(n, e, map_tile):
-    pages = list(map(page_info, e["pages"]))
+    tileset = xp("Tilesets")[source_map(n)["tileset_id"]]
+    pages = [page_info(p, tileset) for p in e["pages"]]
     if (n, e["id"]) == (50, 35):
         # The cutscene revives E35 by tag. Its anonymous wave copies end on this page.
         assert pages[-1]["requires"] == {"A": 1} and not pages[-1]["texture"]
@@ -91,7 +92,6 @@ def blueprint(n, e, map_tile):
                     (40 - 2 * page["frequency"]) * (6 - page["frequency"]) / 40
                 )
     if n in FLOORS[31:]:
-        tileset = xp("Tilesets")[source_map(n)["tileset_id"]]
         for info, original in zip(pages, e["pages"]):
             tile = original["graphic"]["tile_id"]
             if (
@@ -279,7 +279,7 @@ def generate(n, name):
 
         layers[key] = dict(
             layerName=key,
-            layerTileset="Tower",
+            layerTileset="Tower36" if src["tileset_id"] == 3 else "Tower",
             tiles=[[tile(x, y) for x in range(w)] + [None] * 4 for y in range(h)],
             actors=[],
             autoTiles=[
@@ -295,20 +295,13 @@ def generate(n, name):
         )
         actors[key] = []
     if src["tileset_id"] == 3:
-        # On 36F only tile 682 covers the impassable ground with a walkable surface.
-        # Keep the barrier below the opaque ground so the original pixels still draw.
-        barrier = [
-            [
-                6 if value == 11 and layers["default"]["tiles"][y][x] != 298 else None
-                for x, value in enumerate(row)
-            ]
-            for y, row in enumerate(layers["floor"]["tiles"])
-        ]
-        layers = {
-            "barrier": dict(layers["floor"], layerName="barrier", tiles=barrier),
-            **layers,
-        }
-        actors["barrier"] = []
+        # Active XP event tiles outrank the underlying terrain in passability checks.
+        layers["passages"] = dict(
+            layers["upper"],
+            layerName="passages",
+            tiles=[[None] * (w + 4) for _ in range(h)],
+        )
+        actors["passages"] = []
     for eid, e in sorted(src["events"].items(), key=lambda x: int(x[0])):
         k = int(eid)
         tag = f"E{k:02}"

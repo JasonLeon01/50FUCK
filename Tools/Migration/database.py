@@ -131,18 +131,19 @@ config(
     getSE="/Game/Assets/Sounds/item.wav",
     gateSE="/Game/Assets/Sounds/door.wav",
 )
-tiles = xp("Tilesets")[1]["passages"]["data"][384:]
-write(
-    "Data/Tilesets/Tower.json",
-    dict(
-        name="Tower",
-        fileName=asset("Graphics/Tilesets/magictower.png", "Tilesets/Tower.png"),
-        type="tileset",
-        dir4=[[not (p & b) for b in (1, 2, 4, 8)] for p in tiles],
-        passable=[p != 15 for p in tiles],
-        materials={},
-    ),
-)
+for source_id, name in ((1, "Tower"), (3, "Tower36")):
+    tiles = xp("Tilesets")[source_id]["passages"]["data"][384:]
+    write(
+        f"Data/Tilesets/{name}.json",
+        dict(
+            name=name,
+            fileName=asset("Graphics/Tilesets/magictower.png", "Tilesets/Tower.png"),
+            type="tileset",
+            dir4=[[not (p & b) for b in (1, 2, 4, 8)] for p in tiles],
+            passable=[p & 15 != 15 for p in tiles],
+            materials={},
+        ),
+    )
 # XP's final lava sheet is a strip of four single-cell animation frames.
 # Expand each into Ludork's 3x4 autotile layout without smoothing.
 src = ROOT / "50FUCK/Graphics/Autotiles/102-CF_Lava02.png"

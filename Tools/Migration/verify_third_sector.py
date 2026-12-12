@@ -24,6 +24,10 @@ def verify_pages(floor, actor, event, locale):
         key = (floor, event["id"], j)
         assert f'trigger = "{TRIGGERS[page["trigger"]]}"' in row, key
         g = page["graphic"]
+        if floor == 36:
+            assert ("passageTile = true" in row) == (
+                g["tile_id"] == 682 and not page["through"]
+            ), key
         assert f"opacity = {g['opacity']}" in row, key
         if g["character_name"]:
             file = f"Assets/Characters/Tower/{g['character_name']}.png"

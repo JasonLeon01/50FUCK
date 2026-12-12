@@ -31,6 +31,11 @@ function MotaActor:setRouteTo(destination, through) end
 ---@return boolean found
 function MotaActor:moveTo(destination) end
 
+---@param map GameMap
+---@param target sf.Vector2i
+---@return Engine.Actor[]
+function MotaActor:getBumpTargets(map, target) end
+
 --- Try one directional step, dispatching collision events on a blocked destination.
 ---@param offset sf.Vector2i
 ---@return boolean

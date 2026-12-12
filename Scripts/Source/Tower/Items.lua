@@ -21,7 +21,7 @@ local function breakWalls(player, wholeFloor)
     local function affected(cell)
         return wholeFloor or math.abs(pos.x - cell.x) + math.abs(pos.y - cell.y) == 1
     end
-    local tiles, uncovered = {}, {}
+    local tiles = {}
     for y = 0, 14 do
         for x = 0, 19 do
             local cell = sf.Vector2i.new(x, y)
@@ -29,15 +29,11 @@ local function breakWalls(player, wholeFloor)
                 local tile = map:getTerrainTile("default", cell)
                 if tile ~= nil and (wholeFloor or tile == 5 or tile == 6 or tile == 7) then
                     tiles[#tiles + 1] = cell
-                    if tile == 298 and map:getTilemap():getLayer("barrier") then uncovered[#uncovered + 1] = cell end
                 end
             end
         end
     end
     local used = removeTiles(scene, map, "default", tiles)
-    if #uncovered > 0 then
-        scene:recordTerrainDestructions("barrier", map:setTerrainTiles("barrier", uncovered, 6))
-    end
     for _, actor in ipairs(map:getAllActors()) do
         if actor.localPrefix and actor.page and affected(actor:getMapCell()) then
             local name = scene:getGameInstance():getVariable(actor.localPrefix .. "EventName")

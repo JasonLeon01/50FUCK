@@ -348,7 +348,7 @@ function MapClickAutoPath:_buildAutoPathPlan(actor, start, goal)
     if bestPlan == nil then
         return nil
     end
-    if goalActuallyPassable or not bool(self._parent:getCollisionAt(goal.x, goal.y, actor)) then
+    if goalActuallyPassable or not bool(actor:getBumpTargets(self._parent, goal)) then
         return { routeSteps = bestPlan.routeSteps, route = bestPlan.route, goalPassable = false }
     end
     local fullRoute = {}
