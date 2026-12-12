@@ -133,9 +133,13 @@ function Motion.Update(actor, delta, contact)
     if route.from then
         Motion.Land(actor, route.target)
         route.from = nil
-        if route.scriptJump and contact and actor.page and actor.page.trigger == "contact"
+        if contact and actor.page and actor.page.trigger == "contact"
             and actor:getMapCell() == actor:getMap():getPlayer():getMapCell() then
             contact(actor)
+            if actor.executing then return end
+        elseif not contact and actor == actor:getMap():getPlayer() and not actor:getMap():getScene().towerOwner then
+            actor:_dispatchArrival(actor:getMap(), actor:getPosition())
+            if actor.route ~= route then return end
         end
         if route.page and (route.page.moveInterval or 0) > 0 then
             route.time = route.page.moveInterval
@@ -199,7 +203,7 @@ function Motion.Update(actor, delta, contact)
         local target = sf.Vector2i.new(math.floor(pos.x + dx), math.floor(pos.y + dy))
         local size = map:getSize()
         local outside = target.x < 0 or target.y < 0 or target.x >= size.x or target.y >= size.y
-        if contact and not route.through
+        if contact and name ~= "jump" and not route.through and actor:getCollisionEnabled()
             and target.x == player.x and target.y == player.y
             and actor.page and actor.page.trigger == "contact" then
             contact(actor)

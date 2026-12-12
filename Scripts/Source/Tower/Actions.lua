@@ -1,6 +1,7 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local BattleResultCode = require("Enums.BattleResultCode")
+local terrainPassable = require("Source.Tower.Contact").TerrainPassable
 local Motion = require("Source.Tower.Motion")
 local MapPath = require("Global.Utils.MapPath")
 local UnplacedEvents = require("Source.Configs.TowerUnplacedEvents")
@@ -514,27 +515,6 @@ function Actions:raiseSilverAttack()
     self:addFlag("SilverAttackBonus", 5)
     ---@cast self Source.MapActors.TowerEnemy
     self:setAttr("ATK", self:getAttr("ATK") + 5)
-end
-
-local function terrainPassable(map, pos)
-    -- Game_Map.passable? checks tile events before the three terrain layers.
-    for _, actor in ipairs(map:getOverlapsAt(pos.x, pos.y, map:getPlayer())) do
-        if actor.page and actor.page.terrainPassable ~= nil and actor:getMapCell() == pos then
-            return actor.page.terrainPassable
-        end
-    end
-    local tilemap = map:getTilemap()
-    local layers = tilemap:getLayerNameList()
-    for i = #layers, 1, -1 do
-        local layer = tilemap:getLayer(layers[i])
-        if layer:getVisible() and layer:hasContent(pos) then
-            for direction = 0, 3 do
-                if layer:isDirectionPassable(pos, direction) then return true end
-            end
-            return false
-        end
-    end
-    return true
 end
 
 function Actions:tryBackstep(damage)

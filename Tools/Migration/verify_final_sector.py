@@ -2,12 +2,48 @@
 
 from collections import Counter
 import re
-from source import ROOT, read, source_map, xp
+from source import FLOOR_NUMBER, ROOT, read, source_map, xp
 from verify_second_sector import check_stair_landings, graph_for
-from verify_third_sector import verify_pages
+from verify_third_sector import PAGES, TRIGGERS, verify_pages
+
+
+def check_touch_triggers():
+    profiles = {
+        name: body.splitlines()
+        for name, body in re.findall(
+            r"^    (\w+) = \{\n(.*?)^    \},", PAGES, re.M | re.S
+        )
+    }
+    counts = Counter()
+    for map_id, floor in FLOOR_NUMBER.items():
+        game = read(f"Data/Maps/Floor{floor:02}.json")
+        actors = {a["tag"]: a for layer in game["actors"].values() for a in layer}
+        for event in source_map(map_id)["events"].values():
+            for i, page in enumerate(event["pages"]):
+                trigger = page["trigger"]
+                if trigger not in (1, 2) or not any(
+                    c["code"] not in (0, 108, 408) for c in page["list"]
+                ):
+                    continue
+                actor = actors[f"E{event['id']:02}"]
+                profile = actor["bp"].split(".")[-1]
+                if profile in profiles:
+                    assert f'trigger = "{TRIGGERS[trigger]}"' in profiles[profile][i], (
+                        floor,
+                        event["id"],
+                        i + 1,
+                    )
+                else:
+                    assert event["id"] in (1, 2) and trigger == 1
+                    assert graph_for(actor)["startNodes"]["onOverlap"] is not None
+                counts[TRIGGERS[trigger]] += 1
+    print(
+        f"Verified {counts['touch']} player-touch and {counts['contact']} event-touch pages."
+    )
 
 
 def check():
+    check_touch_triggers()
     check_stair_landings()
     locale = (ROOT / "Scripts/Source/Locale/zh_CN.lua").read_text()
     unplaced = dict(

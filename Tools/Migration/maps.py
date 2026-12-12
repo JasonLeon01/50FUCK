@@ -29,6 +29,9 @@ def page_info(p, tileset):
         animated=p["step_anime"] and not g["tile_id"],
         opacity=g["opacity"],
     )
+    tile = g["tile_id"]
+    if tile and not p["through"] and tileset["priorities"]["data"][tile] == 0:
+        info["terrainPassable"] = tileset["passages"]["data"][tile] & 15 != 15
     if g["character_hue"]:
         info["hue"] = g["character_hue"]
     if p["move_type"]:
@@ -91,15 +94,6 @@ def blueprint(n, e, map_tile):
                 page["moveInterval"] = (
                     (40 - 2 * page["frequency"]) * (6 - page["frequency"]) / 40
                 )
-    if n in FLOORS[31:]:
-        for info, original in zip(pages, e["pages"]):
-            tile = original["graphic"]["tile_id"]
-            if (
-                tile
-                and not original["through"]
-                and tileset["priorities"]["data"][tile] == 0
-            ):
-                info["terrainPassable"] = tileset["passages"]["data"][tile] & 15 != 15
     if e["name"] == "黄门":
         for info in pages:
             info["yellowDoor"] = True

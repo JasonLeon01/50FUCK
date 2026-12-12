@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local Pages = require("Source.Configs.TowerPages")
+local Contact = require("Source.Tower.Contact")
 local Actions = require("Source.Tower.Actions")
 local EventGraphic = require("Source.Tower.EventGraphic")
 local Motion = require("Source.Tower.Motion")
@@ -110,7 +111,7 @@ end
 
 -- A touch event may finish synchronously after enabling another actor's
 -- autorun page. Leave the lock in place through one full map update.
-function Events.AfterTick(scene)
+local function releaseMovement(scene)
     local lock = scene.towerMoveLock
     if not lock or scene.towerOwner or scene.towerTransfer or scene.towerDefeat
         or scene.player.route or scene:isDialogueBlocking() or scene._windows:isBlocking() then
@@ -147,6 +148,12 @@ local function begin(actor)
     if blocking and (scene.towerOwner or scene:isDialogueBlocking() or scene._windows:isBlocking()) then
         return
     end
+    if Contact.IsTouchPage(page) then
+        if Contact.IsJumping(actor) or (actor.touchTime == scene.towerElapsed and actor.touchPage == actor.pageIndex) then
+            return
+        end
+        actor.touchTime, actor.touchPage = scene.towerElapsed, actor.pageIndex
+    end
     if blocking then
         scene.towerOwner = actor
         lockMovement(scene)
@@ -162,16 +169,40 @@ local function begin(actor)
             refresh(actor)
         end
     end)
+    return true
 end
 
 Events.Begin = begin
 
-local function contact(actor, others)
-    local page = actor.page
-    if page and (page.trigger == "touch" or page.trigger == "contact")
-        and table.contains(others, actor:getMap():getPlayer()) then
+local function contact(actor, others, overlap)
+    local map = actor:getMap()
+    if not table.contains(others, map:getPlayer()) then return end
+    refresh(actor)
+    if Contact.IsTouchPage(actor.page) and (not overlap or
+        (not actor:getCollisionEnabled() and Contact.TerrainPassable(map, actor:getMapCell()))) then
         begin(actor)
     end
+end
+
+function Events.AfterTick(scene)
+    -- XP checks trigger 2 under a stationary player even when no movement callback
+    -- fired (for example after a jump, event-page change or map entry).
+    local player = scene.player
+    if not scene.towerMoveLock and not scene.towerOwner and not scene.towerTransfer and not scene.towerDefeat
+        and not player:isMoving() and not player.route and not scene:isDialogueBlocking() and not scene._windows:isBlocking() then
+        local map = scene:getGameMap()
+        local cell = player:getMapCell()
+        local overlaps = map:getOverlaps(player)
+        for _, event in ipairs(overlaps) do
+            local page = event.page
+            if page and page.trigger == "contact" and not page.charge and not event:getCollisionEnabled()
+                and not Contact.IsJumping(event) and Motion.LogicalPosition(event) == cell
+                and Contact.TerrainPassable(map, cell, overlaps) then
+                if begin(event) then break end
+            end
+        end
+    end
+    releaseMovement(scene)
 end
 
 function Events.Install(definition, base)
@@ -226,7 +257,9 @@ function Events.Install(definition, base)
         end
     end
     definition.onCollision = contact
-    definition.onOverlap = contact
+    function definition:onOverlap(others)
+        contact(self, others, true)
+    end
 end
 
 function Events.UpdateWave(scene, delta)

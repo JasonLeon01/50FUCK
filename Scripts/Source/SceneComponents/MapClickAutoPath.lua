@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local ComponentBase = require("Global.Components.ComponentBase")
 local Pool = require("Global.Pool")
+local Contact = require("Source.Tower.Contact")
 local MovementSpecials = require("Source.Utils.MovementSpecials")
 local MapClickAutoPathRuntime = require("Source.SceneComponents.MapClickAutoPathRuntime")
 
@@ -222,9 +223,26 @@ function MapClickAutoPath:_finishAutoPathImmediately(player, start)
         MovementSpecials.NotifyPlayerMovementFinished(player, pathPositions)
         return
     end
-    local goal = route[#route]
+    -- An event may appear on a route after it was planned. Fast travel must
+    -- settle the first encounter before it can reach any later destination.
+    local last = #route
+    for i = 1, last - 1 do
+        local point = assert(route[i])
+        if not self._parent:isPassable(player, point) then
+            last = i
+            break
+        end
+        for _, event in ipairs(self._parent:getOverlapsAt(point.x, point.y, player)) do
+            if Contact.HasArrivalEvent(event) then
+                last = i
+                break
+            end
+        end
+        if last == i then break end
+    end
+    local goal = assert(route[last])
     local goalPassable = self._parent:isPassable(player, goal)
-    local destination = goalPassable and goal or (#route >= 2 and route[#route - 1] or start)
+    local destination = goalPassable and goal or (route[last - 1] or start)
     local walkCount = MapClickAutoPathRuntime.GetInstantWalkCount(route, destination)
     local teleportPath = MapClickAutoPathRuntime.GetTeleportPathPositions(route, destination)
     local destinationPosition = Pool.Get("sf.Vector2f", sf.Vector2f, {
@@ -234,10 +252,10 @@ function MapClickAutoPath:_finishAutoPathImmediately(player, start)
     player:setMapPosition(destinationPosition)
     Pool.Put("sf.Vector2f", destinationPosition)
     self._parent:updateActorOccupancy(player)
+    local fromPos = route[last - 1] or start
+    MapClickAutoPathRuntime.SetActorDirection(player, fromPos, goal, start == goal)
     self:_dispatchInstantMoveOverlaps(player)
     MapClickAutoPathRuntime.TriggerInstantWalkStates(player, walkCount)
-    local fromPos = #route >= 2 and route[#route - 1] or start
-    MapClickAutoPathRuntime.SetActorDirection(player, fromPos, goal, start == goal)
     if not goalPassable and destination ~= goal then
         local moveOffset = Pool.Get("sf.Vector2i", sf.Vector2i, {
             x = goal.x - destination.x,
