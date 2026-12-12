@@ -2,8 +2,6 @@ name: Package 50FUCK (All)
 
 on:
   workflow_dispatch:
-  release:
-    types: [published]
   push:
     branches: ['**']
     tags: ['v*']
@@ -13,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: package-ff-${{ github.ref_type == 'tag' && github.event_name != 'workflow_dispatch' && 'publish' || github.ref }}
+  group: package-ff-${{ github.ref_type == 'tag' && github.event_name == 'push' && 'publish' || github.ref }}
   queue: max
   cancel-in-progress: false
 
@@ -33,6 +31,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
         run: python3 .github/scripts/build_tools.py select
+
+  standalone:
+    name: Windows Standalone project
+    needs: tools
+    if: github.ref_type == 'branch'
+    uses: ./.github/workflows/windows-standalone.yml
+    with:
+      archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['windows-x64']) }}
+    secrets:
+      LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
 
   windows:
     needs: tools
@@ -67,7 +75,7 @@ jobs:
   deploy-webgl:
     name: Deploy WebGL over SSH
     needs: [windows, macos, webgl]
-    if: github.event_name == 'release' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     environment: webgl
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -131,8 +139,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: [windows, macos, webgl]
-    if: github.event_name == 'release' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted)
+    needs: [windows, macos, webgl, deploy-webgl]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

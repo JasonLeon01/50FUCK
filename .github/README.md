@@ -1,10 +1,10 @@
 # 构建与发布
 
-每次向任意分支推送提交，**Package 50FUCK (All)** 都会构建 Windows x64、macOS Apple Silicon 和 WebGL 游戏包。三个包保存在该次运行的 **Artifacts** 中，保留 7 天。普通分支推送只生成构建产物。
+每次向任意分支推送提交，打开 **Actions → Package 50FUCK (All) → 对应提交 → Artifacts**，即可下载 Windows x64、macOS Apple Silicon、WebGL 三个游戏包和 Windows Standalone 可编辑工程包。四个产物保留 7 天。
 
 ## Windows 可编辑工程包
 
-每次分支推送还会运行 **Windows Standalone**，为同一提交构建可编辑工程包。也可在 **Actions → Windows Standalone → Run workflow** 手动构建。
+需要单独构建可编辑工程包时，可在 **Actions → Windows Standalone → Run workflow** 手动运行。
 
 从该次运行的 **Artifacts** 下载 `50FUCK-standalone-windows-x64-<提交 SHA>-<尝试次数>`，完整解压后运行根目录的 `Main.exe`。也可以用 Ludork 打开 `Main.proj` 继续编辑。产物保留 7 天。
 
@@ -14,7 +14,7 @@ CI 用 `ludork-assets ui-assets generate` 生成 UI，再调用 `ludork-pack sta
 
 ## 发布版本
 
-推送 `v*` 标签或发布 GitHub Release 时，CI 只构建并附加三个游戏 ZIP，同时把 WebGL 部署到服务器的 `ff/`。手动运行 **Package 50FUCK (All)** 可以单独检查构建产物。
+推送匹配 `v*` 的标签（例如 `v1.2.0`）时，CI 构建三个游戏包，将 WebGL 同步到服务器的 `ff/`，同步成功后发布 GitHub Release。Release 附件为 Windows x64、macOS Apple Silicon 和 WebGL 三个 ZIP。手动运行 **Package 50FUCK (All)** 仅生成 Actions 产物。
 
 macOS 的签名与公证沿用 XXMT1 的仓库 secrets，包括 `APPLE_TEAM_ID`、`MACOS_SIGNING_CERTIFICATE`、`MACOS_SIGNING_CERTIFICATE_PASSWORD`、`APP_STORE_CONNECT_PRIVATE_KEY`、`APP_STORE_CONNECT_KEY_ID`、`APP_STORE_CONNECT_ISSUER_ID`。证书与私钥使用相同的 Base64 格式。
 
