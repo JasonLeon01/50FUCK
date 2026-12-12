@@ -2798,27 +2798,27 @@ return {
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255, yellowDoor = true },
     },
     F38_E12 = {
-        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
         { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F38_E13 = {
-        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
         { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F38_E14 = {
-        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
         { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F38_E15 = {
-        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
         { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },
     F38_E16 = {
-        { trigger = "touch", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
+        { trigger = "contact", requires = {  }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
         { trigger = "contact", requires = { S149 = 1 }, solid = false, texture = "/Game/Assets/Characters/Tower/101-item01.png", rect = { 0, 0, 32, 32 }, animated = true, opacity = 255, patrol = "approach", speed = 3, frequency = 6, loop = true, skip = true, forward = "down", moveInterval = 0.0 },
         { trigger = "action", requires = { A = 1 }, solid = false, texture = "", rect = { 0, 0, 32, 32 }, animated = false, opacity = 255 },
     },

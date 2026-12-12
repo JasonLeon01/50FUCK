@@ -4,7 +4,7 @@ from collections import Counter
 import re
 from source import FLOOR_NUMBER, ROOT, read, source_map, xp
 from verify_second_sector import check_stair_landings, graph_for
-from verify_third_sector import PAGES, TRIGGERS, verify_pages
+from verify_third_sector import PAGES, expected_trigger, verify_pages
 
 
 def check_touch_triggers():
@@ -27,8 +27,9 @@ def check_touch_triggers():
                     continue
                 actor = actors[f"E{event['id']:02}"]
                 profile = actor["bp"].split(".")[-1]
+                effective = expected_trigger(floor, event["id"], i + 1, trigger)
                 if profile in profiles:
-                    assert f'trigger = "{TRIGGERS[trigger]}"' in profiles[profile][i], (
+                    assert f'trigger = "{effective}"' in profiles[profile][i], (
                         floor,
                         event["id"],
                         i + 1,
@@ -36,7 +37,7 @@ def check_touch_triggers():
                 else:
                     assert event["id"] in (1, 2) and trigger == 1
                     assert graph_for(actor)["startNodes"]["onOverlap"] is not None
-                counts[TRIGGERS[trigger]] += 1
+                counts[effective] += 1
     print(
         f"Verified {counts['touch']} player-touch and {counts['contact']} event-touch pages."
     )

@@ -13,6 +13,13 @@ TRIGGERS = ("action", "touch", "contact", "auto", "parallel")
 PAGES = (ROOT / "Scripts/Source/Configs/TowerPages.lua").read_text()
 
 
+def expected_trigger(floor, event_id, page_number, rm_trigger):
+    if floor == 38 and event_id in (12, 13, 14, 15, 16) and page_number == 1:
+        assert rm_trigger == 1
+        return "contact"
+    return TRIGGERS[rm_trigger]
+
+
 def verify_pages(floor, actor, event, locale):
     profile = actor["bp"].split(".")[-1]
     page_data = re.search(rf"^    {profile} = \{{\n(.*?)^    \}},", PAGES, re.M | re.S)[
@@ -22,7 +29,7 @@ def verify_pages(floor, actor, event, locale):
     assert len(page_data) == len(event["pages"])
     for j, (row, page) in enumerate(zip(page_data, event["pages"]), 1):
         key = (floor, event["id"], j)
-        assert f'trigger = "{TRIGGERS[page["trigger"]]}"' in row, key
+        assert f'trigger = "{expected_trigger(*key, page["trigger"])}"' in row, key
         g = page["graphic"]
         if floor == 36:
             assert ("passageTile = true" in row) == (

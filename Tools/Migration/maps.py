@@ -62,6 +62,9 @@ unplaced_events = {}
 def blueprint(n, e, map_tile):
     tileset = xp("Tilesets")[source_map(n)["tileset_id"]]
     pages = [page_info(p, tileset) for p in e["pages"]]
+    if n == 56 and e["id"] in (12, 13, 14, 15, 16):
+        # E55 jumps these pickups onto new cells. A landing can initiate collection.
+        pages[0]["trigger"] = "contact"
     if (n, e["id"]) == (50, 35):
         # The cutscene revives E35 by tag. Its anonymous wave copies end on this page.
         assert pages[-1]["requires"] == {"A": 1} and not pages[-1]["texture"]
