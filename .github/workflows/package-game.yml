@@ -61,6 +61,7 @@ jobs:
     if: needs.trigger.outputs.release_tag != 'true'
     uses: ./.github/workflows/package-server.yml
     secrets:
+      LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
       LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
       LUDORK_SERVER_PASSWORD: ${{ secrets.LUDORK_SERVER_PASSWORD }}
 
@@ -112,9 +113,32 @@ jobs:
       LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
       LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
 
+  deploy-server:
+    name: Deploy 50FUCK Server over SSH
+    needs: server
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    environment: webgl
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.server.outputs.artifact }}
+          merge-multiple: true
+          path: server-package
+      - name: Install and verify server
+        env:
+          WEBGL_SSH_TARGET_SERVER: ${{ secrets.WEBGL_SSH_TARGET_SERVER }}
+          WEBGL_SSH_KEY: ${{ secrets.WEBGL_SSH_KEY }}
+          WEBGL_KNOWN_HOSTS: ${{ secrets.WEBGL_KNOWN_HOSTS }}
+        run: bash .github/scripts/deploy-server.sh
+
   deploy-webgl:
     name: Deploy WebGL over SSH
-    needs: [server, windows, macos, webgl]
+    needs: [deploy-server, windows, macos, webgl]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     environment: webgl
     runs-on: ubuntu-latest
@@ -179,7 +203,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: [server, windows, macos, webgl, deploy-webgl]
+    needs: [deploy-server, windows, macos, webgl, deploy-webgl]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

@@ -12,7 +12,7 @@
 
 | Secret | 用途 |
 | --- | --- |
-| `LUDORK_SERVER_URL` | 四个客户端构建使用的完整服务地址，如 `https://game.example.com/50FUCK`，不含 `/api/v1`。反向代理须转发健康检查和 WebSocket 升级。 |
+| `LUDORK_SERVER_URL` | 客户端和服务端共用的完整地址，如 `https://game.example.com`。使用独立域名时，打包脚本会将主机名写入服务端项目的 `hosts`。也可使用 `https://game.example.com/50FUCK`。请勿填写 `/api/v1`。 |
 | `LUDORK_SERVER_KEY` | 客户端连接和服务端包使用的同一项目密钥，使用不含空格的可见 ASCII 字符。 |
 | `LUDORK_SERVER_PASSWORD` | 仅供服务端包设置后台管理密码。请使用独立的高强度密码。 |
 
@@ -20,7 +20,17 @@ URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行
 
 全平台工作流会并行生成服务端包。也可在 **Actions → Package 50FUCK Server → Run workflow** 单独运行。从 Actions 产物解压得到 `50FUCK-Server-<版本>.tar.gz`，版本取自 `Main.proj` 的 `packaging.version`。解开 tar 包后，在 `LudorkServer` 内执行 `npm ci --omit=dev`，然后运行 `sh start.sh` 或 Windows 的 `start.bat`。包内已有项目脚本和凭据哈希。部署到独立目录，更新前备份并保留生产数据。更多操作见 [Server 部署说明](../Server/README.md)。
 
-服务端包只留在 Actions，保留 7 天。发布标签要求服务端构建成功，CI 不会自动部署服务端，也不会将它上传到 Release。
+### 服务端自动部署
+
+只有推送 `v*` 标签才会触发部署。服务端包构建成功后，CI 立即取回本次构建的产物，通过 SSH 更新服务端。分支构建、手动运行全平台工作流和手动打包服务端都只生成产物。服务端包保留 7 天，不加入 GitHub Release。
+
+在 `webgl` 环境配置 `WEBGL_SSH_TARGET_SERVER`，格式为 `user@host:directory`，末尾可加 `/`。冒号后的名称指定 SSH 用户家目录下的独立目录，只允许单层目录名。复用 `WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。账号须能通过非交互 SSH 执行 Node.js 24+、npm、tar、mktemp 和 ps，并能在会话结束后保留后台进程。
+
+CI 在临时目录解包并安装生产依赖。首次部署创建目标目录，直接在其中启动 `node tools/start.mjs`。更新时先通过 `data/.server.lock` 确认服务进程并正常停服，原位保留整个 `data/`，替换其余内容（包括配置、脚本、日志和隐藏文件）。已有的非空目录应只存放本项目的解包内容或 `data/`。请勿将站点目录、软链接或多项目共享目录设为目标。
+
+启动后检查游戏服务和管理页面。检查失败时 CI 恢复旧文件并重新启动原先运行的服务，阻止 WebGL 和 Release 发布。运行日志在部署目录的 `server.log`，启动失败日志在家目录的 `.<目录名>.failed.log`。如果异常中断留下 `.<目录名>.previous`，检查服务和备份后再重试。
+
+域名和 TLS 由服务器配置。将独立域名的 `/api/v1/` 代理到 `127.0.0.1:6666`，保留原始 Host 和请求路径并转发 WebSocket 升级。管理页面使用 `3333` 端口。部署脚本不设置开机自启。
 
 ## Windows 可编辑工程包
 
@@ -34,7 +44,7 @@ URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行
 
 ## 发布版本
 
-推送匹配 `v*` 的标签（例如 `v1.2.0`）时，CI 构建三个游戏包，将 WebGL 同步到服务器的 `ff/`，同步成功后发布 GitHub Release。Release 附件为 Windows x64、macOS Apple Silicon 和 WebGL 三个 ZIP。手动运行 **Package 50FUCK (All)** 仅生成 Actions 产物。
+推送匹配 `v*` 的标签（例如 `v1.2.0`）时，CI 并行构建服务端与三个游戏包。服务端部署成功且三个游戏包均已构建后，CI 将 WebGL 同步到服务器的 `ff/`，同步成功后发布 GitHub Release。Release 附件为 Windows x64、macOS Apple Silicon 和 WebGL 三个 ZIP。手动运行 **Package 50FUCK (All)** 仅生成 Actions 产物。
 
 同一提交的分支和发布标签一起推送时，分支运行检测到指向该提交的远端发布标签后跳过全部构建，由标签运行完成发布。例如本地已创建 `v1.2.0` 时，可用 `git push --atomic origin main refs/tags/v1.2.0` 一次推送两者。
 

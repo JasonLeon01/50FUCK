@@ -7,6 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = "50FUCK"
@@ -14,6 +15,18 @@ PROJECT = "50FUCK"
 
 def package():
     env = os.environ.copy()
+    url = env.pop("LUDORK_SERVER_URL", "")
+    if not url and env.get("GITHUB_REF", "").startswith("refs/tags/v"):
+        raise SystemExit("Missing repository secret: LUDORK_SERVER_URL")
+    endpoint = urlsplit(url)
+    if url and (
+        endpoint.scheme not in ("http", "https")
+        or not endpoint.hostname
+        or endpoint.username is not None
+        or endpoint.query or endpoint.fragment
+        or endpoint.path.rstrip("/") not in ("", f"/{PROJECT}")
+    ):
+        raise SystemExit(f"Expected LUDORK_SERVER_URL to be an HTTP(S) origin or end in /{PROJECT}")
     settings = {"project": PROJECT}
     for field, name in (("key", "LUDORK_SERVER_KEY"), ("password", "LUDORK_SERVER_PASSWORD")):
         value = env.pop(name, "")
@@ -35,6 +48,13 @@ def package():
             input=json.dumps(settings).encode(),
             check=True,
         )
+        # Ludork routes /api/v1/... by Host when the client URL omits the project.
+        if endpoint.hostname and not endpoint.path.rstrip("/"):
+            path = stage / "config/projects.json"
+            projects = json.loads(path.read_text(encoding="utf-8"))
+            projects["projects"][PROJECT]["hosts"] = [endpoint.hostname]
+            path.write_text(json.dumps(projects, indent=2) + "\n", encoding="utf-8")
+
         required = {
             "config/projects.json", "package.json", "package-lock.json", "start.sh", "start.bat",
             "backend/main.js", "backend/management.js", "backend/lua-worker.js",
