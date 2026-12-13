@@ -86,6 +86,7 @@ function Crypto:HmacSha256(keyName, message) end
 function Crypto:TimingSafeEqual(left, right) end
 
 ---@class LudorkServer.Context
+---@field ReceivedAtMs number Server Unix time in milliseconds at the start of this invocation.
 ---@field AccountId?    string
 ---@field ClientAddress string
 ---@field Crypto        LudorkServer.Crypto

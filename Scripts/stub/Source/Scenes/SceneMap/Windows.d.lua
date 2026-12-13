@@ -8,7 +8,7 @@
 ---@field operation Engine.AsyncOperation
 
 ---@alias Source.Scenes.SceneMap.Windows.AsyncWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowPlayerName
----@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords | Source.Windows.WindowClues
+---@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords | Source.Windows.WindowClues | Source.Windows.WindowInscription
 
 ---@class Source.Scenes.SceneMap.Windows.QuickSave
 ---@field scan?           Engine.SavePreviewReader
@@ -29,6 +29,8 @@
 ---@field _windowEnemyBook                 Internal.UIBase.LazyWindow<Source.Windows.WindowEnemyBook>
 ---@field _windowEnemyEncyclopedia         Internal.UIBase.LazyWindow<Source.Windows.WindowEnemyEncyclopedia>
 ---@field _windowFloorTeleporter           Internal.UIBase.LazyWindow<Source.Windows.WindowFloorTeleporter>
+---@field _windowInscription               Internal.UIBase.LazyWindow<Source.Windows.WindowInscription>
+---@field _inscriptionMovement             Source.Scenes.SceneMap.Windows.Movement | nil
 ---@field _clues                           Internal.UIBase.LazyWindow<Source.Windows.WindowClues>
 ---@field _clueMovement                    Source.Scenes.SceneMap.Windows.Movement | nil
 ---@field _windowShopRecords               Internal.UIBase.LazyWindow<Source.Windows.WindowShopRecords>
@@ -53,6 +55,8 @@
 ---@field private _SAVE_PREVIEW_MAX_WIDTH  integer
 ---@field private _SAVE_PREVIEW_MAX_HEIGHT integer
 local Windows = {}
+
+function Windows:showMessages() end
 
 ---@enum Source.Scenes.SceneMap.Windows.FocusGroupName
 Windows._FOCUS_GROUP_NAME = {

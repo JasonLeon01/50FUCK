@@ -295,6 +295,16 @@ function Windows:init(scene)
         window:mount(manager)
         return window
     end)
+    self._windowInscription = LazyWindow.new(function ()
+        local WindowInscription = require("Source.Windows.WindowInscription")
+        local window = WindowInscription.new(self._scene:getMapMessages(), function ()
+            restoreMovement(self, self._inscriptionMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
+            self._inscriptionMovement = nil
+        end)
+        window:setZOrder(MENU_Z_ORDER)
+        window:mount(manager)
+        return window
+    end)
     self._clues = LazyWindow.new(function ()
         local WindowClues = require("Source.Windows.WindowClues")
 
@@ -343,6 +353,7 @@ function Windows:init(scene)
         self._windowSaveLoad,
         self._configWindow,
         self._windowShopRecords,
+        self._windowInscription,
         self._clues,
     }
 end
@@ -559,6 +570,14 @@ function Windows:showFloorTeleporter()
     end
     self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     return true
+end
+
+function Windows:showMessages()
+    local player = self._scene:getPlayer()
+    self._inscriptionMovement = createMovement(player, player:getMoveEnabled())
+    player:setMoveEnabled(false)
+    self._windowInscription:get():open(self._scene:getGameMap():getMapViewRect())
+    self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
 end
 
 function Windows:openClues()
@@ -807,6 +826,10 @@ function Windows:cancelAsyncOperations()
     cancelSession(self, released.shop, self._windowShop)
     cancelSession(self, released.attrShop, self._windowAttrShop)
     cancelSession(self, released.playerName, self._windowPlayerName)
+    local inscription = self._windowInscription:peek()
+    if inscription ~= nil then
+        inscription:dismiss()
+    end
     local records = self._windowShopRecords:peek()
     if records ~= nil then
         records:dismiss()
@@ -863,6 +886,7 @@ function Windows:refreshLocale()
         self._windowFloorTeleporter,
         self._windowPlayerName,
         self._windowShopRecords,
+        self._windowInscription,
     }
     for _, handle in ipairs(windows) do
         local window = handle:peek()
@@ -888,6 +912,7 @@ function Windows:dispose()
         self._configWindow,
         self._windowPlayerName,
         self._windowShopRecords,
+        self._windowInscription,
         self._clues,
     }
     for _, window in ipairs(windows) do

@@ -88,10 +88,20 @@
 ---@field _renderEffectTarget       sf.RenderTarget | nil
 ---@field _drawLayerEffects         fun(layerName: string, target: sf.RenderTarget, states: sf.RenderStates)
 ---@field _drawOverlay              fun()
+---@field _billboardOverlayLayers   table<string, boolean>
 ---@field _billboardLayerVisible    fun(actor: Engine.Actor, layerName: string): boolean
 ---@field mapName                   string
 ---@field new                       fun(mapName: string, tilemap: Engine.Tilemap, camera?: GlobalCore.Camera, previewOnly?: boolean, sparseWorldConfig?: Global.GameMap.SparseWorldConfig): GameMap
 local GameMap = {}
+
+--- Add an empty session billboard layer first, drawing its text above terrain.
+---@param name string
+function GameMap:prependBillboardLayer(name) end
+
+--- Spawn a session-only actor outside world-region persistence and streaming ownership.
+---@param actor Engine.Actor
+---@param layer string
+function GameMap:spawnTransientActor(actor, layer) end
 
 ---@brief Construct a game map.
 ---

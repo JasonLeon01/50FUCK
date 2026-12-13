@@ -15,10 +15,21 @@
 ---@field private _dialogue                         Source.Scenes.SceneMap.Dialogue
 ---@field protected _windows                        Source.Scenes.SceneMap.Windows
 ---@field private _tutorials                        Source.SceneComponents.Tutorial
+---@field private _mapMessages                      Source.SceneComponents.MapMessages
+---@field private _messageGesture                   Source.SceneComponents.MapMessageGesture
 ---@field private _playerHUD                        Source.Windows.PlayerAttrHUD
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
+
+---@return boolean
+function Scene:canLeaveMessage() end
+
+---@return boolean
+function Scene:showMessages() end
+
+---@return Source.SceneComponents.MapMessages
+function Scene:getMapMessages() end
 
 ---@return Engine.AsyncOperation
 function Scene:openPlayerName() end

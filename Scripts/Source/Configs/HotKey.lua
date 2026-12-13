@@ -10,6 +10,12 @@ local SceneMap = require("Source.Scenes.SceneMap")
 
 ---@type table<sf.Keyboard.Key, Source.Configs.HotKey.Binding>
 local HotKey = {
+    [sf.Keyboard.Key.T] = {
+        Scene = SceneMap,
+        Filter = { "casual" },
+        FunctionWhenPressed = SceneMap.showMessages,
+        FunctionWhenReleased = nil
+    },
     [sf.Keyboard.Key.Escape] = {
         Scene = SceneMap,
         Filter = { "casual" },

@@ -260,6 +260,7 @@ class LuaWorker {
     if ('request' in input) {
       const { request } = input;
       const session = {
+        receivedAtMs: Date.now(),
         sessionId: input.sessionId, projectName: this.project, vmId: this.vmId, accountId: input.accountId,
         peerAddress: input.peer ?? '', clientAddress: input.clientAddress ?? input.peer ?? ''
       };

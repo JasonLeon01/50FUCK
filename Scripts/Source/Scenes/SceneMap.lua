@@ -6,6 +6,8 @@ local MapSceneBase = require("Source.Scenes.MapSceneBase")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
+local MapMessages = require("Source.SceneComponents.MapMessages")
+local MapMessageGesture = require("Source.SceneComponents.MapMessageGesture")
 local LiveDebug = require("Internal.LiveDebug")
 local MapSession = require("Source.Mota.MapSession")
 local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
@@ -44,6 +46,8 @@ function Scene:_createMapServices()
     self._mapClickMoveBlockedUntilLateTick = false
     self._maps = MapSession.new(self, self._environment, self._preparedEntry)
     self._dialogue = Dialogue.new(self)
+    self._mapMessages = MapMessages.new(self)
+    self._messageGesture = MapMessageGesture.new(self)
     self._windows = Windows.new(self)
     self._tutorials = TutorialController.new(self)
     ---@type Source.Scenes.SceneMap.SceneMap[]
@@ -76,6 +80,8 @@ end
 
 function Scene:_cancelInteractions()
     self:_updateVirtualJoystickMovement(false)
+    self._messageGesture:cancel()
+    self._mapMessages:cancel()
     MapSceneBase._cancelInteractions(self)
     self._gameOverRequest = nil
     self._dialogue:cancel()
@@ -97,17 +103,22 @@ function Scene:refreshLocale()
     self._tutorials:refreshLocale()
     self._dialogue:refreshLocale()
     self._windows:refreshLocale()
+    self._mapMessages:refreshLocale()
 end
 
 function Scene:onInput()
     if self.towerOpening or self.towerMoveLock then
         return
     end
+    if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getY(), false) and self:showMessages() then
+        Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getY(), true)
+    end
     MapSceneBase.onInput(self)
 end
 
 function Scene:onTick(deltaTime)
     self._tutorials:update()
+    self._messageGesture:update()
     return MapSceneBase.onTick(self, deltaTime)
 end
 
@@ -154,6 +165,9 @@ function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     self._maps:updateRegion()
     Progress.Enter(self, mapFile)
+    if not self.towerOpening then
+        self._mapMessages:beginMap(self:getGameMap(), mapFile)
+    end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     return mapFile
 end
@@ -351,6 +365,36 @@ function Scene:showShopRecords()
         Shop.Open(self, nil)
     end
     return true
+end
+
+function Scene:canLeaveMessage()
+    return not self.towerOpening and not self.towerDefeat and not self.towerOwner and not self.towerTransfer
+        and not self._maps:isTransferInProgress() and not self:isInputBlocked() and not self:_isMapClickMoveBlocked()
+        and not Transition.isTransitionPending() and not Transition.isInTransition()
+        and self.player:getMoveEnabled() and not self.player:getForbiddenMoving() and self._windows:canOpenMenu()
+end
+
+function Scene:showMessages()
+    if not self:canLeaveMessage() then
+        return false
+    end
+    if self._mapMessages.submitting then
+        if not self._mapMessages.checking then
+            self._mapMessages:checkConnection(nil, false)
+        end
+        self._mapMessages:tip("MESSAGES_SENDING")
+        return true
+    end
+    MapClickAutoPath.CancelForMap(self:getGameMap())
+    if not self:canLeaveMessage() then
+        return false
+    end
+    self._windows:showMessages()
+    return true
+end
+
+function Scene:getMapMessages()
+    return self._mapMessages
 end
 
 function Scene:openClues()

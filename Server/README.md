@@ -2,6 +2,14 @@
 
 Ludork's optional Node.js 24+ server runs project logic in Lua 5.4 through the pinned Wasmoon runtime. Node owns connections, credentials, storage and process supervision. Project Lua defines authentication, snapshots, RPCs, one-way messages and online events. Each project has one authoritative Lua process. Project logic can create independent child VMs for busy rooms.
 
+## 50FUCK map messages
+
+Start local Play with `node tools/project.mjs local 50FUCK`. The game registers a guest on the first connected floor and saves the issued credentials outside save slots. Subsequent connections use `Guest.Login`. Only the bound guest can submit or read messages. The project key alone does not identify a player.
+
+- `Messages.Publish(requestId, mapFile, x, y, templateKey, wordKey)` is an acknowledged RPC. Use a fresh 32-character lowercase hexadecimal request ID and a file name from `Floor00.json` through `Floor50.json`. Coordinates are zero-based integers within the 24 × 15 map. Both phrase keys must come from `Common.MessagePhrases`.
+- The server assigns the author from the session. It commits the message and the guest's last publication time together, using the server clock. A new submission within 60 seconds on any floor returns `RateLimited` with `retryAfterSeconds`. Reusing an ID with the same arguments returns the original receipt. Reusing it with different arguments fails.
+- A `Messages` snapshot with `{mapFile = ...}` returns `entries`, a random sample of up to five distinct messages. Adding `requestId` instead queries that guest's exact receipt and returns `found` and, when present, `value`. After a lost reply the game checks this receipt without sending another publish request.
+
 ## Run a project locally
 
 Install Node.js 24 or newer with npm and select **Include Server** when creating a C++ Source project. Write server gameplay logic in `Server/lua/Main.lua` and place project modules beside it. With **Run Local Server** checked, Play installs locked dependencies on first use or when they change, rebuilds modified server sources and waits until the Lua entry, backend and management website are ready before launching the game (the first install requires access to the locked npm packages). Stopping Play stops the local server; restart Play to load script changes.

@@ -8,6 +8,7 @@
 ---@field n integer
 
 ---@class LudorkServer.RequestBase
+---@field receivedAtMs number
 ---@field accountId?    string
 ---@field clientAddress string
 ---@field vmId          string

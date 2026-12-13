@@ -96,6 +96,7 @@ end
 ---@return LudorkServer.Context
 local function contextFor(request, module)
     local context = {
+        ReceivedAtMs = request.receivedAtMs,
         SessionId = request.sessionId,
         ModuleName = module,
         ProjectName = request.projectName,
