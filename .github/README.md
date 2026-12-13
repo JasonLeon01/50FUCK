@@ -4,7 +4,7 @@
 
 ## 联网配置与服务端包
 
-开发时安装 Node.js 24 或更高版本和 npm。Ludork 的 Play 通过 `IncludeServer` 和 `RunLocalServer` 自动启动本地服务。也可在 `Server` 目录运行 `node tools/project.mjs local 50FUCK`，保持标准输入打开，等待 `LUDORK_SERVER_READY`。调试客户端连接 `http://127.0.0.1:6666/50FUCK`，管理页面位于 [本机 3333 端口](http://127.0.0.1:3333/50FUCK/)，本地登录时两个字段留空。
+开发时安装 Node.js 24 或更高版本和 npm。Ludork 的 Play 通过 `IncludeServer` 和 `RunLocalServer` 自动启动本地服务。也可在 `Server` 目录运行 `node tools/project.mjs local 50FUCK`，保持标准输入打开，等待 `LUDORK_SERVER_READY`。调试客户端连接 `http://127.0.0.1:6666`，管理页面位于 [本机 3333 端口](http://127.0.0.1:3333/)，本地登录时两个字段留空。
 
 客户端与服务端共用的纯 Lua 文件放在 `Scripts/Common`。首次构建或启动时，官方工具会创建 `Server/lua/Common` 到该目录的相对软链接（Windows 使用目录联接）。服务端包会复制实际 Lua 文件。不要把密钥或服务端私有逻辑放入 Common。
 
@@ -12,9 +12,13 @@
 
 | Secret | 用途 |
 | --- | --- |
-| `LUDORK_SERVER_URL` | 客户端和服务端共用的完整地址，如 `https://game.example.com`。使用独立域名时，打包脚本会将主机名写入服务端项目的 `hosts`。也可使用 `https://game.example.com/50FUCK`。请勿填写 `/api/v1`。 |
+| `LUDORK_SERVER_URL` | 客户端访问的游戏地址，例如 `https://game.example.com`。直连时可指定端口，例如 `http://host:7100`。不加项目名或 API 路径。 |
+| `LUDORK_SERVER_PORT` | 服务端游戏端口，处理 HTTP 健康检查和 WebSocket 留言请求。 |
+| `LUDORK_SERVER_MANAGEMENT_PORT` | 本项目独立的管理站端口，直接从根地址登录。 |
 | `LUDORK_SERVER_KEY` | 客户端连接和服务端包使用的同一项目密钥，使用不含空格的可见 ASCII 字符。 |
 | `LUDORK_SERVER_PASSWORD` | 仅供服务端包设置后台管理密码。请使用独立的高强度密码。 |
+
+两个端口都填 1 到 65535 之间的十进制整数，必须不同且可用。端口在打包时写入 `config/project.json`，部署、重启及回滚均读取各自包内的配置。服务器上的每个项目使用独立的目录、数据和一对端口。修改 Secrets 后需要重新打包。
 
 URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行时。任何持有客户端的人都可能提取它们，玩家身份需要独立验证。更改连接配置后请重新构建客户端。
 
@@ -26,11 +30,11 @@ URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行
 
 在 `webgl` 环境配置 `WEBGL_SSH_TARGET_SERVER`，格式为 `user@host:directory`，末尾可加 `/`。冒号后的名称指定 SSH 用户家目录下的独立目录，只允许单层目录名。复用 `WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。账号须能通过非交互 SSH 执行 Node.js 24+、npm、tar、mktemp 和 ps，并能在会话结束后保留后台进程。部署脚本会将远端用户的 `$HOME/.local/bin` 加入 `PATH` 首位，并在解包前输出 Node.js 和 npm 版本。
 
-CI 在临时目录解包并安装生产依赖。首次部署创建目标目录，直接在其中启动 `node tools/start.mjs`。更新时先通过 `data/.server.lock` 确认服务进程并正常停服，原位保留整个 `data/`，替换其余内容（包括配置、脚本、日志和隐藏文件）。已有的非空目录应只存放本项目的解包内容或 `data/`。请勿将站点目录、软链接或多项目共享目录设为目标。
+CI 在临时目录解包并安装生产依赖。首次部署创建目标目录，直接在其中启动 `node tools/start.mjs`。更新时通过 `data/.server.lock` 确认服务进程，在停服前检查新端口是否可用。检查通过后正常停服，原位保留整个 `data/`，替换其余内容（包括配置、脚本、日志和隐藏文件）。已有的非空目录应只存放本项目的解包内容或 `data/`。请勿将站点目录、软链接或多项目共享目录设为目标。
 
 启动后检查游戏服务和管理页面。检查失败时 CI 恢复旧文件并重新启动原先运行的服务，阻止 WebGL 和 Release 发布。运行日志在部署目录的 `server.log`，启动失败日志在家目录的 `.<目录名>.failed.log`。如果异常中断留下 `.<目录名>.previous`，检查服务和备份后再重试。
 
-域名和 TLS 由服务器配置。将独立域名的 `/api/v1/` 代理到 `127.0.0.1:6666`，保留原始 Host 和请求路径并转发 WebSocket 升级。管理页面使用 `3333` 端口。部署脚本不设置开机自启。
+域名和 TLS 由服务器配置。假设两个端口分别为 `7100` 和 `7101`，将游戏域名的 `/api/v1/health` 和 `/api/v1/net` 转发到 `127.0.0.1:7100`，保留原始路径并支持 WebSocket 升级。管理站从 `http://主机:7101/` 打开。修改游戏端口后要相应更新反向代理，公网域名保持不变时无需修改客户端地址。部署脚本不设置开机自启。
 
 ## Windows 可编辑工程包
 

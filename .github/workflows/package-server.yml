@@ -14,6 +14,10 @@ on:
         required: true
       LUDORK_SERVER_PASSWORD:
         required: true
+      LUDORK_SERVER_PORT:
+        required: true
+      LUDORK_SERVER_MANAGEMENT_PORT:
+        required: true
 
 permissions:
   contents: read
@@ -38,6 +42,8 @@ jobs:
           LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
           LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
           LUDORK_SERVER_PASSWORD: ${{ secrets.LUDORK_SERVER_PASSWORD }}
+          LUDORK_SERVER_PORT: ${{ secrets.LUDORK_SERVER_PORT }}
+          LUDORK_SERVER_MANAGEMENT_PORT: ${{ secrets.LUDORK_SERVER_MANAGEMENT_PORT }}
         run: python3 .github/scripts/package_server.py
       - id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

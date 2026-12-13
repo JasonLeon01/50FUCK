@@ -64,6 +64,8 @@ jobs:
       LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
       LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
       LUDORK_SERVER_PASSWORD: ${{ secrets.LUDORK_SERVER_PASSWORD }}
+      LUDORK_SERVER_PORT: ${{ secrets.LUDORK_SERVER_PORT }}
+      LUDORK_SERVER_MANAGEMENT_PORT: ${{ secrets.LUDORK_SERVER_MANAGEMENT_PORT }}
 
   standalone:
     name: Windows Standalone project

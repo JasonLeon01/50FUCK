@@ -18,16 +18,29 @@ def package():
     url = env.pop("LUDORK_SERVER_URL", "")
     if not url and env.get("GITHUB_REF", "").startswith("refs/tags/v"):
         raise SystemExit("Missing repository secret: LUDORK_SERVER_URL")
-    endpoint = urlsplit(url)
-    if url and (
-        endpoint.scheme not in ("http", "https")
-        or not endpoint.hostname
-        or endpoint.username is not None
-        or endpoint.query or endpoint.fragment
-        or endpoint.path.rstrip("/") not in ("", f"/{PROJECT}")
-    ):
-        raise SystemExit(f"Expected LUDORK_SERVER_URL to be an HTTP(S) origin or end in /{PROJECT}")
+    if url:
+        try:
+            endpoint = urlsplit(url)
+            valid = (
+                endpoint.scheme in ("http", "https") and endpoint.hostname
+                and endpoint.port != 0 and not endpoint.netloc.endswith(":")
+                and endpoint.username is None and endpoint.path in ("", "/")
+                and not any(char in url for char in "?#\\")
+                and not any(ord(char) <= 32 or ord(char) == 127 for char in url)
+            )
+        except ValueError:
+            valid = False
+        if not valid:
+            raise SystemExit("LUDORK_SERVER_URL must be http(s)://host[:port] without a project path")
+
     settings = {"project": PROJECT}
+    for field, name in (("gamePort", "LUDORK_SERVER_PORT"), ("managementPort", "LUDORK_SERVER_MANAGEMENT_PORT")):
+        value = env.pop(name, "")
+        if not re.fullmatch(r"[0-9]{1,5}", value) or not 1 <= int(value) <= 65535:
+            raise SystemExit(f"{name} must be a port number from 1 to 65535")
+        settings[field] = int(value)
+    if settings["gamePort"] == settings["managementPort"]:
+        raise SystemExit("LUDORK_SERVER_PORT and LUDORK_SERVER_MANAGEMENT_PORT must be different")
     for field, name in (("key", "LUDORK_SERVER_KEY"), ("password", "LUDORK_SERVER_PASSWORD")):
         value = env.pop(name, "")
         if not value:
@@ -48,15 +61,12 @@ def package():
             input=json.dumps(settings).encode(),
             check=True,
         )
-        # Ludork routes /api/v1/... by Host when the client URL omits the project.
-        if endpoint.hostname and not endpoint.path.rstrip("/"):
-            path = stage / "config/projects.json"
-            projects = json.loads(path.read_text(encoding="utf-8"))
-            projects["projects"][PROJECT]["hosts"] = [endpoint.hostname]
-            path.write_text(json.dumps(projects, indent=2) + "\n", encoding="utf-8")
+        project_config = json.loads((stage / "config/project.json").read_text(encoding="utf-8"))
+        if any(project_config.get(name) != settings[name] for name in ("project", "gamePort", "managementPort")):
+            raise SystemExit("The packaged project or ports do not match the requested settings")
 
         required = {
-            "config/projects.json", "package.json", "package-lock.json", "start.sh", "start.bat",
+            "config/project.json", "package.json", "package-lock.json", "start.sh", "start.bat",
             "backend/main.js", "backend/management.js", "backend/lua-worker.js",
             "frontend/index.html", "tools/start.mjs", f"projects/{PROJECT.encode().hex()}/Main.lua",
         }
