@@ -1,0 +1,38 @@
+name: Package 50FUCK Server
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      LUDORK_SERVER_KEY:
+        required: true
+      LUDORK_SERVER_PASSWORD:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build preconfigured server
+        id: pack
+        env:
+          LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
+          LUDORK_SERVER_PASSWORD: ${{ secrets.LUDORK_SERVER_PASSWORD }}
+        run: python3 .github/scripts/package_server.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: 50FUCK-server-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.pack.outputs.archive }}
+          if-no-files-found: error
+          retention-days: 7

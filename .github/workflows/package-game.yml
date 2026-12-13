@@ -56,6 +56,14 @@ jobs:
           GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
         run: python3 .github/scripts/build_tools.py select
 
+  server:
+    needs: trigger
+    if: needs.trigger.outputs.release_tag != 'true'
+    uses: ./.github/workflows/package-server.yml
+    secrets:
+      LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
+      LUDORK_SERVER_PASSWORD: ${{ secrets.LUDORK_SERVER_PASSWORD }}
+
   standalone:
     name: Windows Standalone project
     needs: tools
@@ -65,6 +73,8 @@ jobs:
       archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['windows-x64']) }}
     secrets:
       LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+      LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+      LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
 
   windows:
     needs: tools
@@ -73,6 +83,8 @@ jobs:
       archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['windows-x64']) }}
     secrets:
       LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+      LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+      LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
 
   macos:
     needs: tools
@@ -81,6 +93,8 @@ jobs:
       archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['macos-arm64']) }}
     secrets:
       LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+      LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+      LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       MACOS_SIGNING_CERTIFICATE: ${{ secrets.MACOS_SIGNING_CERTIFICATE }}
       MACOS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGNING_CERTIFICATE_PASSWORD }}
@@ -95,10 +109,12 @@ jobs:
       archive: ${{ toJSON(fromJSON(needs.tools.outputs.archives)['macos-arm64']) }}
     secrets:
       LUDORK_ACTIONS_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN }}
+      LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+      LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
 
   deploy-webgl:
     name: Deploy WebGL over SSH
-    needs: [windows, macos, webgl]
+    needs: [server, windows, macos, webgl]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
     environment: webgl
     runs-on: ubuntu-latest
@@ -163,7 +179,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: [windows, macos, webgl, deploy-webgl]
+    needs: [server, windows, macos, webgl, deploy-webgl]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

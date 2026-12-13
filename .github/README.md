@@ -1,6 +1,26 @@
 # 构建与发布
 
-向任意分支推送未带发布标签的提交后，打开 **Actions → Package 50FUCK (All) → 对应提交 → Artifacts**，即可下载 Windows x64、macOS Apple Silicon、WebGL 三个游戏包和 Windows Standalone 可编辑工程包。四个产物保留 7 天。WebGL 构建关闭虚拟摇杆。
+向任意分支推送未带发布标签的提交后，打开 **Actions → Package 50FUCK (All) → 对应提交 → Artifacts**，即可下载 Windows x64、macOS Apple Silicon、WebGL 三个游戏包、Windows Standalone 可编辑工程包和服务端部署包。五个产物保留 7 天。WebGL 构建关闭虚拟摇杆。
+
+## 联网配置与服务端包
+
+开发时安装 Node.js 24 或更高版本和 npm。Ludork 的 Play 通过 `IncludeServer` 和 `RunLocalServer` 自动启动本地服务。也可在 `Server` 目录运行 `node tools/project.mjs local 50FUCK`，保持标准输入打开，等待 `LUDORK_SERVER_READY`。调试客户端连接 `http://127.0.0.1:6666/50FUCK`，管理页面位于 [本机 3333 端口](http://127.0.0.1:3333/50FUCK/)，本地登录时两个字段留空。
+
+客户端与服务端共用的纯 Lua 文件放在 `Scripts/Common`。首次构建或启动时，官方工具会创建 `Server/lua/Common` 到该目录的相对软链接（Windows 使用目录联接）。服务端包会复制实际 Lua 文件。不要把密钥或服务端私有逻辑放入 Common。
+
+在仓库的 Actions Secrets 中配置以下值。任一构建缺少所需配置时都会失败。
+
+| Secret | 用途 |
+| --- | --- |
+| `LUDORK_SERVER_URL` | 四个客户端构建使用的完整服务地址，如 `https://game.example.com/50FUCK`，不含 `/api/v1`。反向代理须转发健康检查和 WebSocket 升级。 |
+| `LUDORK_SERVER_KEY` | 客户端连接和服务端包使用的同一项目密钥，使用不含空格的可见 ASCII 字符。 |
+| `LUDORK_SERVER_PASSWORD` | 仅供服务端包设置后台管理密码。请使用独立的高强度密码。 |
+
+URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行时。任何持有客户端的人都可能提取它们，玩家身份需要独立验证。更改连接配置后请重新构建客户端。
+
+全平台工作流会并行生成服务端包。也可在 **Actions → Package 50FUCK Server → Run workflow** 单独运行。从 Actions 产物解压得到 `50FUCK-Server-<版本>.tar.gz`，版本取自 `Main.proj` 的 `packaging.version`。解开 tar 包后，在 `LudorkServer` 内执行 `npm ci --omit=dev`，然后运行 `sh start.sh` 或 Windows 的 `start.bat`。包内已有项目脚本和凭据哈希。部署到独立目录，更新前备份并保留生产数据。更多操作见 [Server 部署说明](../Server/README.md)。
+
+服务端包只留在 Actions，保留 7 天。发布标签要求服务端构建成功，CI 不会自动部署服务端，也不会将它上传到 Release。
 
 ## Windows 可编辑工程包
 

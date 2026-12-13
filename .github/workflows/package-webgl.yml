@@ -13,6 +13,10 @@ on:
         type: string
         default: ''
     secrets:
+      LUDORK_SERVER_URL:
+        required: true
+      LUDORK_SERVER_KEY:
+        required: true
       LUDORK_ACTIONS_TOKEN:
         required: false
 
@@ -32,6 +36,13 @@ jobs:
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
+      - name: Check server connection settings
+        shell: bash
+        env:
+          LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+          LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
+        run: |
+          : "${LUDORK_SERVER_URL:?Missing LUDORK_SERVER_URL}" "${LUDORK_SERVER_KEY:?Missing LUDORK_SERVER_KEY}"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -51,6 +62,10 @@ jobs:
           "$sdk/emsdk" install 7.0.0
           "$sdk/emsdk" activate 7.0.0
       - name: Build and verify WebGL
+        env:
+          LUDORK_SERVER_ENABLED: '1'
+          LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
+          LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
         run: |
           "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --dev --compile-lua \
             --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
