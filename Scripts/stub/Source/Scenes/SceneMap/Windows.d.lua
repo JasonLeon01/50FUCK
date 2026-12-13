@@ -8,7 +8,7 @@
 ---@field operation Engine.AsyncOperation
 
 ---@alias Source.Scenes.SceneMap.Windows.AsyncWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowPlayerName
----@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords
+---@alias Source.Scenes.SceneMap.Windows.BlockingWindow Source.Windows.WindowShop | Source.Windows.WindowAttrShop | Source.Windows.WindowEnemyBook | Source.Windows.WindowEnemyEncyclopedia | Source.Windows.WindowFloorTeleporter | Source.Windows.WindowPlayerName | Source.Windows.WindowItem | Source.Windows.WindowEquip | Source.Windows.WindowSaveLoad | Source.Windows.ConfigWindow | Source.Windows.WindowShopRecords | Source.Windows.WindowClues
 
 ---@class Source.Scenes.SceneMap.Windows.QuickSave
 ---@field scan?           Engine.SavePreviewReader
@@ -29,6 +29,8 @@
 ---@field _windowEnemyBook                 Internal.UIBase.LazyWindow<Source.Windows.WindowEnemyBook>
 ---@field _windowEnemyEncyclopedia         Internal.UIBase.LazyWindow<Source.Windows.WindowEnemyEncyclopedia>
 ---@field _windowFloorTeleporter           Internal.UIBase.LazyWindow<Source.Windows.WindowFloorTeleporter>
+---@field _clues                           Internal.UIBase.LazyWindow<Source.Windows.WindowClues>
+---@field _clueMovement                    Source.Scenes.SceneMap.Windows.Movement | nil
 ---@field _windowShopRecords               Internal.UIBase.LazyWindow<Source.Windows.WindowShopRecords>
 ---@field _windowSaveLoad                  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
 ---@field _windowMenu                      Internal.UIBase.LazyWindow<Source.Windows.WindowMenu>

@@ -10,7 +10,7 @@
 
 工作流从 [Ludork](https://github.com/JasonLeon01/Ludork/actions/workflows/export-package.yml) 的同一次成功导出中获取 Windows BuildTools 和 Source 模板，校验 SHA-256 后只从源码模板提取 `Engine/ThirdParty`。找不到有效产物时，在 Ludork 的 `main` 上运行 **Export Package** 后重试。若默认令牌无法跨仓库下载，在本仓库配置 Actions secret `LUDORK_ACTIONS_TOKEN`，只需给它对 Ludork 仓库的 **Actions → Read-only** 权限。
 
-CI 用 `ludork-assets ui-assets generate` 生成 UI，再调用 `ludork-pack standalone-pack`。修改中文工作簿后，请用 Ludork 官方 Locale Tools 导出，并把 `Scripts/Source/Locale/zh_CN.lua` 和工作簿一起提交。
+所有客户端构建先用 `ludork-pack content validate-blueprints` 检查蓝图编译结果，再用 `ludork-assets ui-assets generate` 生成 UI。可编辑工程包使用 `ludork-pack standalone-pack`。修改蓝图、公共函数、通用数据成员图或中文工作簿后，请用匹配版本的 Ludork 执行完整 Export，提交含 `compiledContent` 的 JSON 和更新的枚举、工作簿、`Scripts/Source/Locale/zh_CN.lua` 等已跟踪文件。
 
 ## 发布版本
 

@@ -9,7 +9,7 @@ local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
 
 local Actor = Engine.Actor
 local Events = {}
----@alias SleepingTowerPages table<Engine.Actor, {profile: string, prefix: string, index: integer, erased: boolean?}>
+---@alias SleepingTowerPages table<Engine.Actor, { profile: string, prefix: string, index: integer, erased: boolean? }>
 ---@type table<Engine.ActorMapService, SleepingTowerPages>
 local sleepingByMap = setmetatable({}, { __mode = "k" })
 
@@ -73,7 +73,8 @@ local function refresh(actor)
     if actor.passageCell or (page and page.passageTile) then
         updatePassage(actor, page and page.passageTile and actor:getMapCell() or nil)
     end
-    local visible = page ~= nil and not page.passageTile and (page.interactionOnly or page.texture ~= "" or page.trigger ~= "action")
+    local visible = page ~= nil and not page.passageTile and (page.interactionOnly or page.texture ~= ""
+            or page.trigger ~= "action")
     actor:setVisible(visible, false)
     actor:setCollisionEnabled(page ~= nil and page.solid)
     if not visible or page.interactionOnly then
@@ -93,7 +94,7 @@ local function lockMovement(scene)
     if not scene.towerMoveLock then
         scene.towerMoveLock = {
             enabled = player:getMoveEnabled(),
-            forbidden = player:getForbiddenMoving()
+            forbidden = player:getForbiddenMoving(),
         }
     end
     scene.towerMoveLock.releasing = false
@@ -116,8 +117,8 @@ end
 -- autorun page. Leave the lock in place through one full map update.
 local function releaseMovement(scene)
     local lock = scene.towerMoveLock
-    if not lock or scene.towerOwner or scene.towerTransfer or scene.towerDefeat
-        or scene.player.route or scene:isDialogueBlocking() or scene._windows:isBlocking() then
+    if not lock or scene.towerOwner or scene.towerTransfer or scene.towerDefeat or scene.player.route
+        or scene:isDialogueBlocking() or scene._windows:isBlocking() then
         return
     end
     if not lock.releasing then
@@ -134,7 +135,7 @@ local function releaseMovement(scene)
     end
 end
 
----@param actor Engine.Actor
+---@param actor     Engine.Actor
 ---@param sleeping? SleepingTowerPages
 local function wake(actor, sleeping)
     local group = sleeping or sleepingByMap[actor:getMap()]
@@ -191,8 +192,8 @@ local function contact(actor, others, overlap)
     local map = actor:getMap()
     if not table.contains(others, map:getPlayer()) then return end
     refresh(actor)
-    if Contact.IsTouchPage(actor.page) and (not overlap or
-        (not actor:getCollisionEnabled() and Contact.TerrainPassable(map, actor:getMapCell()))) then
+    if Contact.IsTouchPage(actor.page)
+        and (not overlap or (not actor:getCollisionEnabled() and Contact.TerrainPassable(map, actor:getMapCell()))) then
         begin(actor)
     end
 end
@@ -202,7 +203,8 @@ function Events.AfterTick(scene)
     -- fired (for example after a jump, event-page change or map entry).
     local player = scene.player
     if not scene.towerMoveLock and not scene.towerOwner and not scene.towerTransfer and not scene.towerDefeat
-        and not player:isMoving() and not player.route and not scene:isDialogueBlocking() and not scene._windows:isBlocking() then
+        and not player:isMoving() and not player.route and not scene:isDialogueBlocking()
+        and not scene._windows:isBlocking() then
         local map = scene:getGameMap()
         local cell = player:getMapCell()
         local overlaps = map:getOverlaps(player)
@@ -226,7 +228,12 @@ local function sleep(actor)
         sleeping = setmetatable({}, { __mode = "k" })
         sleepingByMap[map] = sleeping
     end
-    sleeping[actor] = { profile = actor.profile, prefix = actor.localPrefix, index = actor.pageIndex, erased = actor.erased }
+    sleeping[actor] = {
+        profile = actor.profile,
+        prefix = actor.localPrefix,
+        index = actor.pageIndex,
+        erased = actor.erased,
+    }
     actor:setTickable(false, false)
 end
 
@@ -239,6 +246,18 @@ function Events.WakeChangedPages(map, variables)
     end
 end
 
+-- The Lua base always implements onTick to run the tower page state machine.
+local function hasCustomTicks(actor)
+    local actorType = Class.type(actor)
+    while Class.isInstance(actorType, "table") and rawget(actorType, "_GENERATED_CLASS") do
+        if rawget(actorType, "onTick") or rawget(actorType, "onLateTick") or rawget(actorType, "onFixedTick") then
+            return true
+        end
+        actorType = rawget(actorType, "__base")
+    end
+    return false
+end
+
 function Events.Install(definition, base)
     definition.profile = ""
     definition.tickable = true
@@ -249,9 +268,7 @@ function Events.Install(definition, base)
     end
     function definition:onCreate()
         base.onCreate(self)
-        local graph = self:getGraph()
-        self.hasCustomTicks = graph and (graph:hasExecutableEvent("onTick") or graph:hasExecutableEvent("onLateTick")
-            or graph:hasExecutableEvent("onFixedTick"))
+        self.hasCustomTicks = hasCustomTicks(self)
         self.localPrefix = self:getMap():getScene():getGameInstance():getCurrentMapPath() .. "_"
             .. self:getMapTag() .. "_"
         refresh(self)
@@ -275,8 +292,10 @@ function Events.Install(definition, base)
             Wave.DiscardCopy(self)
             return
         end
-        if not self.hasCustomTicks and not self.route and not self.patrol and not self.targetFlashes and not self.executing
-            and (not page or not page.animated and page.trigger ~= "auto" and page.trigger ~= "parallel") then
+        if not self.hasCustomTicks and not self.route
+            and not self.patrol and not self.targetFlashes
+            and not self.executing and (not page
+                or not page.animated and page.trigger ~= "auto" and page.trigger ~= "parallel") then
             sleep(self)
             return
         end

@@ -118,9 +118,14 @@ def install(archives):
     with tarfile.open(download(archives["tools"], temp), "r:gz") as bundle:
         bundle.extractall(temp / "ludork", filter="data")
     restore_source(download(archives["source"], temp), project)
-    tool = "ludork-assets.exe" if os.name == "nt" else "ludork-assets"
+    toolchain = temp / "ludork/BuildTools/Toolchain"
+    suffix = ".exe" if os.name == "nt" else ""
     subprocess.run(
-        [temp / "ludork/BuildTools/Toolchain" / tool, "ui-assets", "generate", project],
+        [toolchain / f"ludork-pack{suffix}", "content", "validate-blueprints", project],
+        check=True,
+    )
+    subprocess.run(
+        [toolchain / f"ludork-assets{suffix}", "ui-assets", "generate", project],
         check=True,
     )
 
