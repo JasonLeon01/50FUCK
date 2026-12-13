@@ -24,7 +24,7 @@ URL 和项目密钥会编入 Windows、macOS、WebGL 和可编辑工程的运行
 
 只有推送 `v*` 标签才会触发部署。服务端包构建成功后，CI 立即取回本次构建的产物，通过 SSH 更新服务端。分支构建、手动运行全平台工作流和手动打包服务端都只生成产物。服务端包保留 7 天，不加入 GitHub Release。
 
-在 `webgl` 环境配置 `WEBGL_SSH_TARGET_SERVER`，格式为 `user@host:directory`，末尾可加 `/`。冒号后的名称指定 SSH 用户家目录下的独立目录，只允许单层目录名。复用 `WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。账号须能通过非交互 SSH 执行 Node.js 24+、npm、tar、mktemp 和 ps，并能在会话结束后保留后台进程。
+在 `webgl` 环境配置 `WEBGL_SSH_TARGET_SERVER`，格式为 `user@host:directory`，末尾可加 `/`。冒号后的名称指定 SSH 用户家目录下的独立目录，只允许单层目录名。复用 `WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。账号须能通过非交互 SSH 执行 Node.js 24+、npm、tar、mktemp 和 ps，并能在会话结束后保留后台进程。部署脚本会将远端用户的 `$HOME/.local/bin` 加入 `PATH` 首位，并在解包前输出 Node.js 和 npm 版本。
 
 CI 在临时目录解包并安装生产依赖。首次部署创建目标目录，直接在其中启动 `node tools/start.mjs`。更新时先通过 `data/.server.lock` 确认服务进程并正常停服，原位保留整个 `data/`，替换其余内容（包括配置、脚本、日志和隐藏文件）。已有的非空目录应只存放本项目的解包内容或 `data/`。请勿将站点目录、软链接或多项目共享目录设为目标。
 

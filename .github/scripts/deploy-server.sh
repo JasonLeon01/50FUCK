@@ -33,6 +33,10 @@ tar -cf - -C .github/scripts deploy-server.mjs -C "$keys" destination server.tar
         set -eu
         umask 077
         cd "$HOME"
+        # Non-interactive SSH may skip the login profile that adds user-installed tools.
+        export PATH="$HOME/.local/bin:$PATH"
+        node --version
+        npm --version
         stage=$(mktemp -d .server-install.XXXXXXXX)
         trap '\''rm -rf "$stage"'\'' EXIT
         tar -xf - -C "$stage"
