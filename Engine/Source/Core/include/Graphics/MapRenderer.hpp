@@ -46,6 +46,8 @@ public:
         float presentationOpacity = 1.0f;
         bool visible = true;
         bool affectsLighting = true;
+        // World position before visual translation, origin and scaling.
+        sf::Vector2f sortPosition{};
     };
 
     struct Light {

@@ -296,8 +296,9 @@ void MapPreviewSession::Impl::updateSprite(std::size_t index,
         sprite.texture = texture(path);
     }
     sprite.textureRect = textureRect(fields);
+    sprite.sortPosition = map_preview_data::vector(fields, "position");
     sf::Transformable transform;
-    transform.setPosition(map_preview_data::vector(fields, "position") +
+    transform.setPosition(sprite.sortPosition +
                           map_preview_data::vector(fields, "translation"));
     transform.setScale(map_preview_data::vector(fields, "scale", {1, 1}));
     transform.setOrigin(map_preview_data::vector(fields, "origin"));

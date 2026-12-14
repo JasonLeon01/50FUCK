@@ -946,6 +946,11 @@ local _METADATA = {
             default = { [1] = "self" },
             ["return"] = {},
             ExecSplit = { "default", default = "nil" },
+            Meta = {
+                PathRoot = { material = "Data" },
+                PathVars = { material = "Data/Materials" },
+                PathFilter = { material = "*.json" },
+            },
         },
         getMaterialParameter = {
             type = "function",
@@ -2919,6 +2924,10 @@ local _METADATA = {
             },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { resourcePath = "/Game/Assets" },
+                PathFilter = { resourcePath = "*.png *.jpg *.bmp *.jpeg" },
+            },
         },
         addUpdateFlag = {
             type = "function",
@@ -3317,6 +3326,11 @@ local _METADATA = {
             default = { [1] = "self", [7] = "", [8] = {} },
             defaultUnset = { "texture", "frameRect", "characterScale", "animatable", "switchInterval" },
             ["return"] = {},
+            Meta = {
+                PathRoot = { material = "Data" },
+                PathVars = { material = "Data/Materials" },
+                PathFilter = { material = "*.json" },
+            },
         },
         setCharacterTexture = {
             type = "function",
@@ -3401,6 +3415,11 @@ local _METADATA = {
             parameters = { "self", "material", self = { "Engine", "CharacterView" }, material = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathRoot = { material = "Data" },
+                PathVars = { material = "Data/Materials" },
+                PathFilter = { material = "*.json" },
+            },
         },
         getMaterialParameters = {
             type = "function",
@@ -3906,6 +3925,10 @@ local _METADATA = {
             parameters = { "self", "filename", self = { "Engine", "DropBox" }, filename = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { filename = "/Game/Assets/Sounds" },
+                PathFilter = { filename = "*.ogg *.wav *.flac *.mp3" },
+            },
         },
         getOpenSound = {
             type = "function",
@@ -3919,6 +3942,10 @@ local _METADATA = {
             parameters = { "self", "filename", self = { "Engine", "DropBox" }, filename = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { filename = "/Game/Assets/Sounds" },
+                PathFilter = { filename = "*.ogg *.wav *.flac *.mp3" },
+            },
         },
         getCursorSound = {
             type = "function",
@@ -3932,6 +3959,10 @@ local _METADATA = {
             parameters = { "self", "filename", self = { "Engine", "DropBox" }, filename = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { filename = "/Game/Assets/Sounds" },
+                PathFilter = { filename = "*.ogg *.wav *.flac *.mp3" },
+            },
         },
         getSelectSound = {
             type = "function",
@@ -3945,6 +3976,10 @@ local _METADATA = {
             parameters = { "self", "filename", self = { "Engine", "DropBox" }, filename = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { filename = "/Game/Assets/Sounds" },
+                PathFilter = { filename = "*.ogg *.wav *.flac *.mp3" },
+            },
         },
         getCancelSound = {
             type = "function",
@@ -5851,6 +5886,10 @@ local _METADATA = {
             parameters = { "self", "filename", self = { "Engine", "TabView" }, filename = "string" },
             default = { [1] = "self" },
             ["return"] = {},
+            Meta = {
+                PathVars = { filename = "/Game/Assets/Sounds" },
+                PathFilter = { filename = "*.ogg *.wav *.flac *.mp3" },
+            },
         },
         getCursorSound = {
             type = "function",
@@ -7123,6 +7162,14 @@ local _METADATA = {
                 duration = "float",
                 frames = { list = "string" },
                 sounds = { list = { "Engine", "AnimationSoundEntry" } },
+            },
+            Meta = {
+                ItemMeta = {
+                    assets = {
+                        PathVars = "/Game/Assets",
+                        PathFilter = "*.png *.jpg *.bmp *.jpeg *.webp *.ogg *.wav *.mp3",
+                    },
+                },
             },
         },
         OpenWebView = {

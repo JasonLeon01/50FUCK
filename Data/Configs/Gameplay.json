@@ -7,7 +7,7 @@
       "module": "Source.MapActors.EnemyDamageText",
       "field": "EnemyDamageText.EnemyDamageHintLevel"
     },
-    "value": 2
+    "value": 1
   },
   "enemyDefeatShatterEffectEnabled": {
     "type": "bool",

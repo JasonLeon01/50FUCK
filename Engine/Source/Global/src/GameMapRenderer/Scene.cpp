@@ -17,6 +17,7 @@ MapRenderer::Sprite GameMapRendererImpl::actorSprite(
     sprite.layer = layer;
     sprite.texture = actor->getSpriteTexture();
     sprite.textureRect = actor->getTextureRect();
+    sprite.sortPosition = actor->getPosition();
     sprite.transform = actor->getTransform();
     sprite.material = actor->getMaterial();
     sprite.colour = {255, 255, 255,
@@ -47,6 +48,7 @@ void GameMapRendererImpl::buildScene(bool applyCover, int materialRevision) {
             sprite.layer = entry.data.layer;
             sprite.texture = entry.data.texture;
             sprite.textureRect = entry.data.rect;
+            sprite.sortPosition = entry.data.position;
             sprite.transform = entry.transform;
             sprite.material = entry.data.material;
             sprite.materialParameters = entry.data.materialParameters;

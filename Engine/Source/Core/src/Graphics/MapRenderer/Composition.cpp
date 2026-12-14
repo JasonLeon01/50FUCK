@@ -127,6 +127,16 @@ void MapRenderer::Impl::prepareSprites(const Scene& scene,
             spriteGroups_[sprite.layer][priority].push_back(index);
         }
     }
+    const auto byPosition = [&scene](std::size_t left, std::size_t right) {
+        const auto& a = scene.sprites[left].sortPosition;
+        const auto& b = scene.sprites[right].sortPosition;
+        return a.y == b.y ? a.x < b.x : a.y < b.y;
+    };
+    for (auto& [layer, groups] : spriteGroups_) {
+        for (auto& [priority, indices] : groups) {
+            std::stable_sort(indices.begin(), indices.end(), byPosition);
+        }
+    }
     preparedSpritesValid_ = true;
 }
 

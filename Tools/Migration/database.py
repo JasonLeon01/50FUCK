@@ -23,7 +23,7 @@ config(
     "Gameplay",
     enemyDefeatShatterEffectEnabled=False,
     hideDisconnectedRegions=False,
-    enemyDamageHintLevel=2,
+    enemyDamageHintLevel=1,
 )
 asset("Graphics/Panoramas/statusBackgroundEmpty.png", "Panoramas/Tower.png")
 # A transparent 32x32 texture keeps touch-only actors exactly one cell wide.
