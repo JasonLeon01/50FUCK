@@ -174,7 +174,7 @@ local _METADATA = {
         },
         lightning = {
             type = "function",
-            parameters = { "self", "lethal", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, lethal = "bool" },
+            parameters = { "self", "returnToStairs", self = { "Source.MapActors.TowerEvent", "TowerEvent" }, returnToStairs = "bool" },
             default = { [1] = "self" },
             ["return"] = { "return", ["return"] = { "Engine", "AsyncOperation" } },
             Latent = true,

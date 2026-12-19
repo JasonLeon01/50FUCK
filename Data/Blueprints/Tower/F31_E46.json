@@ -14,6 +14,10 @@
         32
       ]
     ],
+    "surfaceProperties": {
+      "hue": 0,
+      "opacity": 0.0196078431372549
+    },
     "profile": "F31_E46"
   },
   "graph": {
@@ -128,6 +132,7 @@
       "    collisionEnabled = true,",
       "    defaultRect = {{192, 0, 32, 32}},",
       "    profile = \"F31_E46\",",
+      "    surfaceProperties = {hue = 0, lightBlock = 0, lightingWeight = 1, opacity = 0.0196078431372549},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Tilesets/Tower.png\",",
       "    tickable = true,",

@@ -4183,7 +4183,15 @@
             {
               "class": "RPG::EventCommand",
               "parameters": [
-                31
+                "c4(1)"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                13
               ],
               "indent": 0,
               "code": 117

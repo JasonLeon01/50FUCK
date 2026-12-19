@@ -2564,7 +2564,7 @@
       },
       {
         "tag": "E27",
-        "bp": "Data.Blueprints.Tower.F02_E27",
+        "bp": "Data.Blueprints.Tower.F02_E27_Wall",
         "position": [
           7,
           4

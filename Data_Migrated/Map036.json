@@ -6577,17 +6577,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -8230,17 +8230,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -9923,10 +9923,10 @@
           "move_frequency": 3,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
@@ -9934,7 +9934,7 @@
           "always_on_top": false,
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -11743,17 +11743,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -13108,17 +13108,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -14909,17 +14909,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -16400,17 +16400,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -17899,17 +17899,17 @@
           "always_on_top": false,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 255,
+            "opacity": 0,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
           },
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",

@@ -229,9 +229,9 @@ def blueprint(n, e, map_tile):
             attrs.update(
                 defaultOrigin=[width // 2, height], defaultTranslation=[16, 32]
             )
-        if "hue" in base:
+        if "hue" in base or ("terrainPassable" in base and base["opacity"] != 255):
             attrs.setdefault("surfaceProperties", {}).update(
-                hue=base["hue"], opacity=base["opacity"] / 255
+                hue=base.get("hue", 0), opacity=base["opacity"] / 255
             )
     else:
         attrs.update(
@@ -248,6 +248,12 @@ def blueprint(n, e, map_tile):
     sig = json.dumps([b, pages], sort_keys=True)
     if sig not in shared:
         name = "Opening" if n == 2 else f"F{FLOOR_NUMBER[n]:02}_E{e['id']:02}"
+        # 7F, 11F, 12F and 14F also use the original F02_E27 explosion.
+        # Keep its class stable when the new wall takes over the E27 map tag.
+        if (n, e["id"]) == (23, 27):
+            name = "F02_E27_Wall"
+        elif (n, e["id"]) == (23, 37):
+            name = "F02_E27"
         shared[sig] = name
         attrs["profile"] = name
         definitions[name] = pages

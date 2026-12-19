@@ -2749,7 +2749,7 @@
               "parameters": [
                 {
                   "class": "RPG::AudioFile",
-                  "volume": 75,
+                  "volume": 80,
                   "name": "关羽之歌",
                   "pitch": 100
                 }

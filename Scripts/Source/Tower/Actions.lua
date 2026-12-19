@@ -310,7 +310,7 @@ function Actions:playEffect(event, animation)
     sceneOf(self):addAnim(clip)
 end
 
-function Actions:lightning(lethal)
+function Actions:lightning(returnToStairs)
     self:playSound("/Game/Assets/Sounds/Pikaqiu！.wav", 80)
     local scene = sceneOf(self)
     local op = Engine.AsyncOperation.new()
@@ -319,7 +319,15 @@ function Actions:lightning(lethal)
         if i == 1 then
             self:playEffect(-1, 7)
         end
-        self:changeStat("HP", lethal and -23333333 or -amounts[i])
+        if returnToStairs then
+            -- XP common event 31 shows fake damage while alternating +1 and -1 HP.
+            if i == 1 then self:playerJumpTo(1) end
+            local player = scene:getPlayer()
+            player:addAttr("HP", i % 2 == 1 and 1 or -1)
+            self:getMap():addDamageText("23333333", player:getPosition(), player)
+        else
+            self:changeStat("HP", -amounts[i])
+        end
         if i < 4 then
             scene:addTimer(0.25, function () strike(i + 1) end)
         elseif scene:getPlayer().attributes.HP <= 0 then

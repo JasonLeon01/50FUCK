@@ -1,4 +1,4 @@
-"""Verify stair arrivals across the tower and the generated 11–20F maps against XP."""
+"""Verify stair arrivals across the tower and the generated 1–20F maps against XP."""
 
 import re
 
@@ -116,12 +116,18 @@ def check():
     maps = {v["name"]: int(k) for k, v in xp("MapInfos").items()}
     order = read("Data/Maps/_info.json")["order"]
     locale = (ROOT / "Scripts/Source/Locale/zh_CN.lua").read_text()
-    for floor in range(11, 21):
+    profiles = dict(re.findall(
+        r"^    (\w+) = \{\n(.*?)^    \},",
+        (ROOT / "Scripts/Source/Configs/TowerPages.lua").read_text(),
+        re.M | re.S,
+    ))
+    for floor in range(1, 21):
         key = f"Floor{floor:02}"
         assert order[order.index("Floor10") + floor - 10] == key
         game = read(f"Data/Maps/{key}.json")
         original = source_map(maps[f"1:{floor}"])
         w, h = original["width"], original["height"]
+        tileset = xp("Tilesets")[original["tileset_id"]]
         assert game["layerOrder"] == ["floor", "default", "upper"]
         for z, layer in enumerate(game["layerOrder"]):
             rows = game["layers"][layer]["tiles"]
@@ -129,6 +135,7 @@ def check():
             assert restored == original["data"]["data"][z * w * h : (z + 1) * w * h]
         actors = {a["tag"]: a for layer in game["actors"].values() for a in layer}
         assert len(actors) == sum(map(len, game["actors"].values()))
+        assert set(actors) <= {f"E{int(n):02}" for n in original["events"]}, key
         for number, event in original["events"].items():
             tag = f"E{int(number):02}"
             if tag not in actors:
@@ -155,7 +162,23 @@ def check():
             if int(number) in (1, 2):
                 continue
             graphs = graph_for(actor)["nodeGraph"]
+            rows = profiles[actor["bp"].split(".")[-1]].splitlines()
+            assert len(rows) == len(event["pages"]), (key, tag)
             for j, page in enumerate(event["pages"], 1):
+                row = rows[j - 1]
+                graphic = page["graphic"]
+                trigger = ("action", "touch", "contact", "auto", "parallel")[page["trigger"]]
+                assert f'trigger = "{trigger}"' in row, (key, tag, j)
+                assert re.search(rf'opacity = {graphic["opacity"]}\b', row), (key, tag, j)
+                # A fully transparent event tile can still block and trigger on bump.
+                tile = graphic["tile_id"]
+                if tile:
+                    passage = tileset["passages"]["data"][tile]
+                    solid = not page["through"] and bool(passage)
+                    assert ("solid = true" in row) == solid, (key, tag, j)
+                    if not page["through"] and tileset["priorities"]["data"][tile] == 0:
+                        passable = str(passage & 15 != 15).lower()
+                        assert f"terrainPassable = {passable}" in row, (key, tag, j)
                 nodes = graphs.get(f"onPage{j}", {}).get("nodes", [])
                 for code, method in (
                     (101, "ShowMessageByTag"),
@@ -166,6 +189,20 @@ def check():
                     assert sum(c["code"] == code for c in page["list"]) == sum(
                         node["nodeFunction"].split(".")[-1] == method for node in nodes
                     ), (key, tag, j, code)
+                if floor <= 10:
+                    lightning = [
+                        c["parameters"][0] == 31
+                        for c in page["list"]
+                        if c["code"] == 117 and c["parameters"] in ([31], [32])
+                    ]
+                    assert lightning == [
+                        node["params"][1] for node in nodes
+                        if node["nodeFunction"] == "lightning"
+                    ], (key, tag, j)
+                    assert sum(
+                        c["code"] == 355 and c["parameters"][0].startswith("c4(")
+                        for c in page["list"]
+                    ) == sum(node["nodeFunction"] == "explode" for node in nodes), (key, tag, j)
                 for node in nodes:
                     for p in node["params"]:
                         if isinstance(p, str) and p.startswith("/Game/"):
@@ -179,7 +216,7 @@ def check():
                 )
             check_squid_sequence(actors["E69"], original["events"]["69"], 1, split=True)
     print(
-        f"Verified 0–{len(FLOORS)-1}F stair arrivals and 11–20F terrain, event placements, dialogue, audio and squid timing."
+        f"Verified 0–{len(FLOORS)-1}F stair arrivals and 1–20F terrain, events, tile collisions, dialogue, audio and squid timing."
     )
 
 

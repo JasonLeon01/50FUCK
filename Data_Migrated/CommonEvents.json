@@ -22581,6 +22581,19 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
+          {
+            "class": "RPG::AudioFile",
+            "volume": 80,
+            "name": "关羽之歌",
+            "pitch": 100
+          }
+        ],
+        "indent": 0,
+        "code": 241
+      },
+      {
+        "class": "RPG::EventCommand",
+        "parameters": [
           1,
           8,
           0
@@ -32436,7 +32449,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "@addhp = 23333333"
+          "you_jump_to_event(1)"
         ],
         "indent": 0,
         "code": 355
@@ -32444,15 +32457,15 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "$game_party.actors[0].hp -= @addhp"
+          "$game_party.actors[0].hp += 1"
         ],
         "indent": 0,
-        "code": 655
+        "code": 355
       },
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "$game_player.damage = @addhp"
+          "$game_player.damage = 23333333"
         ],
         "indent": 0,
         "code": 655
@@ -32476,7 +32489,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "@addhp = 23333333"
+          "$game_party.actors[0].hp -= 1"
         ],
         "indent": 0,
         "code": 355
@@ -32484,15 +32497,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "$game_party.actors[0].hp -= @addhp"
-        ],
-        "indent": 0,
-        "code": 655
-      },
-      {
-        "class": "RPG::EventCommand",
-        "parameters": [
-          "$game_player.damage = @addhp"
+          "$game_player.damage = 23333333"
         ],
         "indent": 0,
         "code": 655
@@ -32516,7 +32521,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "@addhp = 23333333"
+          "$game_party.actors[0].hp += 1"
         ],
         "indent": 0,
         "code": 355
@@ -32524,15 +32529,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "$game_party.actors[0].hp -= @addhp"
-        ],
-        "indent": 0,
-        "code": 655
-      },
-      {
-        "class": "RPG::EventCommand",
-        "parameters": [
-          "$game_player.damage = @addhp"
+          "$game_player.damage = 23333333"
         ],
         "indent": 0,
         "code": 655
@@ -32556,7 +32553,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "@addhp = 23333333"
+          "$game_party.actors[0].hp -= 1"
         ],
         "indent": 0,
         "code": 355
@@ -32564,15 +32561,7 @@
       {
         "class": "RPG::EventCommand",
         "parameters": [
-          "$game_party.actors[0].hp -= @addhp"
-        ],
-        "indent": 0,
-        "code": 655
-      },
-      {
-        "class": "RPG::EventCommand",
-        "parameters": [
-          "$game_player.damage = @addhp"
+          "$game_player.damage = 23333333"
         ],
         "indent": 0,
         "code": 655

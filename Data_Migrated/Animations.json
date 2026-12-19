@@ -2722,7 +2722,7 @@
         "flash_scope": 0,
         "se": {
           "class": "RPG::AudioFile",
-          "volume": 100,
+          "volume": 80,
           "name": "124-Thunder02",
           "pitch": 100
         },
@@ -2742,7 +2742,7 @@
         "flash_scope": 0,
         "se": {
           "class": "RPG::AudioFile",
-          "volume": 100,
+          "volume": 80,
           "name": "124-Thunder02",
           "pitch": 100
         },
@@ -2762,7 +2762,7 @@
         "flash_scope": 0,
         "se": {
           "class": "RPG::AudioFile",
-          "volume": 100,
+          "volume": 80,
           "name": "124-Thunder02",
           "pitch": 100
         },
@@ -2782,7 +2782,7 @@
         "flash_scope": 0,
         "se": {
           "class": "RPG::AudioFile",
-          "volume": 100,
+          "volume": 80,
           "name": "124-Thunder02",
           "pitch": 100
         },

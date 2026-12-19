@@ -321,7 +321,7 @@
     "name": "",
     "pitch": 100
   },
-  "magic_number": 91530887,
+  "magic_number": 5790419,
   "gameover_name": "",
   "shop_se": {
     "class": "RPG::AudioFile",
@@ -574,7 +574,7 @@
     "name": "",
     "pitch": 100
   },
-  "edit_map_id": 67,
+  "edit_map_id": 17,
   "title_name": "bg1",
   "equip_se": {
     "class": "RPG::AudioFile",

@@ -65,6 +65,7 @@ function Progress.Update(scene, delta)
     if scene.towerDefeat and not scene.towerEnding then
         local p = scene.player.attributes
         History.RecordFailure()
+        scene:playBgm("/Game/Assets/Musics/关羽之歌.ogg", Engine.MusicFilter.new({ volume = 80, pitch = 1.0 }))
         scene.inst:setVariable("Score", math.max(0, p.HP * 10 + p.EXP * 5 + p.GOLD * 5 + p.ATK + p.DEF))
         scene.player:setForbiddenMoving(true)
         GlobalCore.ScreenEffects.changeScreenTone(-51, -51, -51, 255, 1.0)

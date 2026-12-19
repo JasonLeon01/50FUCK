@@ -2723,6 +2723,14 @@
         ]
       },
       {
+        "tag": "E47",
+        "bp": "Data.Blueprints.Tower.F04_E47",
+        "position": [
+          8,
+          11
+        ]
+      },
+      {
         "tag": "E48",
         "bp": "Data.Blueprints.Tower.F04_E48",
         "position": [
@@ -2736,14 +2744,6 @@
         "position": [
           5,
           10
-        ]
-      },
-      {
-        "tag": "E50",
-        "bp": "Data.Blueprints.Tower.F04_E50",
-        "position": [
-          8,
-          11
         ]
       },
       {

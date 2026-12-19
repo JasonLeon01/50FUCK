@@ -14,6 +14,10 @@
         32
       ]
     ],
+    "surfaceProperties": {
+      "hue": 0,
+      "opacity": 0.0
+    },
     "profile": "F35_E12"
   },
   "graph": {
@@ -30,6 +34,7 @@
       "    collisionEnabled = true,",
       "    defaultRect = {{192, 0, 32, 32}},",
       "    profile = \"F35_E12\",",
+      "    surfaceProperties = {hue = 0, lightBlock = 0, lightingWeight = 1, opacity = 0.0},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Tilesets/Tower.png\",",
       "    tickable = true,",

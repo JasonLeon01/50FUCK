@@ -25,7 +25,7 @@
             "params": [
               "self",
               "/Game/Assets/Musics/关羽之歌.ogg",
-              75,
+              80,
               1.0
             ],
             "pos": [
@@ -175,7 +175,7 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    self:playMusic(\"/Game/Assets/Musics/关羽之歌.ogg\", 75, constants.onPage1_playMusic_0_3)",
+      "    self:playMusic(\"/Game/Assets/Musics/关羽之歌.ogg\", 80, constants.onPage1_playMusic_0_3)",
       "    if not Runtime.Step() then",
       "        return",
       "    end",

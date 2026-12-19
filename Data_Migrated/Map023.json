@@ -283,18 +283,11 @@
             {
               "class": "RPG::EventCommand",
               "parameters": [
-                "c4(1)"
+                "C",
+                0
               ],
               "indent": 0,
-              "code": 355
-            },
-            {
-              "class": "RPG::EventCommand",
-              "parameters": [
-                13
-              ],
-              "indent": 0,
-              "code": 117
+              "code": 123
             },
             {
               "class": "RPG::EventCommand",
@@ -315,7 +308,7 @@
             "variable_valid": false,
             "switch2_id": 1
           },
-          "direction_fix": false,
+          "direction_fix": true,
           "move_route": {
             "class": "RPG::MoveRoute",
             "list": [
@@ -330,13 +323,360 @@
           },
           "trigger": 2,
           "step_anime": false,
-          "move_frequency": 6,
+          "move_frequency": 3,
           "graphic": {
             "class": "RPG::Event::Page::Graphic",
-            "opacity": 200,
+            "opacity": 5,
+            "character_name": "",
+            "pattern": 1,
+            "tile_id": 390,
+            "direction": 2,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "always_on_top": false,
+          "walk_anime": false,
+          "move_speed": 3,
+          "through": false
+        },
+        {
+          "class": "RPG::Event::Page",
+          "move_type": 0,
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::AudioFile",
+                  "volume": 100,
+                  "name": "door",
+                  "pitch": 100
+                }
+              ],
+              "indent": 0,
+              "code": 250
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                0,
+                {
+                  "class": "RPG::MoveRoute",
+                  "list": [
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [
+                        1
+                      ],
+                      "code": 29
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 36
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 18
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 18
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 18
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 17
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 17
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 17
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 16
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 16
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 16
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 0
+                    }
+                  ],
+                  "skippable": false,
+                  "repeat": false
+                }
+              ],
+              "indent": 0,
+              "code": 209
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [
+                    1
+                  ],
+                  "code": 29
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 36
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 18
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 18
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 18
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 17
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 17
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 17
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 16
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 16
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 16
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 210
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "B",
+                0
+              ],
+              "indent": 0,
+              "code": 123
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "C",
+            "switch1_id": 135,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": true,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "direction_fix": true,
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 4,
+          "step_anime": false,
+          "move_frequency": 3,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
+            "character_name": "203-other03",
+            "pattern": 1,
+            "tile_id": 0,
+            "direction": 8,
+            "blend_type": 0,
+            "character_hue": 0
+          },
+          "always_on_top": false,
+          "walk_anime": false,
+          "move_speed": 3,
+          "through": false
+        },
+        {
+          "class": "RPG::Event::Page",
+          "move_type": 0,
+          "list": [
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [],
+              "indent": 0,
+              "code": 0
+            }
+          ],
+          "condition": {
+            "class": "RPG::Event::Page::Condition",
+            "switch2_valid": false,
+            "self_switch_ch": "B",
+            "switch1_id": 1,
+            "switch1_valid": false,
+            "variable_value": 0,
+            "self_switch_valid": true,
+            "variable_id": 1,
+            "variable_valid": false,
+            "switch2_id": 1
+          },
+          "direction_fix": false,
+          "move_route": {
+            "class": "RPG::MoveRoute",
+            "list": [
+              {
+                "class": "RPG::MoveCommand",
+                "parameters": [],
+                "code": 0
+              }
+            ],
+            "skippable": false,
+            "repeat": true
+          },
+          "trigger": 0,
+          "step_anime": false,
+          "move_frequency": 3,
+          "graphic": {
+            "class": "RPG::Event::Page::Graphic",
+            "opacity": 255,
             "character_name": "",
             "pattern": 0,
-            "tile_id": 0,
+            "tile_id": 390,
             "direction": 2,
             "blend_type": 0,
             "character_hue": 0
@@ -344,7 +684,7 @@
           "always_on_top": false,
           "walk_anime": true,
           "move_speed": 3,
-          "through": true
+          "through": false
         },
         {
           "class": "RPG::Event::Page",
@@ -401,7 +741,7 @@
           "through": false
         }
       ],
-      "name": "stopmove",
+      "name": "暗墙",
       "y": 4,
       "x": 7,
       "id": 27
@@ -4050,10 +4390,106 @@
             {
               "class": "RPG::EventCommand",
               "parameters": [
-                31
+                4
               ],
               "indent": 0,
-              "code": 117
+              "code": 106
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_map.events[@event_id\\"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "].event.name=\"暗墙\""
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                0,
+                {
+                  "class": "RPG::MoveRoute",
+                  "list": [
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 36
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 16
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 35
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 0
+                    }
+                  ],
+                  "skippable": false,
+                  "repeat": false
+                }
+              ],
+              "indent": 0,
+              "code": 209
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 36
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 16
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 35
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "A",
+                1
+              ],
+              "indent": 0,
+              "code": 123
             },
             {
               "class": "RPG::EventCommand",
@@ -4510,10 +4946,106 @@
             {
               "class": "RPG::EventCommand",
               "parameters": [
-                31
+                4
               ],
               "indent": 0,
-              "code": 117
+              "code": 106
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "$game_map.events[@event_id\\"
+              ],
+              "indent": 0,
+              "code": 355
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "].event.name=\"暗墙\""
+              ],
+              "indent": 0,
+              "code": 655
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                0,
+                {
+                  "class": "RPG::MoveRoute",
+                  "list": [
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 36
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 16
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 35
+                    },
+                    {
+                      "class": "RPG::MoveCommand",
+                      "parameters": [],
+                      "code": 0
+                    }
+                  ],
+                  "skippable": false,
+                  "repeat": false
+                }
+              ],
+              "indent": 0,
+              "code": 209
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 36
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 16
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                {
+                  "class": "RPG::MoveCommand",
+                  "parameters": [],
+                  "code": 35
+                }
+              ],
+              "indent": 0,
+              "code": 509
+            },
+            {
+              "class": "RPG::EventCommand",
+              "parameters": [
+                "A",
+                1
+              ],
+              "indent": 0,
+              "code": 123
             },
             {
               "class": "RPG::EventCommand",

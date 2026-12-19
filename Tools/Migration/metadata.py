@@ -25,7 +25,7 @@ methods = {
     "repeatEvent": "",
     "openGate": "key:string",
     "playEffect": "event:int animation:int",
-    "lightning": "lethal:bool",
+    "lightning": "returnToStairs:bool",
     "explode": "radius:int animation:int",
     "checkDefeat": "",
     "defeat": "",
