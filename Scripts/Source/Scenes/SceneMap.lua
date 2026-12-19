@@ -107,7 +107,7 @@ function Scene:refreshLocale()
 end
 
 function Scene:onInput()
-    if self.towerOpening or self.towerMoveLock then
+    if self.towerOpening or self.towerMoveLock or self.towerDefeat then
         return
     end
     if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getY(), false) and self:showMessages() then
@@ -125,6 +125,10 @@ end
 function Scene:_tickMap(deltaTime)
     self._dialogue:update()
     Progress.Update(self, deltaTime)
+    if self.towerEnding then
+        self:_updateVirtualJoystickMovement(false)
+        return
+    end
     if not self.towerOpening and self._windows:canOpenMenu() and self._playerHUD:updateMarkers() then
         self:blockMapInput(1)
     end
@@ -231,8 +235,8 @@ function Scene.ConsumeMapClickMoveInput()
 end
 
 function Scene:_isMapClickMoveBlocked()
-    return self.towerOpening or self.towerMoveLock ~= nil or self:isTutorialBlocking() or self:isDialogueBlocking()
-        or self._windows:isBlocking() or self._mapInputBlockFrames > 0
+    return self.towerDefeat or self.towerOpening or self.towerMoveLock ~= nil or self:isTutorialBlocking()
+        or self:isDialogueBlocking() or self._windows:isBlocking() or self._mapInputBlockFrames > 0
 end
 
 function Scene:_updateVirtualJoystickMovement(mapInputEnabled)
@@ -267,6 +271,11 @@ function Scene:requestGameOver(player, delay)
             or request.player:isDestroyed() or request.player:getMap() ~= request.gameMap then
             return
         end
+        -- Combat and terrain damage can bypass the tower ending event.
+        if self.towerEnding then
+            return
+        end
+        require("Source.Tower.History").RecordFailure()
         local SceneGameOver = require("Source.Scenes.SceneGameOver")
 
         self._gameplayRequestsActive = false

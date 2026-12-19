@@ -28,6 +28,9 @@
 ---@field MAX_NAME_GRAPHEMES                 integer
 local Player = {}
 
+---@param count integer
+function Player:recordSteps(count) end
+
 ---@return boolean
 function Player:getLoading() end
 

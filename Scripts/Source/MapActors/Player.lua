@@ -124,7 +124,13 @@ function Player:applyInitialEquipment()
 end
 
 function Player:_onArrivedAtMapCell()
+    self:recordSteps(1)
     self._movementSpecialPath[#self._movementSpecialPath + 1] = self:getMapCell()
+end
+
+function Player:recordSteps(count)
+    local inst = self:getMap():getScene():getGameInstance()
+    inst:setVariable("TowerSteps", (inst:getVariable("TowerSteps") or 0) + count)
 end
 
 function Player:MapMove(offset)

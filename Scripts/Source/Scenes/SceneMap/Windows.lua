@@ -162,8 +162,8 @@ function Windows:init(scene)
     self._windowPlayerName = LazyWindow.new(function ()
         local WindowPlayerName = require("Source.Windows.WindowPlayerName")
 
-        local window = WindowPlayerName.new(self._scene:getPlayer(), function ()
-            self:onPlayerNameClose()
+        local window = WindowPlayerName.new(self._scene:getPlayer(), function (result)
+            self:onPlayerNameClose(result)
         end)
         for _, control in ipairs(window:getFocusControls()) do
             groups[Windows._FOCUS_GROUP_NAME.PLAYER_NAME]:addItem(control)
@@ -359,7 +359,8 @@ function Windows:init(scene)
 end
 
 function Windows:canOpenMenu()
-    return not self._scene.towerOpening and not self._scene.towerMoveLock and not self._scene:isTutorialBlocking()
+    return not self._scene.towerDefeat and not self._scene.towerOpening and not self._scene.towerMoveLock
+        and not self._scene:isTutorialBlocking()
         and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil and self._quickSave == nil
         and not self:isBlocking() and not self._scene:isDialogueBlocking()
 end
@@ -657,7 +658,7 @@ function Windows:onShopRecordConfirm(mapPath, tag)
     end)
 end
 
-function Windows:openPlayerName()
+function Windows:openPlayerName(forScore)
     if self._playerNameSession ~= nil and self._playerNameSession.operation:getStatus() == Engine.AsyncOperation.PENDING then
         return self._playerNameSession.operation
     end
@@ -666,7 +667,7 @@ function Windows:openPlayerName()
     local window = self._windowPlayerName:get()
     if not window:getVisible() then
         player:setMoveEnabled(false)
-        window:open()
+        window:open(forScore)
         self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     end
     return self._playerNameSession.operation
@@ -718,12 +719,12 @@ function Windows:onAttrShopClose()
     end
 end
 
-function Windows:onPlayerNameClose()
+function Windows:onPlayerNameClose(result)
     local released = { session = self._playerNameSession }
     self._playerNameSession = nil
     if released.session ~= nil then
         restoreMovement(self, released.session, MAP_INPUT_BLOCK_FRAMES)
-        released.session.operation:complete(true)
+        released.session.operation:complete(result)
     end
 end
 

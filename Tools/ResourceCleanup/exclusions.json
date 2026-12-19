@@ -1,5 +1,5 @@
 {
-  "sha256": "cc6ca048de884ceb6fbd91292e615ea55ab808ec1b181d44b47ea25bcc172c69",
+  "sha256": "f66a50086f6306f99d56f017c7da0afce7e242ac11ec2483c04faa1383cc665a",
   "exclude": [
     "Assets/Animations/Explosion_01.png",
     "Assets/Animations/Explosion_02.png",
@@ -141,6 +141,7 @@
     "Assets/Particles/Smoke.png",
     "Assets/Shaders/GrayScale.frag",
     "Assets/Shaders/Vague.frag",
+    "Assets/Sounds/Tower/124-Thunder02_100_100.wav",
     "Assets/Sounds/chuckle.wav",
     "Assets/Sounds/item1.ogg",
     "Assets/Sounds/mting-27.wav",

@@ -133,8 +133,9 @@ function Windows:onShopRecordsClose() end
 ---@param tag     string
 function Windows:onShopRecordConfirm(mapPath, tag) end
 
+---@param forScore? boolean
 ---@return Engine.AsyncOperation
-function Windows:openPlayerName() end
+function Windows:openPlayerName(forScore) end
 
 ---@param buyItemIDs string[]
 ---@param canSell    boolean
@@ -159,7 +160,8 @@ function Windows:onShopClose() end
 function Windows:onAttrShopClose() end
 
 ---@private
-function Windows:onPlayerNameClose() end
+---@param result string|boolean
+function Windows:onPlayerNameClose(result) end
 
 ---@private
 function Windows:onItemClose() end

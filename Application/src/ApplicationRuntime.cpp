@@ -23,6 +23,7 @@ extern "C" {
 extern "C" {
 int luaopen_cjson(lua_State* state);
 int luaopen_cjson_safe(lua_State* state);
+int luaopen_ScoreUpload(lua_State* state);
 }
 
 namespace {
@@ -72,6 +73,8 @@ int initializeNativeModule(lua_State* state, const char* name,
 
 void initializeRuntime(lua_State* state) {
     const int stackBase = lua_gettop(state);
+    initializeNativeModule(state, "ScoreUpload", luaopen_ScoreUpload);
+    lua_pop(state, 1);
     const int cjsonIndex =
         initializeNativeModule(state, "cjson", luaopen_cjson);
     static_cast<void>(

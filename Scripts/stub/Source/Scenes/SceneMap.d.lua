@@ -7,6 +7,7 @@
 ---@field towerOpening         boolean
 ---@field towerCountdown       number?
 ---@field towerDefeat          boolean?
+---@field towerEnding          Source.Tower.Settlement.State?
 ---@field towerMoveLock        { enabled:boolean, forbidden:boolean, releasing:boolean }?
 ---@field towerTransfer        table?
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap

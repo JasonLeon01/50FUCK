@@ -58,6 +58,7 @@ function MapClickAutoPathRuntime.TriggerInstantWalkStates(player, walkCount)
     if walkCount <= 0 then
         return
     end
+    player:recordSteps(walkCount)
     for _ = 1, walkCount do
         player
             :getAbilitySystemComponent()

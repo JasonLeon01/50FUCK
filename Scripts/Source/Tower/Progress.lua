@@ -2,6 +2,7 @@ local History = require("Source.Tower.History")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local Motion = require("Source.Tower.Motion")
+local Settlement = require("Source.Tower.Settlement")
 
 local Input = Engine.Input
 local Progress = {}
@@ -37,6 +38,15 @@ local function enteredOne()
 end
 
 function Progress.Update(scene, delta)
+    if scene.towerEnding then
+        if Settlement.Update(scene, scene.towerEnding) then
+            local Title = require("Source.Scenes.SceneTitle")
+            GlobalCore.ScreenEffects.clearScreenTone(0)
+            GlobalCore.SceneManager.setScene(Title.new())
+        end
+        return
+    end
+    scene.inst:setVariable("TowerPlaySeconds", (scene.inst:getVariable("TowerPlaySeconds") or 0) + delta)
     scene.towerElapsed = scene.towerElapsed + delta
     require("Source.Tower.EventGraphic").UpdateFlash(scene.player, delta)
     if scene.player.route then
@@ -62,23 +72,18 @@ function Progress.Update(scene, delta)
             scene.towerDefeat = true
         end
     end
-    if scene.towerDefeat and not scene.towerEnding then
+    if scene.towerDefeat then
         local p = scene.player.attributes
-        History.RecordFailure()
+        local victory = Settlement.IsVictory(scene)
+        if not victory then
+            History.RecordFailure()
+        end
         scene:playBgm("/Game/Assets/Musics/关羽之歌.ogg", Engine.MusicFilter.new({ volume = 80, pitch = 1.0 }))
         scene.inst:setVariable("Score", math.max(0, p.HP * 10 + p.EXP * 5 + p.GOLD * 5 + p.ATK + p.DEF))
         scene.player:setForbiddenMoving(true)
+        scene._playerHUD:setVisible(false)
         GlobalCore.ScreenEffects.changeScreenTone(-51, -51, -51, 255, 1.0)
-        scene.towerEnding = scene:addTimer(1.5, function ()
-            local ending = scene.inst:getVariable("V19") == 3 and "{TOWER_VICTORY}" or "{TOWER_DEFEAT}"
-            scene.towerEnding = scene:showMessage("", ending)
-        end)
-    end
-    if scene.towerEnding and scene.towerEnding:getStatus() ~= Engine.AsyncOperation.PENDING then
-        local Title = require("Source.Scenes.SceneTitle")
-
-        GlobalCore.ScreenEffects.clearScreenTone(0)
-        GlobalCore.SceneManager.setScene(Title.new())
+        scene.towerEnding = Settlement.Begin(scene, victory)
         return
     end
     if scene.towerTransfer then
