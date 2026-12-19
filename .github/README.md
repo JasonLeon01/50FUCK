@@ -2,6 +2,21 @@
 
 向任意分支推送未带发布标签的提交后，打开 **Actions → Package 50FUCK (All) → 对应提交 → Artifacts**，即可下载 Windows x64、macOS Apple Silicon、WebGL 三个游戏包、Windows Standalone 可编辑工程包和服务端部署包。五个产物保留 7 天。WebGL 构建关闭虚拟摇杆。
 
+## 玩家包资源清理
+
+Windows、macOS 和 WebGL 工作流在打包前核对 [官方资源清理扫描结果](../Tools/ResourceCleanup/exclusions.json)，通过 `LUDORK_PACK_EXCLUDED_FILES` 让 Ludork 在打包副本中剔除文件，再编译 Lua、加密数据或归档。源码、可编辑 Standalone 工程和服务端包不执行这一步。CI 的 BuildTools 不包含编辑器扫描器，因此使用仓库中已复核的清单。输入或清单变化后，CI 会警告并保留所有资源，直到重新扫描。
+
+在 Ludork 的「插件 → 资源清理」中维护[追加保留路径](../EditorCache/ResourceCleanupKeep.list)。运行时按编号加载的动画、拼接的装备图标、路线音效和动态生成的塔内事件都需要保护。只保存保留清单，无需移到回收站。
+
+修改游戏资源或代码后，先执行项目 Export。使用与工程匹配、已完成 Debug 构建的 Ludork 源码目录和 .NET 9 SDK，在本项目根目录重新扫描并检查差异。
+
+```sh
+python3 Tools/ResourceCleanup/cleanup.py --refresh /path/to/Ludork
+git diff -- Tools/ResourceCleanup/exclusions.json
+```
+
+若编辑器在其他位置，追加 `--editor /path/to/Ludork.dll`。检查新增排除项，补齐动态引用后重扫，将保留清单和扫描结果随游戏改动一起提交。直接使用命令行打包时，在同一终端先执行 `export LUDORK_PACK_EXCLUDED_FILES="$(python3 Tools/ResourceCleanup/cleanup.py)"`。编辑器内的打包按钮不会读取此环境变量。
+
 ## 联网配置与服务端包
 
 开发时安装 Node.js 24 或更高版本和 npm。Ludork 的 Play 通过 `IncludeServer` 和 `RunLocalServer` 自动启动本地服务。也可在 `Server` 目录运行 `node tools/project.mjs local 50FUCK`，保持标准输入打开，等待 `LUDORK_SERVER_READY`。调试客户端连接 `http://127.0.0.1:6666`，管理页面位于 [本机 3333 端口](http://127.0.0.1:3333/)，本地登录时两个字段留空。

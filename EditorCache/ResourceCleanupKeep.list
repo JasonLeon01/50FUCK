@@ -1,0 +1,15 @@
+Assets/Characters/Tower
+Assets/Icons/Tower
+Assets/Musics/LICENSE.md
+Assets/Sounds/002-System02.wav
+Assets/Sounds/003-System03.wav
+Assets/Sounds/004-System04.wav
+Assets/Sounds/盐铁桶子32F.wav
+Assets/Sounds/盐铁桶子冷笑.wav
+Assets/Sounds/盐铁桶子绷不住笑了.wav
+Data/Animations
+Data/Blueprints/Actors/BP_PlayerMessage.json
+Data/Blueprints/Tower
+Data/Materials/TowerTargetFlash.json
+Data/Particles
+Data/TextConfigs/Enemy/DamageReadout.json

@@ -10,7 +10,8 @@
 /Intermediate/
 /Cache/
 /Binaries/
-/EditorCache/
+/EditorCache/*
+!/EditorCache/ResourceCleanupKeep.list
 /Scripts/Internal/UI/
 /Scripts/stub/Internal/UI/
 /Scripts/stub/Internal/UIWindows/
