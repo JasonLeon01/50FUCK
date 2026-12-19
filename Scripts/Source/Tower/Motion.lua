@@ -244,7 +244,7 @@ function Motion.Update(actor, delta, contact)
         actor:setCollisionEnabled(not route.through)
     elseif name == "opacity" then
         local graphic = actor.pageGraphic or actor
-        graphic:setMaterialParameter("opacity", cmd[2] / 255)
+        graphic.surfaceProperties.opacity = cmd[2] / 255
     else
         local r = actor.page and actor.page.rect or { 0, 0, 32, 32 }
         local graphic = actor.pageGraphic or actor

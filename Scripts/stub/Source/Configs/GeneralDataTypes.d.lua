@@ -24,7 +24,8 @@ local ClassAttributeSet = {}
 ---@field GOLD            integer
 ---@field drops           table<string, sf.Vector2i>
 ---@field special         table<Enums.GeneralData.Special, any>
----@field ANIMATION_KEY   Enums.Animation
+---@field animationKey    Enums.Animation
+---@field particleKey     Enums.Particle
 ---@type Source.Configs.GeneralDataTypes.EnemyAttributeSet & Class.ClassType<Source.Configs.GeneralDataTypes.EnemyAttributeSet>
 local EnemyAttributeSet = {}
 
@@ -67,7 +68,8 @@ local ItemAttributeSet = {}
 ---@field EXP             integer
 ---@field GOLD            integer
 ---@field LEVEL           integer
----@field ANIMATION_KEY   Enums.Animation
+---@field animationKey    Enums.Animation
+---@field particleKey     Enums.Particle
 ---@type Source.Configs.GeneralDataTypes.PlayerAttributeSet & Class.ClassType<Source.Configs.GeneralDataTypes.PlayerAttributeSet>
 local PlayerAttributeSet = {}
 

@@ -1,8 +1,7 @@
 {
   "parent": "Source.MapActors.Player",
   "attrs": {
-    "material": "Data/Materials/Global/Standard.json",
-    "materialParameters": {
+    "surfaceProperties": {
       "lightBlock": 0.4
     },
     "speed": 343,
@@ -60,9 +59,8 @@
       "",
       "local BP_Bravor = {",
       "    ID = \"Bravor\",",
-      "    material = \"Data/Materials/Global/Standard.json\",",
-      "    materialParameters = {lightBlock = 0.4},",
       "    speed = 343,",
+      "    surfaceProperties = {hue = 0, lightBlock = 0.4, lightingWeight = 1, opacity = 1},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Characters/Tower/011-Braver01.png\",",
       "}",

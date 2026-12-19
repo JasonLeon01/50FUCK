@@ -1,10 +1,11 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local AbilitySystemChangeKind = require("Enums.AbilitySystemChangeKind")
-local Data = require("Global.Data")
 local MotaEventKey = require("Enums.MotaEventKey")
+local Data = require("Global.Data")
 
 local AbilitySystemComponent = GlobalCore.AbilitySystemComponent
+local Animation = GlobalCore.Animation
 local AttributeSet = GlobalCore.AttributeSet
 
 local Battler = {}
@@ -71,17 +72,50 @@ function Battler:addAttr(name, delta)
     self:setAttr(name, self:getAttr(name, true) + delta)
 end
 
-function Battler:playAttackAnimationAt(scene, targetPosition)
-    if not bool(self.attributes.ANIMATION_KEY) then
-        return nil
+---@param tags      Engine.AnimationTimeTag[]
+---@param earliest? number
+---@return number | nil
+local function earliestDamageTime(tags, earliest)
+    for _, tag in ipairs(tags) do
+        if tag.tag == "dmg" and tag.time >= 0 and (earliest == nil or tag.time < earliest) then
+            earliest = tag.time
+        end
     end
-    local animationData = Data.GetAnimation(self.attributes.ANIMATION_KEY)
-    local Animation = GlobalCore.Animation
-    local animation = Animation.new(animationData, true)
+    return earliest
+end
+
+function Battler:playAttackAnimationAt(scene, targetPosition)
     local halfCell = Engine.GetCellSize() * 0.5
-    animation:setPosition(sf.Vector2f.new(targetPosition.x + halfCell, targetPosition.y + halfCell))
-    scene:addAnim(animation)
-    return animation
+    local centreOffset = sf.Vector2f.new(halfCell, halfCell)
+    local centre = targetPosition + centreOffset
+    local duration = 0.0
+    ---@type number | nil
+    local damageTime
+    ---@type GlobalCore.Animation | nil
+    local animation = nil
+    if bool(self.attributes.animationKey) then
+        animation = Animation.new(Data.GetAnimation(self.attributes.animationKey), true)
+        animation:setPosition(centre)
+        scene:addAnim(animation)
+        duration = animation:getVisualDuration()
+        damageTime = earliestDamageTime(animation:getAllTimeTags())
+    end
+    if bool(self.attributes.particleKey) then
+        local sourcePosition
+        if Class.isInstance(self, Engine.Actor) then
+            ---@cast self Engine.Actor
+            sourcePosition = self:getPosition() + centreOffset
+        end
+        local emissionDuration, tags = scene
+            :getGameMap()
+            :playParticleOnce(self.attributes.particleKey, centre, nil, sourcePosition)
+        duration = math.max(duration, emissionDuration)
+        damageTime = earliestDamageTime(tags, damageTime)
+    end
+    if damageTime == nil or damageTime > duration then
+        damageTime = 0
+    end
+    return animation, duration, damageTime
 end
 
 return class(Battler)

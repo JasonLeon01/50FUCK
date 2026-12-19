@@ -3,9 +3,26 @@
   "name": "Sparks",
   "simulationRate": 60,
   "seed": 137,
+  "timeTags": [
+    {
+      "tag": "dmg",
+      "time": 0.06666666666666667
+    }
+  ],
+  "soundTracks": [
+    {
+      "name": "HitSound",
+      "events": [
+        { "time": 0, "asset": "/Game/Assets/Sounds/SparksHit.wav" }
+      ]
+    }
+  ],
   "tracks": [
     {
       "name": "Burst",
+      "colourParameter": "HitTint",
+      "emissionParameter": "Intensity",
+      "sizeParameter": "Size",
       "enabled": true,
       "mode": "emission",
       "delay": 0,
@@ -75,7 +92,7 @@
       ],
       "radialAcceleration": 0,
       "tangentialAcceleration": 0,
-      "damping": 1.5,
+      "damping": 6.5,
       "texture": "/Game/Assets/Particles/Spark.png",
       "textureRect": [
         450,
@@ -92,16 +109,43 @@
       "space": "local",
       "scaleMode": "hierarchy",
       "blend": "add",
+      "alignment": "velocityY",
+      "stretchFactor": 0.08,
+      "maxStretch": 12,
       "offset": [
         0,
         0
       ],
       "rotationOffset": 0,
       "scale": [
-        1,
-        1
+        0.6,
+        0.6
       ],
+      "colourMode": "randomGradient",
       "curves": {
+        "drag": {
+          "keys": [
+            { "time": 0, "value": 0 },
+            { "time": 0.35, "value": 0.15 },
+            { "time": 1, "value": 2 }
+          ]
+        },
+        "gradientMin": {
+          "type": "vector4Curve",
+          "keys": [
+            { "time": 0, "value": [1, 0.95, 0.65, 1] },
+            { "time": 0.5, "value": [1, 0.48, 0.16, 0.85] },
+            { "time": 1, "value": [0.78, 0.12, 0.02, 0] }
+          ]
+        },
+        "gradientMax": {
+          "type": "vector4Curve",
+          "keys": [
+            { "time": 0, "value": [1, 1, 1, 1] },
+            { "time": 0.5, "value": [1, 0.95, 0.75, 0.95] },
+            { "time": 1, "value": [1, 0.4, 0.08, 0] }
+          ]
+        },
         "alpha": {
           "type": "curve",
           "defaultValue": 1,
@@ -173,6 +217,84 @@
               "arriveTangent": 0,
               "leaveTangent": 0
             }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Embers",
+      "mode": "emission",
+      "space": "world",
+      "duration": 0.2,
+      "loop": false,
+      "rate": 0,
+      "subEmitter": { "sourceTrack": "Burst", "event": "death", "count": 1 },
+      "colourParameter": "HitTint",
+      "sizeParameter": "Size",
+      "texture": "/Game/Assets/Particles/Glow.png",
+      "blend": "add",
+      "direction": -90,
+      "spread": 50,
+      "speed": [6, 16],
+      "lifetime": [0.16, 0.32],
+      "sizeMin": [4, 4],
+      "sizeMax": [8, 8],
+      "colourMin": [255, 65, 8, 75],
+      "colourMax": [255, 152, 35, 130],
+      "curves": {
+        "alpha": {
+          "keys": [
+            { "time": 0, "value": 1 },
+            { "time": 1, "value": 0 }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shockwave",
+      "mode": "emission",
+      "duration": 0.2,
+      "loop": false,
+      "capacity": 1,
+      "rate": 0,
+      "bursts": [{ "time": 0, "count": 1 }],
+      "emissionParameter": "Intensity",
+      "sizeParameter": "Size",
+      "lifetime": [0.2, 0.2],
+      "speed": [0, 0],
+      "rotation": [0, 0],
+      "sizeMin": [96, 96],
+      "sizeMax": [96, 96],
+      "distortion": {
+        "enabled": true,
+        "type": "radial",
+        "strength": 6,
+        "distortionOnly": true,
+        "strengthParameter": "DistortionStrength"
+      },
+      "curves": {
+        "sizeX": {
+          "keys": [
+            { "time": 0, "value": 0.2 },
+            { "time": 0.25, "value": 1.1 },
+            { "time": 0.55, "value": 1.65 },
+            { "time": 1, "value": 2 }
+          ]
+        },
+        "sizeY": {
+          "keys": [
+            { "time": 0, "value": 0.2 },
+            { "time": 0.25, "value": 1.1 },
+            { "time": 0.55, "value": 1.65 },
+            { "time": 1, "value": 2 }
+          ]
+        },
+        "distortion": {
+          "keys": [
+            { "time": 0, "value": 0 },
+            { "time": 0.3, "value": 1 },
+            { "time": 0.65, "value": 0.8 },
+            { "time": 1, "value": 0 }
           ]
         }
       }

@@ -66,9 +66,9 @@ function FloorMapPreview:_addRecord(classPath, tag, layer, position, changes, de
         end
         appearance = copy(appearance)
         appearance.texturePath = page.texture
-        appearance.materialParameters = copy(appearance.materialParameters)
-        appearance.materialParameters.hue = page.hue or 0
-        appearance.materialParameters.opacity = page.opacity / 255
+        appearance.surfaceProperties = appearance.surfaceProperties:copy()
+        appearance.surfaceProperties.hue = page.hue or 0
+        appearance.surfaceProperties.opacity = page.opacity / 255
         if page.rect[3] > 32 or page.rect[4] > 32 then
             appearance.translation, appearance.origin = EventGraphic.Anchor(page.rect)
         else
@@ -104,6 +104,7 @@ function FloorMapPreview:_append(appearance, tag, layer, position, parentIndex, 
         scale = appearance.scale,
         origin = appearance.origin,
         visible = appearance.visible,
+        surfaceProperties = appearance.surfaceProperties,
         material = appearance.material,
         materialParameters = appearance.materialParameters,
         parentIndex = parentIndex

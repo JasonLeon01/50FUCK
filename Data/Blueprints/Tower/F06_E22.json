@@ -14,7 +14,7 @@
         32
       ]
     ],
-    "materialParameters": {
+    "surfaceProperties": {
       "hue": 30,
       "opacity": 1.0
     },
@@ -172,8 +172,8 @@
       "local F06_E22 = {",
       "    collisionEnabled = false,",
       "    defaultRect = {{32, 32, 32, 32}},",
-      "    materialParameters = {hue = 30, opacity = 1.0},",
       "    profile = \"F06_E22\",",
+      "    surfaceProperties = {hue = 30, lightBlock = 0, lightingWeight = 1, opacity = 1.0},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Characters/Tower/103-item03.png\",",
       "    tickable = true,",

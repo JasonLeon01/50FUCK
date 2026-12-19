@@ -651,6 +651,29 @@ local _METADATA = {
     },
     GameMapBase = {
         attrs = {},
+        playParticleOnce = {
+            type = "function",
+            parameters = {
+                "self",
+                "particleKey",
+                "worldPosition",
+                "parameters",
+                "sourcePosition",
+                self = { "GlobalCore", "GameMapBase" },
+                particleKey = { enum = "Enums.Particle", valueType = "string" },
+                worldPosition = "sf.Vector2f",
+                parameters = { dict = { union = { "float", "sf.Color", "sf.Vector2f" } } },
+                sourcePosition = "sf.Vector2f",
+            },
+            default = { [1] = "self" },
+            defaultUnset = { "parameters", "sourcePosition" },
+            ["return"] = {
+                "duration",
+                "timeTags",
+                duration = "float",
+                timeTags = { list = { "Engine", "AnimationTimeTag" } },
+            },
+        },
         generateDataFromMap = {
             type = "function",
             parameters = {

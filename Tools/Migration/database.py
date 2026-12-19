@@ -177,46 +177,68 @@ write(
         type="autoTile",
     ),
 )
-flash = read("Data/Materials/Global/Standard.json")
-flash["parameters"].append(
-    dict(id="flashAmount", type="float", default=0.0, min=0.0, max=1.0, group="Surface")
-)
-flash["parameters"].append(
-    dict(id="flashTint", type="vec3", default=[1, 1, 1], group="Surface")
-)
-nodes = flash["graph"]["nodes"]
-surface = next(node for node in nodes if node["type"] == "Surface")
-base = surface["inputs"]["BaseColor"]
-nodes.extend(
-    [
-        dict(
-            id="flashTint",
-            type="Parameter",
-            inputs={},
-            properties=dict(id="flashTint"),
-        ),
-        dict(
-            id="flashAmount",
-            type="Parameter",
-            inputs={},
-            properties=dict(id="flashAmount"),
-        ),
-        dict(
-            id="flashMix",
-            type="Lerp",
-            inputs=dict(
-                A=base,
-                B=dict(node="flashTint", port="Value"),
-                T=dict(node="flashAmount", port="Value"),
+write(
+    "Data/Materials/TowerTargetFlash.json",
+    dict(
+        version=1,
+        type="material",
+        parameters=[
+            dict(
+                id="flashAmount", type="float", default=0.0, min=0.0, max=1.0,
+                group="Surface",
             ),
-            properties={},
+            dict(id="flashTint", type="vec3", default=[1, 1, 1], group="Surface"),
+        ],
+        graph=dict(
+            nodes=[
+                dict(id="SurfaceInput", type="SurfaceInput", inputs={}, properties={}),
+                dict(
+                    id="flashTint",
+                    type="Parameter",
+                    inputs={},
+                    properties=dict(id="flashTint"),
+                ),
+                dict(
+                    id="flashAmount",
+                    type="Parameter",
+                    inputs={},
+                    properties=dict(id="flashAmount"),
+                ),
+                dict(
+                    id="flashMix",
+                    type="Lerp",
+                    inputs=dict(
+                        A=dict(node="SurfaceInput", port="BaseColor"),
+                        B=dict(node="flashTint", port="Value"),
+                        T=dict(node="flashAmount", port="Value"),
+                    ),
+                    properties={},
+                ),
+                dict(
+                    id="Surface",
+                    type="Surface",
+                    inputs=dict(BaseColor=dict(node="flashMix", port="Value")),
+                    properties={},
+                ),
+            ],
+            output="Surface",
         ),
-    ]
+        rendering=dict(maxVertexOffset=[0.0, 0.0]),
+        editor=dict(
+            positions=dict(
+                SurfaceInput=[0, 0],
+                flashTint=[0, 180],
+                flashAmount=[0, 360],
+                flashMix=[260, 0],
+                Surface=[520, 0],
+            )
+        ),
+    ),
 )
-surface["inputs"]["BaseColor"] = dict(node="flashMix", port="Value")
-write("Data/Materials/TowerTargetFlash.json", flash)
 player = read("Data/General/Player.json")
-player["members"]["Bravor"].update(HP=1000, ATK=100, DEF=100, MAXHP=1000)
+player["members"]["Bravor"].update(
+    HP=1000, ATK=100, DEF=100, MAXHP=1000, animationKey="attack", particleKey=""
+)
 write("Data/General/Player.json", player)
 bp = read("Data/Blueprints/Players/BP_Bravor.json")
 bp["attrs"]["texturePath"] = asset(
@@ -301,7 +323,8 @@ for i, key in ENEMIES.items():
             for k in specials
         },
         drops={},
-        ANIMATION_KEY="attack",
+        animationKey="attack",
+        particleKey="",
     )
 write("Data/General/Enemy.json", db)
 db = read("Data/General/Item.json")

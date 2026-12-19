@@ -14,7 +14,7 @@
         32
       ]
     ],
-    "materialParameters": {
+    "surfaceProperties": {
       "hue": 10,
       "opacity": 1.0
     },
@@ -52,8 +52,8 @@
       "local F14_E50 = {",
       "    collisionEnabled = true,",
       "    defaultRect = {{32, 0, 32, 32}},",
-      "    materialParameters = {hue = 10, opacity = 1.0},",
       "    profile = \"F14_E50\",",
+      "    surfaceProperties = {hue = 10, lightBlock = 0, lightingWeight = 1, opacity = 1.0},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Characters/Tower/203-other03.png\",",
       "    tickable = true,",

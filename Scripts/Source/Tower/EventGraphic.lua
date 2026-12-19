@@ -37,8 +37,8 @@ function EventGraphic.Apply(actor, file, rect, hue, opacity)
     actor.pageGraphic = graphic ~= actor and graphic or nil
     graphic:setTexture(GlobalCore.TextureManager.load(file ~= "" and file or spacer), false)
     graphic:setTextureRect(sf.IntRect.new(rect[1], rect[2], rect[3], rect[4]))
-    graphic:setMaterialParameter("hue", hue or 0)
-    graphic:setMaterialParameter("opacity", opacity / 255)
+    graphic.surfaceProperties.hue = hue or 0
+    graphic.surfaceProperties.opacity = opacity / 255
 end
 
 function EventGraphic.StartFlashes(actor, tags)
@@ -58,12 +58,7 @@ function EventGraphic.StartFlashes(actor, tags)
         local graphic = actor.pageGraphic or actor
         local material = "Data/Materials/TowerTargetFlash.json"
         if not pulses[1].hide and graphic:getMaterial() ~= material then
-            local settings = {}
-            for _, key in ipairs({"hue","opacity","lightBlock","lightingWeight","reflectionStrength"}) do
-                settings[key] = graphic:getMaterialParameter(key)
-            end
             graphic:setMaterial(material)
-            for key, value in pairs(settings) do graphic:setMaterialParameter(key, value) end
         end
         actor.targetFlashes = { time = 0, pulses = pulses }
     end
@@ -89,7 +84,7 @@ function EventGraphic.UpdateFlash(actor, delta)
         end
     end
     if flash.pulses[1].hide then
-        graphic:setMaterialParameter("opacity", hide and 0 or (actor.page and actor.page.opacity or 255) / 255)
+        graphic.surfaceProperties.opacity = hide and 0 or (actor.page and actor.page.opacity or 255) / 255
     else
         graphic:setMaterialParameter("flashAmount", amount)
     end

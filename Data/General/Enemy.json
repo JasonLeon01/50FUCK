@@ -52,12 +52,20 @@
       "comment": "Special member IDs mapped to integer parameters, boolean flags or the Reborn Blueprint class path.",
       "defaultValue": {}
     },
-    "ANIMATION_KEY": {
+    "animationKey": {
       "type": {
         "enum": "Enums.Animation",
         "valueType": "string"
       },
-      "comment": "The animation played when the enemy attacks.",
+      "comment": "The frame animation played at the target when the enemy attacks.",
+      "defaultValue": ""
+    },
+    "particleKey": {
+      "type": {
+        "enum": "Enums.Particle",
+        "valueType": "string"
+      },
+      "comment": "The particle effect played once at the target when the enemy attacks.",
       "defaultValue": ""
     }
   },
@@ -72,7 +80,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Slime": {
       "name": "{MON_003}",
@@ -84,7 +93,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Rock": {
       "name": "{ROCK}",
@@ -98,7 +108,8 @@
       "special": {
         "Hard": ""
       },
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Mage": {
       "name": "{MON_016}",
@@ -110,7 +121,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Bat": {
       "name": "{MON_008}",
@@ -122,7 +134,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Knight": {
       "name": "{KNIGHT}",
@@ -136,7 +149,8 @@
       "special": {
         "Compete": ""
       },
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Wizard": {
       "name": "{WIZARD}",
@@ -152,7 +166,8 @@
         "Domain": 2,
         "FixDmg": 100
       },
-      "ANIMATION_KEY": "waterspread"
+      "animationKey": "waterspread",
+      "particleKey": ""
     },
     "WhiteKing": {
       "name": "{WHITE_KING}",
@@ -167,7 +182,8 @@
         "Flank": "",
         "FixDmg": "{mHP}*0.3"
       },
-      "ANIMATION_KEY": "watershot"
+      "animationKey": "watershot",
+      "particleKey": ""
     },
     "BigWizard": {
       "name": "{BIG_WIZARD}",
@@ -182,7 +198,8 @@
         "Magic": "",
         "Blockade": ""
       },
-      "ANIMATION_KEY": "watershot"
+      "animationKey": "watershot",
+      "particleKey": ""
     },
     "GreatIron": {
       "name": "{GREATIRON}",
@@ -206,7 +223,8 @@
         "MultiHit": 8,
         "Hard": ""
       },
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "GhostSoldier": {
       "name": "{GHOST_SOLDIER}",
@@ -220,7 +238,8 @@
       "special": {
         "Reborn": "Data.Blueprints.Enemies.BP_Enemy_Skeleton_01"
       },
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "RedSlime": {
       "name": "{MON_004}",
@@ -232,7 +251,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SkeletonSoldier": {
       "name": "{MON_013}",
@@ -244,7 +264,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Captain": {
       "name": "{MON_014}",
@@ -256,7 +277,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Guard": {
       "name": "{MON_020}",
@@ -270,7 +292,8 @@
         "Hard": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SeniorGuard": {
       "name": "{MON_021}",
@@ -284,7 +307,8 @@
         "Hard": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "BigSlime": {
       "name": "{MON_005}",
@@ -296,7 +320,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "CounterSlime": {
       "name": "{MON_006}",
@@ -310,7 +335,8 @@
         "Retaliation": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "BigBat": {
       "name": "{MON_009}",
@@ -322,7 +348,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SilverBucket": {
       "name": "{MON_011}",
@@ -334,7 +361,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SeniorMage": {
       "name": "{MON_017}",
@@ -346,7 +374,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Orc": {
       "name": "{MON_018}",
@@ -358,7 +387,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "OrcWarrior": {
       "name": "{MON_019}",
@@ -370,7 +400,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "StoneEgg": {
       "name": "{MON_023}",
@@ -384,7 +415,8 @@
         "First": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Squid": {
       "name": "{MON_032}",
@@ -396,7 +428,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SquidArm": {
       "name": "{MON_041}",
@@ -408,7 +441,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SlimeKing": {
       "name": "{MON_007}",
@@ -422,7 +456,8 @@
         "Multiply": 2
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "TitaniumBucket": {
       "name": "{MON_035}",
@@ -437,7 +472,8 @@
         "ArmorBreak": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "FinalBucket": {
       "name": "{MON_038}",
@@ -449,7 +485,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "DomainBat": {
       "name": "{MON_010}",
@@ -463,7 +500,8 @@
         "Domain": 100
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SiliconWarrior": {
       "name": "{MON_015}",
@@ -475,7 +513,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "EliteGuard": {
       "name": "{MON_022}",
@@ -489,7 +528,8 @@
         "Hard": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Warrior": {
       "name": "{MON_024}",
@@ -501,7 +541,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "FourHitKnight": {
       "name": "{MON_025}",
@@ -515,7 +556,8 @@
         "MultiHit": 4
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "KnightCaptain": {
       "name": "{MON_026}",
@@ -527,7 +569,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "DarkKnight": {
       "name": "{MON_027}",
@@ -541,7 +584,8 @@
         "HalfDefense": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Swordsman": {
       "name": "{MON_028}",
@@ -555,7 +599,8 @@
         "Chaos": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "JuniorBucket": {
       "name": "{MON_029}",
@@ -569,7 +614,8 @@
         "Backstep": 200
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "EliteBucket": {
       "name": "{MON_030}",
@@ -583,7 +629,8 @@
         "Backstep": 400
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "BlockadeBucket": {
       "name": "{MON_031}",
@@ -597,7 +644,8 @@
         "Blockade": 400
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "Dragon": {
       "name": "{MON_033}",
@@ -612,7 +660,8 @@
         "Multiply": 6
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "MagicGuard": {
       "name": "{MON_034}",
@@ -627,7 +676,8 @@
         "Flank": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "GoldBucket": {
       "name": "{MON_036}",
@@ -639,7 +689,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "DemonKing": {
       "name": "{MON_037}",
@@ -651,7 +702,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "EarthCaptain": {
       "name": "{MON_052}",
@@ -663,7 +715,8 @@
       "EXP": 0,
       "special": {},
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "WallCaptain": {
       "name": "{MON_053}",
@@ -677,7 +730,8 @@
         "First": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "EggCaptain": {
       "name": "{MON_054}",
@@ -692,7 +746,8 @@
         "Domain": 50
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "ShieldCaptain": {
       "name": "{MON_055}",
@@ -706,7 +761,8 @@
         "Retaliation": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "HorseCaptain": {
       "name": "{MON_056}",
@@ -720,7 +776,8 @@
         "Progressive": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "BucketCaptain": {
       "name": "{MON_057}",
@@ -734,7 +791,8 @@
         "ArmorBreak": ""
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "MountedCaptain": {
       "name": "{MON_058}",
@@ -748,7 +806,8 @@
         "Multiply": 3
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "IronBat": {
       "name": "{MON_061}",
@@ -764,7 +823,8 @@
         "Multiply": 3
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     },
     "SurpriseGuard": {
       "name": "{MON_062}",
@@ -778,7 +838,8 @@
         "Multiply": 1
       },
       "drops": {},
-      "ANIMATION_KEY": "attack"
+      "animationKey": "attack",
+      "particleKey": ""
     }
   }
 }

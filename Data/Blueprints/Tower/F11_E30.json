@@ -16,7 +16,7 @@
         32
       ]
     ],
-    "materialParameters": {
+    "surfaceProperties": {
       "hue": 180,
       "opacity": 1.0
     },
@@ -75,8 +75,8 @@
       "    animatable = false,",
       "    collisionEnabled = true,",
       "    defaultRect = {{0, 64, 32, 32}},",
-      "    materialParameters = {hue = 180, opacity = 1.0},",
       "    profile = \"F11_E30\",",
+      "    surfaceProperties = {hue = 180, lightBlock = 0, lightingWeight = 1, opacity = 1.0},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Characters/Tower/031-Monster01.png\",",
       "    tickable = true,",

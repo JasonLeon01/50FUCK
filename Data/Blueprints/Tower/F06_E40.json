@@ -14,7 +14,7 @@
         32
       ]
     ],
-    "materialParameters": {
+    "surfaceProperties": {
       "hue": 210,
       "opacity": 1.0
     },
@@ -354,8 +354,8 @@
       "local F06_E40 = {",
       "    collisionEnabled = true,",
       "    defaultRect = {{0, 32, 32, 32}},",
-      "    materialParameters = {hue = 210, opacity = 1.0},",
       "    profile = \"F06_E40\",",
+      "    surfaceProperties = {hue = 210, lightBlock = 0, lightingWeight = 1, opacity = 1.0},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Characters/Tower/001-npc01.png\",",
       "    tickable = true,",

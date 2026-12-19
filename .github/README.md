@@ -6,7 +6,7 @@
 
 开发时安装 Node.js 24 或更高版本和 npm。Ludork 的 Play 通过 `IncludeServer` 和 `RunLocalServer` 自动启动本地服务。也可在 `Server` 目录运行 `node tools/project.mjs local 50FUCK`，保持标准输入打开，等待 `LUDORK_SERVER_READY`。调试客户端连接 `http://127.0.0.1:6666`，管理页面位于 [本机 3333 端口](http://127.0.0.1:3333/)，本地登录时两个字段留空。
 
-客户端与服务端共用的纯 Lua 文件放在 `Scripts/Common`。首次构建或启动时，官方工具会创建 `Server/lua/Common` 到该目录的相对软链接（Windows 使用目录联接）。服务端包会复制实际 Lua 文件。不要把密钥或服务端私有逻辑放入 Common。
+客户端与服务端共用的纯 Lua 文件放在 `Scripts/Common`。仓库跟踪相对软链接 `Server/lua/Common → ../../Scripts/Common`，构建时会校验链接和目标。Windows 检出时需启用 `core.symlinks=true` 并具备创建软链接的权限。服务端包会复制实际 Lua 文件。不要把密钥或服务端私有逻辑放入 Common。
 
 在仓库的 Actions Secrets 中配置以下值。任一构建缺少所需配置时都会失败。
 
@@ -44,7 +44,7 @@ CI 在临时目录解包并安装生产依赖。首次部署创建目标目录�
 
 工作流从 [Ludork](https://github.com/JasonLeon01/Ludork/actions/workflows/export-package.yml) 的同一次成功导出中获取 Windows BuildTools 和 Source 模板，校验 SHA-256 后只从源码模板提取 `Engine/ThirdParty`。找不到有效产物时，在 Ludork 的 `main` 上运行 **Export Package** 后重试。若默认令牌无法跨仓库下载，在本仓库配置 Actions secret `LUDORK_ACTIONS_TOKEN`，只需给它对 Ludork 仓库的 **Actions → Read-only** 权限。
 
-所有客户端构建先用 `ludork-pack content validate-blueprints` 检查蓝图编译结果，再用 `ludork-assets ui-assets generate` 生成 UI。可编辑工程包使用 `ludork-pack standalone-pack`。修改蓝图、公共函数、通用数据成员图或中文工作簿后，请用匹配版本的 Ludork 执行完整 Export，提交含 `compiledContent` 的 JSON 和更新的枚举、工作簿、`Scripts/Source/Locale/zh_CN.lua` 等已跟踪文件。
+所有客户端构建先用 `ludork-pack content validate-exports` 检查蓝图和材质编译结果，再用 `ludork-assets ui-assets generate` 生成 UI。可编辑工程包使用 `ludork-pack standalone-pack`。修改蓝图、公共函数、通用数据成员图、材质或中文工作簿后，请用匹配版本的 Ludork 执行完整 Export，提交 `Data/DefaultMaterial.json`、其他含 `compiledContent` 的 JSON 和更新的枚举、工作簿、`Scripts/Source/Locale/zh_CN.lua` 等已跟踪文件。
 
 ## 发布版本
 

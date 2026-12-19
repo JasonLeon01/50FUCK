@@ -260,7 +260,7 @@ function Actions:fight()
     local event = GlobalCore.GameplayEventData.new(player, player, Constants.COMBAT_BATTLE_EVENT, { commit = false })
     local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, event))
     local scene = sceneOf(self)
-    local attack = player:playAttackAnimationAt(scene, self:getPosition())
+    local _, duration = player:playAttackAnimationAt(scene, self:getPosition())
     scene:getGameMap():addDamageText(tostring(result.data.damage), player:getPosition(), player)
     if result.code ~= BattleResultCode.WIN then
         player:setAttr("HP", 0)
@@ -271,7 +271,9 @@ function Actions:fight()
     if player:hasItem("UnluckyCoin") then
         gold = gold // 2
     end
-    local duration = attack and attack:getVisualDuration() or 0.15
+    if duration <= 0 then
+        duration = 0.15
+    end
     return scene:addTimer(duration, function ()
         -- Save restoration must never see the payout while the enemy is still alive.
         MotaBattleAbility.CommitResult(result)

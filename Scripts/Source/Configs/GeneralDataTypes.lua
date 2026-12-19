@@ -43,7 +43,8 @@ EnemyAttributeSet.ATTRIBUTE_NAMES = {
     "GOLD",
     "drops",
     "special",
-    "ANIMATION_KEY",
+    "animationKey",
+    "particleKey",
 }
 EnemyAttributeSet.SCHEMA = {
     name = { type = "string", default = "NEW ENEMY" },
@@ -69,9 +70,16 @@ EnemyAttributeSet.SCHEMA = {
         },
         default = {},
     },
-    ANIMATION_KEY = {
+    animationKey = {
         type = {
             enum = "Enums.Animation",
+            valueType = "string",
+        },
+        default = "",
+    },
+    particleKey = {
+        type = {
+            enum = "Enums.Particle",
             valueType = "string",
         },
         default = "",
@@ -135,7 +143,8 @@ PlayerAttributeSet.ATTRIBUTE_NAMES = {
     "EXP",
     "GOLD",
     "LEVEL",
-    "ANIMATION_KEY",
+    "animationKey",
+    "particleKey",
 }
 PlayerAttributeSet.SCHEMA = {
     name = { type = "string", default = "" },
@@ -154,9 +163,16 @@ PlayerAttributeSet.SCHEMA = {
     EXP = { type = "int", default = 0 },
     GOLD = { type = "int", default = 0 },
     LEVEL = { type = "int", default = 1 },
-    ANIMATION_KEY = {
+    animationKey = {
         type = {
             enum = "Enums.Animation",
+            valueType = "string",
+        },
+        default = "",
+    },
+    particleKey = {
+        type = {
+            enum = "Enums.Particle",
             valueType = "string",
         },
         default = "",

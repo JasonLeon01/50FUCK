@@ -6,8 +6,7 @@
     "collisionEnabled": false,
     "tag": "",
     "stairDirection": "Up",
-    "material": "Data/Materials/Global/Standard.json",
-    "materialParameters": {
+    "surfaceProperties": {
       "lightBlock": 0.16
     },
     "texturePath": "/Game/Assets/Tilesets/Tower.png",
@@ -90,10 +89,9 @@
       "local F32_E02 = {",
       "    collisionEnabled = false,",
       "    defaultRect = {{32, 992, 32, 32}},",
-      "    material = \"Data/Materials/Global/Standard.json\",",
-      "    materialParameters = {lightBlock = 0.16},",
       "    profile = \"F32_E02\",",
       "    stairDirection = \"Up\",",
+      "    surfaceProperties = {hue = 0, lightBlock = 0.16, lightingWeight = 1, opacity = 1},",
       "    tag = \"\",",
       "    texturePath = \"/Game/Assets/Tilesets/Tower.png\",",
       "    tickable = true,",

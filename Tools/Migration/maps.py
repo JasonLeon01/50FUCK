@@ -180,8 +180,7 @@ def blueprint(n, e, map_tile):
         parent = "TrialStair"
         attrs.update(
             stairDirection="Up",
-            material="Data/Materials/Global/Standard.json",
-            materialParameters={"lightBlock": 0.16},
+            surfaceProperties={"lightBlock": 0.16},
         )
     if (n, e["id"]) == (45, 9):
         attrs["material"] = "Data/Materials/TowerTargetFlash.json"
@@ -231,7 +230,7 @@ def blueprint(n, e, map_tile):
                 defaultOrigin=[width // 2, height], defaultTranslation=[16, 32]
             )
         if "hue" in base:
-            attrs["materialParameters"] = dict(
+            attrs.setdefault("surfaceProperties", {}).update(
                 hue=base["hue"], opacity=base["opacity"] / 255
             )
     else:

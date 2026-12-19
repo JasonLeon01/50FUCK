@@ -121,7 +121,7 @@ def install(archives):
     toolchain = temp / "ludork/BuildTools/Toolchain"
     suffix = ".exe" if os.name == "nt" else ""
     subprocess.run(
-        [toolchain / f"ludork-pack{suffix}", "content", "validate-blueprints", project],
+        [toolchain / f"ludork-pack{suffix}", "content", "validate-exports", project],
         check=True,
     )
     subprocess.run(
