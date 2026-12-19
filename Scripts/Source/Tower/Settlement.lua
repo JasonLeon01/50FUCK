@@ -1,12 +1,12 @@
 local Engine = require("Engine")
 local Locale = require("Source.Locale.Core")
 local History = require("Source.Tower.History")
+local PlayStats = require("Source.Tower.PlayStats")
 local Upload = require("ScoreUpload")
 local json = require("cjson.safe")
 
 local Settlement = {}
 local LOC = Locale.ApplyStringLocaleFormat
-local towerName = "51_FUCK"
 local boards = { "TOWER_SCORE_HP", "TOWER_SCORE_FEWEST", "TOWER_SCORE_MOST" }
 
 function Settlement.IsVictory(scene)
@@ -20,7 +20,7 @@ local function snapshot(scene)
     return {
         scores = { p.HP, -failures, failures },
         fields = {
-            type = "score", name = towerName, platform = PLATFORM, hard = "", base64 = 0,
+            type = "score", name = PlayStats.name, platform = PLATFORM, hard = PlayStats.hard, base64 = 0,
             lv = p.LEVEL, atk = p.ATK, def = p.DEF, mdef = 0, money = p.GOLD, experience = p.EXP,
             steps = scene.inst:getVariable("TowerSteps") or 0,
             totalTime = math.floor(scene.inst:getVariable("TowerPlaySeconds") or 0),

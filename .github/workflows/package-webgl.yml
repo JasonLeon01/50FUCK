@@ -63,7 +63,7 @@ jobs:
           git clone --depth 1 --branch 7.0.0 https://github.com/emscripten-core/emsdk.git "$sdk"
           "$sdk/emsdk" install 7.0.0
           "$sdk/emsdk" activate 7.0.0
-      - name: Build and verify WebGL
+      - name: Build WebGL and prepare the H5 Mota entry point
         env:
           LUDORK_SERVER_ENABLED: '1'
           LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}

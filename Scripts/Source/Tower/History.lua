@@ -18,6 +18,13 @@ function History.RecordFailure()
     Engine.saveData(path, data)
 end
 
+-- Native builds have no access to the portal's browser login or localStorage.
+function History.AddPlayTime(milliseconds)
+    data.playTimeMs = (data.playTimeMs or 0) + milliseconds
+    -- Stats must not interrupt gameplay if local storage is temporarily unavailable.
+    pcall(Engine.saveData, path, data)
+end
+
 function History.Markers(floor)
     return marks["Floor" .. floor] or {}
 end

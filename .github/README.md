@@ -61,6 +61,18 @@ CI 在临时目录解包并安装生产依赖。首次部署创建目标目录�
 
 所有客户端构建先用 `ludork-pack content validate-exports` 检查蓝图和材质编译结果，再用 `ludork-assets ui-assets generate` 生成 UI。可编辑工程包使用 `ludork-pack standalone-pack`。修改蓝图、公共函数、通用数据成员图、材质或中文工作簿后，请用匹配版本的 Ludork 执行完整 Export，提交 `Data/DefaultMaterial.json`、其他含 `compiledContent` 的 JSON 和更新的枚举、工作簿、`Scripts/Source/Locale/zh_CN.lua` 等已跟踪文件。
 
+## 魔塔广场 WebGL 入口
+
+GitHub Actions 在 Ludork 打包后运行 [WebGL 入口处理脚本](../Tools/WebGL/prepare.py)。上传到魔塔广场时，将 `index.html`、`main.js` 和带哈希的资源放在压缩包根目录。玩家打开游戏后，页面通过相对路径加载小写的 `main.js`，在站内对应 [热度统计](https://h5mota.com/creator/api/) 使用的 `/games/51_FUCK/main.js`。
+
+入口从当前页面读取游戏脚本的文件名。更新版本时，页面中的 JS、WASM 和数据文件映射一起切换，缓存的入口仍能加载新版本。
+
+本地直接使用 Ludork 导出时，在压缩前用 Python 3.11 或更高版本对导出目录运行一次同样的处理。
+
+```sh
+python3 Tools/WebGL/prepare.py /path/to/50FUCK-version-webgl
+```
+
 ## 发布版本
 
 推送匹配 `v*` 的标签（例如 `v1.2.0`）时，CI 并行构建服务端与三个游戏包。服务端部署成功且三个游戏包均已构建后，CI 将 WebGL 同步到服务器的 `ff/`，同步成功后发布 GitHub Release。Release 附件为 Windows x64、macOS Apple Silicon 和 WebGL 三个 ZIP。手动运行 **Package 50FUCK (All)** 仅生成 Actions 产物。
@@ -69,4 +81,4 @@ CI 在临时目录解包并安装生产依赖。首次部署创建目标目录�
 
 macOS 的签名与公证沿用 XXMT1 的仓库 secrets，包括 `APPLE_TEAM_ID`、`MACOS_SIGNING_CERTIFICATE`、`MACOS_SIGNING_CERTIFICATE_PASSWORD`、`APP_STORE_CONNECT_PRIVATE_KEY`、`APP_STORE_CONNECT_KEY_ID`、`APP_STORE_CONNECT_ISSUER_ID`。证书与私钥使用相同的 Base64 格式。
 
-WebGL 发布使用 `webgl` 环境的 `WEBGL_SSH_TARGET`、`WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。`WEBGL_SSH_TARGET` 填 `user@host:ff/`。工作流先上传带哈希的资源，最后替换 `ff/index.html`。
+WebGL 发布使用 `webgl` 环境的 `WEBGL_SSH_TARGET`、`WEBGL_SSH_KEY` 和 `WEBGL_KNOWN_HOSTS`。`WEBGL_SSH_TARGET` 填 `user@host:ff/`。工作流先上传 `main.js` 和带哈希的资源，最后替换 `ff/index.html`。

@@ -16,6 +16,7 @@ local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Contro
 local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 local Progress = require("Source.Tower.Progress")
+local PlayStats = require("Source.Tower.PlayStats")
 local TowerEvents = require("Source.Tower.Events")
 local AnimationLayers = require("Source.Tower.AnimationLayers")
 
@@ -40,6 +41,17 @@ end
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 local Scene = {}
+
+function Scene:onEnter()
+    MapSceneBase.onEnter(self)
+    self._playClock = PlayStats.Begin(self.reportNewGame)
+    self.reportNewGame = false
+end
+
+function Scene:onQuit()
+    PlayStats.Update(self._playClock, true)
+    MapSceneBase.onQuit(self)
+end
 
 function Scene:_createMapServices()
     self._gameOverRequest = nil
@@ -125,6 +137,7 @@ end
 function Scene:_tickMap(deltaTime)
     self._dialogue:update()
     Progress.Update(self, deltaTime)
+    PlayStats.Update(self._playClock, self.towerEnding ~= nil or self._gameOverRequest ~= nil)
     if self.towerEnding then
         self:_updateVirtualJoystickMovement(false)
         return

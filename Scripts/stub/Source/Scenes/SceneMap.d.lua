@@ -1,6 +1,8 @@
 ---@meta Source.Scenes.SceneMap
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
+---@field reportNewGame        boolean?
+---@field private _playClock   Source.Tower.PlayClock?
 ---@field towerAscent          Source.MapActors.Teleporter.Teleporter?
 ---@field towerElapsed         number
 ---@field towerOwner           Engine.Actor?
@@ -22,6 +24,10 @@
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
+
+function Scene:onEnter() end
+
+function Scene:onQuit() end
 
 ---@return boolean
 function Scene:canLeaveMessage() end
