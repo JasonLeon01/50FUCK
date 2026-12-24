@@ -1,4 +1,5 @@
 local Engine = require("Engine")
+local MainConfig = require("Source.Configs.Main")
 local Net = require("Global.Net")
 local NetError = require("Common.Enums.NetError")
 local NetModule = require("Common.Enums.NetModule")
@@ -13,7 +14,8 @@ local connecting = false
 local waiting = {}
 
 local function credentialsPath()
-    return Engine.getUserDataPath() .. "/Guest" .. Engine.ResourceFileConstants.DATA_EXTENSION
+    return Engine.getUserDataPath(MainConfig.PLAYER_DATA_NAME) .. "/Guest"
+        .. Engine.ResourceFileConstants.DATA_EXTENSION
 end
 
 local function readCredentials()
@@ -52,7 +54,7 @@ local function registered(result)
     ---@cast credentials Source.Net.GuestCredentials
     local saved = pcall(Engine.SaveWriteRequest.write, credentialsPath(), {
         userId = credentials.userId,
-        token = credentials.token
+        token = credentials.token,
     })
     if not saved then
         finish(NetError.STORAGE_FAILURE)

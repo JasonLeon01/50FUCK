@@ -1,19 +1,18 @@
 ---@meta Source.Scenes.SceneMap
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
----@field reportNewGame        boolean?
----@field private _playClock   Source.Tower.PlayClock?
----@field towerAscent          Source.MapActors.Teleporter.Teleporter?
----@field towerElapsed         number
----@field towerOwner           Engine.Actor?
----@field towerOpening         boolean
----@field towerCountdown       number?
----@field towerDefeat          boolean?
----@field towerEnding          Source.Tower.Settlement.State?
----@field towerMoveLock        { enabled:boolean, forbidden:boolean, releasing:boolean }?
----@field towerTransfer        table?
+---@field towerAscent                               Source.MapActors.Teleporter.Teleporter?
+---@field towerElapsed                              number
+---@field towerOwner                                Engine.Actor?
+---@field towerOpening                              boolean
+---@field towerCountdown                            number?
+---@field towerDefeat                               boolean?
+---@field towerEnding                               Source.Tower.Settlement.State?
+---@field towerMoveLock                             { enabled: boolean, forbidden: boolean, releasing: boolean }?
+---@field towerTransfer                             table?
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
 ---@field private _gameOverRequest                  { player: Source.MapActors.Player.Player, gameMap: GameMap } | nil
+---@field private _gameClear                        { operation: Engine.AsyncOperation, task: AsyncioTask } | nil
 ---@field protected _maps                           Source.Mota.MapSession
 ---@field private _dialogue                         Source.Scenes.SceneMap.Dialogue
 ---@field protected _windows                        Source.Scenes.SceneMap.Windows
@@ -24,10 +23,6 @@
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
-
-function Scene:onEnter() end
-
-function Scene:onQuit() end
 
 ---@return boolean
 function Scene:canLeaveMessage() end
@@ -40,6 +35,18 @@ function Scene:getMapMessages() end
 
 ---@return Engine.AsyncOperation
 function Scene:openPlayerName() end
+
+---@return boolean
+function Scene:canSubmitScore() end
+
+---@private
+---@param resumePlay boolean Resume this run when a new dialogue takes over.
+function Scene:_interruptGameClear(resumePlay) end
+
+--- Run one settlement task for this map and share its result across concurrent callers.
+---@param settle fun(scene: Source.Scenes.SceneMap.SceneMap, windows: Source.Scenes.SceneMap.Windows, dialogue: Source.Scenes.SceneMap.Dialogue)
+---@return Engine.AsyncOperation
+function Scene:runGameClear(settle) end
 
 ---@brief Forward per-frame updates to the game map and handle menu open trigger.
 ---

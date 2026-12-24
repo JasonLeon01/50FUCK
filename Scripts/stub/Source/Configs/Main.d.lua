@@ -1,6 +1,7 @@
 ---@meta Source.Configs.Main
 
 ---@class Source.Configs.Main.Module
+---@field PLAYER_DATA_NAME   string
 ---@field SupportedLanguages string[]
 local MainConfig = {}
 

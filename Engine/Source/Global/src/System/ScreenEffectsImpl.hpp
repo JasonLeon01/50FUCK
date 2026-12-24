@@ -16,6 +16,7 @@ public:
     void flashScreen(std::optional<sf::Color> color, float duration);
     void stopFlash();
     bool isFlashing();
+    bool isFlashShader(const sf::Shader& shader) const;
     void changeScreenTone(float red, float green, float blue, float gray,
                           float duration);
     void clearScreenTone(float duration);

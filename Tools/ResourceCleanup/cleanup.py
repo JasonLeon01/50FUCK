@@ -22,7 +22,11 @@ def inventory():
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *INPUTS],
         cwd=ROOT,
     ).decode("utf-8").split("\0")
-    files = set(names) - {""}
+    # A source upgrade can remove tracked files before the changes are staged.
+    deleted = subprocess.check_output(
+        ["git", "ls-files", "-z", "--deleted", "--", *INPUTS], cwd=ROOT,
+    ).decode("utf-8").split("\0")
+    files = set(names).difference(deleted)
     if KEEP not in files:
         raise SystemExit(f"Missing {KEEP}")
     digest = hashlib.sha256()

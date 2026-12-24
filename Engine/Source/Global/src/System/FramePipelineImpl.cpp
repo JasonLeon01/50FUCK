@@ -117,10 +117,12 @@ void FramePipelineImpl::composeFrame(float deltaTime,
         const std::shared_ptr<sf::Shader>& shader = graphicsShaders_[index];
         if (shader != nullptr) {
             shader->setUniform("screenTex", source.getTexture());
-            const sf::Vector2u textureSize = source.getTexture().getSize();
-            shader->setUniform("texSize",
-                               sf::Vector2f{static_cast<float>(textureSize.x),
+            if (!screenEffectsImpl_.isFlashShader(*shader)) {
+                const sf::Vector2u textureSize = source.getTexture().getSize();
+                shader->setUniform(
+                    "texSize", sf::Vector2f{static_cast<float>(textureSize.x),
                                             static_cast<float>(textureSize.y)});
+            }
             states.shader = shader.get();
         }
         target.draw(sprite, states);

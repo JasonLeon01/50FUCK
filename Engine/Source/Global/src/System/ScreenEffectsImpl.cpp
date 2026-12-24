@@ -50,9 +50,6 @@ void ScreenEffectsImpl::applyScreenTonePass(sf::RenderTexture* canvas) {
     toneBufferSprite_->setPosition({0.0f, 0.0f});
     toneBufferSprite_->setScale({1.0f, 1.0f});
     toneShader_->setUniform("screenTex", canvas->getTexture());
-    toneShader_->setUniform(
-        "texSize",
-        sf::Vector2f{static_cast<float>(size.x), static_cast<float>(size.y)});
     applyScreenToneUniform();
     toneBuffer_->clear(sf::Color::Transparent);
     sf::RenderStates toneStates = canvasRenderStates();
@@ -113,6 +110,10 @@ void ScreenEffectsImpl::stopFlash() {
 
 bool ScreenEffectsImpl::isFlashing() {
     return flashActive_;
+}
+
+bool ScreenEffectsImpl::isFlashShader(const sf::Shader& shader) const {
+    return flashShader_.get() == &shader;
 }
 
 void ScreenEffectsImpl::changeScreenTone(float red, float green, float blue,

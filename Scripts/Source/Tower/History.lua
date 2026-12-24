@@ -1,8 +1,9 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local MainConfig = require("Source.Configs.Main")
 
 local History = {}
-local path = Engine.getUserDataPath() .. "/TowerHistory.json"
+local path = Engine.getUserDataPath(MainConfig.PLAYER_DATA_NAME) .. "/TowerHistory.json"
 local data = os.path.isfile(path) and Engine.loadData(path) or { failures = 0, markers = {} }
 assert(Class.isInstance(data, "table"))
 ---@cast data table<string, Engine.RuntimeDataValue>
@@ -16,13 +17,6 @@ end
 function History.RecordFailure()
     data.failures = assert(math.tointeger(data.failures)) + 1
     Engine.saveData(path, data)
-end
-
--- Native builds have no access to the portal's browser login or localStorage.
-function History.AddPlayTime(milliseconds)
-    data.playTimeMs = (data.playTimeMs or 0) + milliseconds
-    -- Stats must not interrupt gameplay if local storage is temporarily unavailable.
-    pcall(Engine.saveData, path, data)
 end
 
 function History.Markers(floor)
@@ -44,7 +38,7 @@ function History.Toggle(floor, x, y)
         "/Game/Assets/Sounds/" .. sound .. ".wav",
         Engine.SoundFilter.new({
             volume = 80,
-            pitch = 1.0
+            pitch = 1.0,
         })
     )
     if not found and #markers < 10 then

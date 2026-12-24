@@ -69,7 +69,7 @@ jobs:
           LUDORK_SERVER_URL: ${{ secrets.LUDORK_SERVER_URL }}
           LUDORK_SERVER_KEY: ${{ secrets.LUDORK_SERVER_KEY }}
         run: |
-          "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --dev --compile-lua \
+          "$RUNNER_TEMP/ludork/BuildTools/Toolchain/ludork-pack" web-pack --enable-h5mota-api --dev --compile-lua \
             --emsdk "$RUNNER_TEMP/emsdk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/dist"
           bash .github/scripts/webgl.sh
 

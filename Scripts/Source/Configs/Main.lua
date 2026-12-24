@@ -3,6 +3,8 @@ local Logging = require("Global.Utils.Logging")
 local Locale = require("Source.Locale.Core")
 
 local MainConfig = {}
+-- The portal uses 51_FUCK. Keep saves, history and the guest identity in their original directory.
+MainConfig.PLAYER_DATA_NAME = "50FUCK"
 local DEFAULT_DISPLAY_SCALE = 0.0
 local INVALID_DISPLAY_SCALE_FALLBACK = 1.0
 local INVALID_MAXIMUM_RENDER_SCALE_FALLBACK = 2.0
@@ -127,12 +129,22 @@ end
 function MainConfig.LoadOrCreate()
     local configFilePath = Engine.getMainConfigPath()
     local configFile = configparser.ConfigParser()
-    if os.path.isfile(configFilePath) then
-        configFile:read(configFilePath)
+    if configFile:read(configFilePath) then
         Logging.debug("Loaded main configuration: %s", configFilePath)
     else
-        createMainConfig(configFilePath, configFile)
-        Logging.info("Created main configuration: %s", configFilePath)
+        local oldPath = Engine.getMainConfigPath(MainConfig.PLAYER_DATA_NAME)
+        local ok, loaded = pcall(configFile.read, configFile, oldPath)
+        if ok and loaded then
+            configFile:write(configFilePath)
+            Logging.info("Imported main configuration from %s", oldPath)
+        else
+            if not ok then
+                Logging.warning("Unable to import previous settings: %s", tostring(loaded))
+                configFile = configparser.ConfigParser()
+            end
+            createMainConfig(configFilePath, configFile)
+            Logging.info("Created main configuration: %s", configFilePath)
+        end
     end
     if configFile:get("Main", "scale", nil) == nil then
         configFile:set("Main", "scale", tostring(DEFAULT_DISPLAY_SCALE))

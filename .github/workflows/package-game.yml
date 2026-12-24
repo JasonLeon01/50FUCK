@@ -167,6 +167,8 @@ jobs:
           fi
           test -s site/index.html
           test -s site/main.js
+          test -s site/project/floors.min.js
+          grep -Fq '"name":"51_FUCK"' site/index.html
           grep -Fq "script.src = 'main.js';" site/index.html
           grep -Fq "script.dataset.runtime = assetPath('Main.js');" site/index.html
           for ext in js wasm data; do

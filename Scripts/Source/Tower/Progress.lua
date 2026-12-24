@@ -1,6 +1,6 @@
-local History = require("Source.Tower.History")
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local History = require("Source.Tower.History")
 local Motion = require("Source.Tower.Motion")
 local Settlement = require("Source.Tower.Settlement")
 
@@ -46,7 +46,6 @@ function Progress.Update(scene, delta)
         end
         return
     end
-    scene.inst:setVariable("TowerPlaySeconds", (scene.inst:getVariable("TowerPlaySeconds") or 0) + delta)
     scene.towerElapsed = scene.towerElapsed + delta
     require("Source.Tower.EventGraphic").UpdateFlash(scene.player, delta)
     if scene.player.route then

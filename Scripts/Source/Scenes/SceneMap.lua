@@ -16,7 +16,7 @@ local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Contro
 local PlayerAttrHUD = require("Source.Windows.HUDPlayerAttr")
 local TutorialController = require("Source.SceneComponents.Tutorial")
 local Progress = require("Source.Tower.Progress")
-local PlayStats = require("Source.Tower.PlayStats")
+local Settlement = require("Source.Tower.Settlement")
 local TowerEvents = require("Source.Tower.Events")
 local AnimationLayers = require("Source.Tower.AnimationLayers")
 
@@ -41,17 +41,6 @@ end
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 local Scene = {}
-
-function Scene:onEnter()
-    MapSceneBase.onEnter(self)
-    self._playClock = PlayStats.Begin(self.reportNewGame)
-    self.reportNewGame = false
-end
-
-function Scene:onQuit()
-    PlayStats.Update(self._playClock, true)
-    MapSceneBase.onQuit(self)
-end
 
 function Scene:_createMapServices()
     self._gameOverRequest = nil
@@ -90,7 +79,21 @@ function Scene:_bindLiveDebug()
     LiveDebug.BindScene(self, MapClickAutoPath.CancelForMap, ConditionalActor.OnLiveVariableChanged)
 end
 
+function Scene:_interruptGameClear(resumePlay)
+    local session = self._gameClear
+    if session == nil then
+        return
+    end
+    session.operation:cancel()
+    asyncio.cancel_task(session.task)
+    self._gameClear = nil
+    if resumePlay and not self.towerEnding and self:canSubmitScore() then
+        self.inst:beginPlayTime()
+    end
+end
+
 function Scene:_cancelInteractions()
+    self:_interruptGameClear(false)
     self:_updateVirtualJoystickMovement(false)
     self._messageGesture:cancel()
     self._mapMessages:cancel()
@@ -129,6 +132,9 @@ function Scene:onInput()
 end
 
 function Scene:onTick(deltaTime)
+    if self._gameClear ~= nil and not self:canSubmitScore() then
+        self:_interruptGameClear(false)
+    end
     self._tutorials:update()
     self._messageGesture:update()
     return MapSceneBase.onTick(self, deltaTime)
@@ -137,7 +143,6 @@ end
 function Scene:_tickMap(deltaTime)
     self._dialogue:update()
     Progress.Update(self, deltaTime)
-    PlayStats.Update(self._playClock, self.towerEnding ~= nil or self._gameOverRequest ~= nil)
     if self.towerEnding then
         self:_updateVirtualJoystickMovement(false)
         return
@@ -266,7 +271,47 @@ function Scene:isTutorialBlocking()
 end
 
 function Scene:isDialogueBlocking()
-    return self._dialogue:isBlocking()
+    return self._gameClear ~= nil or self._dialogue:isBlocking()
+end
+
+function Scene:canSubmitScore()
+    return self:isGameplayRequestActive() and not self.player:isDestroyed() and Settlement.IsVictory(self)
+        and (self._gameClear == nil or self._gameClear.operation:getStatus() == Engine.AsyncOperation.PENDING)
+end
+
+function Scene:runGameClear(settle)
+    if self._gameClear ~= nil then
+        return self._gameClear.operation
+    end
+    local operation = Engine.AsyncOperation.new()
+    if not self:canSubmitScore() then
+        operation:cancel()
+        return operation
+    end
+    local task = asyncio.create_required_task(function ()
+        local enabled = self.player:getMoveEnabled()
+        self.player:setMoveEnabled(false)
+        local _ <close> = setmetatable({}, {
+            __close = function ()
+                self._gameClear = nil
+                if not self.player:isDestroyed() then
+                    self.player:setMoveEnabled(enabled)
+                    self:blockMapInput(2)
+                end
+                if operation:getStatus() == Engine.AsyncOperation.PENDING then
+                    operation:cancel()
+                end
+            end,
+        })
+        if self:canSubmitScore() then
+            settle(self, self._windows, self._dialogue)
+            if self:canSubmitScore() then
+                operation:complete(true)
+            end
+        end
+    end)
+    self._gameClear = { operation = operation, task = task }
+    return operation
 end
 
 function Scene:requestGameOver(player, delay)
@@ -278,6 +323,8 @@ function Scene:requestGameOver(player, delay)
     end
     local request = { player = player, gameMap = gameMap }
     self._gameOverRequest = request
+    self.inst:endPlayTime()
+    self:_interruptGameClear(false)
     local function finishGameOver()
         if not self:isGameplayRequestActive() or self._gameOverRequest ~= request or self.player ~= request.player
             or self._maps:peekGameMap() ~= request.gameMap or request.gameMap:getPlayer() ~= request.player
@@ -307,6 +354,7 @@ function Scene:showMessage(name, message, refActor, localeArgs)
 end
 
 function Scene:showMessageWithContext(name, message, refActor, localeArgs, localVars)
+    self:_interruptGameClear(true)
     return self._dialogue:showMessage(name, message, refActor, localeArgs, localVars)
 end
 
@@ -317,6 +365,7 @@ function Scene:showVoiceMessage(name, message, voiceFileName, refActor, minDista
 end
 
 function Scene:showVoiceMessageWithContext(name, message, voiceFileName, refActor, minDistance, spatial, localVars)
+    self:_interruptGameClear(true)
     return self._dialogue:showVoiceMessage(name, message, voiceFileName, refActor, minDistance, spatial, localVars)
 end
 
@@ -325,6 +374,7 @@ function Scene:showSelection(name, options, refActor, allowCancel, localeArgs)
 end
 
 function Scene:showSelectionWithContext(name, options, refActor, allowCancel, localeArgs, localVars)
+    self:_interruptGameClear(true)
     return self._dialogue:showSelection(name, options, refActor, allowCancel, localeArgs, localVars)
 end
 
@@ -392,8 +442,8 @@ end
 function Scene:canLeaveMessage()
     return not self.towerOpening and not self.towerDefeat and not self.towerOwner and not self.towerTransfer
         and not self._maps:isTransferInProgress() and not self:isInputBlocked() and not self:_isMapClickMoveBlocked()
-        and not Transition.isTransitionPending() and not Transition.isInTransition()
-        and self.player:getMoveEnabled() and not self.player:getForbiddenMoving() and self._windows:canOpenMenu()
+        and not Transition.isTransitionPending() and not Transition.isInTransition() and self.player:getMoveEnabled()
+        and not self.player:getForbiddenMoving() and self._windows:canOpenMenu()
 end
 
 function Scene:showMessages()

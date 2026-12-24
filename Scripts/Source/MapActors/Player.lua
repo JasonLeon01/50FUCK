@@ -129,7 +129,11 @@ function Player:_onArrivedAtMapCell()
 end
 
 function Player:recordSteps(count)
-    local inst = self:getMap():getScene():getGameInstance()
+    local gameMap = assert(self:getMap(), "Movement requires an owning map")
+    ---@cast gameMap GameMap
+    local scene = assert(gameMap:getScene(), "Movement requires a gameplay scene")
+    ---@cast scene Source.Gameplay.GameplayScene
+    local inst = scene:getGameInstance()
     inst:setVariable("TowerSteps", (inst:getVariable("TowerSteps") or 0) + count)
 end
 

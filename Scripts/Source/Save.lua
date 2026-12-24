@@ -1,4 +1,5 @@
 local Engine = require("Engine")
+local MainConfig = require("Source.Configs.Main")
 local Logging = require("Global.Utils.Logging")
 
 local ResourceFileConstants = Engine.ResourceFileConstants
@@ -59,7 +60,7 @@ function Save.FinishLoadGame(request, filePath)
 end
 
 local function slotPrefix()
-    return Engine.getSavePath() .. "/Save_"
+    return Engine.getSavePath(MainConfig.PLAYER_DATA_NAME) .. "/Save_"
 end
 
 function Save.GetSavePath(slot)

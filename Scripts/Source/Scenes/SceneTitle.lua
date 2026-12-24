@@ -25,7 +25,6 @@ local function createMapScene(inst)
     local SceneMap = require("Source.Scenes.SceneMap")
 
     local nextScene = SceneMap.new()
-    nextScene.reportNewGame = inst == nil
     nextScene:setInst(inst or GameInstance.new())
     return nextScene
 end
@@ -151,7 +150,7 @@ function Scene:_startMapEntry(inst)
             "/Game/Assets/Sounds/开始游戏.wav",
             Engine.SoundFilter.new({
                 volume = 80,
-                pitch = 1.0
+                pitch = 1.0,
             })
         ) or nil
     self:_stopTitleMusic()

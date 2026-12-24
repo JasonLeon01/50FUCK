@@ -63,15 +63,16 @@ CI 在临时目录解包并安装生产依赖。首次部署创建目标目录�
 
 ## 魔塔广场 WebGL 入口
 
-GitHub Actions 在 Ludork 打包后运行 [WebGL 入口处理脚本](../Tools/WebGL/prepare.py)。上传到魔塔广场时，将 `index.html`、`main.js` 和带哈希的资源放在压缩包根目录。玩家打开游戏后，页面通过相对路径加载小写的 `main.js`，在站内对应 [热度统计](https://h5mota.com/creator/api/) 使用的 `/games/51_FUCK/main.js`。
-
-入口从当前页面读取游戏脚本的文件名。更新版本时，页面中的 JS、WASM 和数据文件映射一起切换，缓存的入口仍能加载新版本。
-
-本地直接使用 Ludork 导出时，在压缩前用 Python 3.11 或更高版本对导出目录运行一次同样的处理。
+WebGL 工作流通过 Ludork 的 `--enable-h5mota-api` 生成入口。使用编辑器时，在每次打包 WebGL 时勾选启用 h5mota API。使用命令行时，先执行项目 Export，再运行以下命令。
 
 ```sh
-python3 Tools/WebGL/prepare.py /path/to/50FUCK-version-webgl
+ludork-pack web-pack --check --enable-h5mota-api .
+ludork-pack web-pack --enable-h5mota-api --dev --compile-lua . dist
 ```
+
+将生成目录中的 `index.html`、`main.js`、带哈希的资源和 `project/` 一起放在压缩包根目录。`RegionDict.lua` 包含 51 层，序章单独加载。正式包的开局和成绩请求会发往魔塔广场，本地测试时请拦截这些请求。
+
+`Scripts/Entry.lua` 的 `APP_NAME` 对应广场登记名 `51_FUCK`。存档、历史记录和访客信息继续使用 `50FUCK` 目录。新设置缺失时从旧目录导入。浏览器存档限同一浏览器配置和同源站点。桌面包与未启用接口的 WebGL 包保留游戏结局，跳过广场上报。
 
 ## 发布版本
 

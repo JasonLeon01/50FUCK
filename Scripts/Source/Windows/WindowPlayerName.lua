@@ -14,7 +14,7 @@ local Input = Engine.Input
 ---@class Source.Windows.WindowPlayerName.Controller
 local Controller = {
     _DISABLED_CONFIRM_COLOUR = sf.Color.new(110, 110, 110, 170),
-    _DISABLED_CONFIRM_LABEL_COLOUR = sf.Color.new(150, 150, 150, 255)
+    _DISABLED_CONFIRM_LABEL_COLOUR = sf.Color.new(150, 150, 150, 255),
 }
 
 Controller.windowOptions = { centered = true, hidden = true, returnButton = true, focusable = true }
@@ -36,26 +36,23 @@ function Controller:setPlayer(player)
     self._player = player
 end
 
-function Controller:open(forScore)
-    self._forScore = forScore
-    self:refreshLocale()
-    local draft = forScore and "" or self:getPlayer():getDisplayName()
-    self:setDraft(draft)
-    self:validateDraft(draft)
+function Controller:open()
+    self:setDraft(self:getPlayer():getDisplayName())
+    self:validateDraft(self:getPlayer():getDisplayName())
     self.host:showWithAnimation("FadeIn", function ()
         self.host:setActive(true)
         self.host:requestKeyboardFocus()
     end)
 end
 
-function Controller:close(result)
+function Controller:close()
     if not self.host:getActive() then
         return
     end
     self:cancelEditing()
     self.host:setActive(false)
     self.host:hideWithAnimation("FadeOut", function ()
-        self._onClose(result)
+        self._onClose()
     end)
 end
 
@@ -113,11 +110,12 @@ function Controller:getFocusControls()
 end
 
 function Controller:refreshLocale()
-    local prompt = LOC(self._forScore and "TOWER_SCORE_NAME" or "PLAYER_NAME_PROMPT")
-    self:setText("Prompt", prompt)
+    self:setText("Prompt", LOC("PLAYER_NAME_PROMPT"))
     self:setText("ConfirmLabel", LOC("PLAYER_NAME_CONFIRM"))
     self:refreshError(self._errorKey)
-    self.ui.controls["NameInput"]:setInputDialogLabels(prompt, LOC("PLAYER_NAME_DONE"), LOC("PLAYER_NAME_CANCEL"))
+    self.ui.controls["NameInput"]:setInputDialogLabels(
+        LOC("PLAYER_NAME_PROMPT"), LOC("PLAYER_NAME_DONE"), LOC("PLAYER_NAME_CANCEL")
+    )
     self.view:reflow()
 end
 
@@ -169,11 +167,7 @@ function Controller:handleKeyDown(control)
     elseif Input.isActionTriggered(Input.getCancelKeys(), true) then
         self:cancel()
     elseif Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getA(), true) then
-        if self._forScore and control == self.ui.controls["ConfirmButton"] then
-            self:confirm()
-        else
-            self:beginEditing()
-        end
+        self:beginEditing()
     elseif Input.isActionTriggered(Input.getConfirmKeys(), true) then
         if control == self.ui.controls["ConfirmButton"] then
             self:confirm()
@@ -203,9 +197,6 @@ end
 
 function Controller:validateDraft(text)
     local _, reason = Player.ValidateName(text)
-    if self._forScore and reason == PlayerNameValidationError.EMPTY then
-        reason = nil
-    end
     local errorKey = reason == PlayerNameValidationError.EMPTY and "PLAYER_NAME_EMPTY"
         or (reason == PlayerNameValidationError.TOO_LONG and "PLAYER_NAME_TOO_LONG" or "")
     self:setError(errorKey)
@@ -221,11 +212,9 @@ function Controller:confirm()
     if not self:validateDraft(draft) then
         return
     end
-    if not self._forScore then
-        assert(self:getPlayer():setName(draft), "Validated player name was rejected")
-    end
+    assert(self:getPlayer():setName(draft), "Validated player name was rejected")
     GameSystem.PlaySE(GameSystem.GetDecisionSE())
-    self:close(self._forScore and string.stripUnicode(draft) or true)
+    self:close()
 end
 
 function Controller:cancel()
@@ -233,7 +222,7 @@ function Controller:cancel()
         return
     end
     GameSystem.PlaySE(GameSystem.GetCancelSE())
-    self:close(not self._forScore)
+    self:close()
 end
 
 return Ui.DefineWindow(View, Controller, WindowBase)

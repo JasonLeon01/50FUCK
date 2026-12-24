@@ -1,4 +1,5 @@
 local Engine = require("Engine")
+local MainConfig = require("Source.Configs.Main")
 local SourceSystem = require("Source.System")
 local Locale = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
@@ -17,31 +18,31 @@ function SceneTitleController:bind()
             localeKey = "TITLE_START",
             callback = function ()
                 self.model:startGame()
-            end
+            end,
         },
         {
             localeKey = "TITLE_CONTINUE",
             callback = function ()
                 self.model:openLoad()
-            end
+            end,
         },
         {
             localeKey = "TITLE_CONFIG",
             callback = function ()
                 self.model:toggleConfig()
-            end
-        }
+            end,
+        },
     }
     if not LUDORK_MOBILE and PLATFORM ~= "web" then
         self._commandModels[#self._commandModels + 1] = {
             localeKey = "TITLE_EXIT",
             callback = function ()
                 self.model:exitGame()
-            end
+            end,
         }
     end
     self._windowCommand = self:createChild("CommandPanel", WindowCommand, self._commandModels)
-    local savePath = Engine.getSavePath()
+    local savePath = Engine.getSavePath(MainConfig.PLAYER_DATA_NAME)
     self._windowCommand:selectIndex(os.path.isdir(savePath) and bool(os.listdir(savePath)) and 1 or 0)
 end
 

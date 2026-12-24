@@ -33,6 +33,7 @@ local Windows = {
         FLOOR_PREVIEW = "floor-preview",
         SAVE_SLOT = "save-slot",
         PLAYER_NAME = "player-name",
+        H5MOTA_NAME = "h5mota-name",
     },
 }
 
@@ -51,6 +52,7 @@ local function createFocusGroups(manager)
         Windows._FOCUS_GROUP_NAME.FLOOR_PREVIEW,
         Windows._FOCUS_GROUP_NAME.SAVE_SLOT,
         Windows._FOCUS_GROUP_NAME.PLAYER_NAME,
+        Windows._FOCUS_GROUP_NAME.H5MOTA_NAME,
     }) do
         local group = FocusGroup.new(name)
         groups[name] = group
@@ -162,13 +164,25 @@ function Windows:init(scene)
     self._windowPlayerName = LazyWindow.new(function ()
         local WindowPlayerName = require("Source.Windows.WindowPlayerName")
 
-        local window = WindowPlayerName.new(self._scene:getPlayer(), function (result)
-            self:onPlayerNameClose(result)
+        local window = WindowPlayerName.new(self._scene:getPlayer(), function ()
+            self:onPlayerNameClose()
         end)
         for _, control in ipairs(window:getFocusControls()) do
             groups[Windows._FOCUS_GROUP_NAME.PLAYER_NAME]:addItem(control)
         end
         groups[Windows._FOCUS_GROUP_NAME.PLAYER_NAME].activeOwner = window
+        window:mount(manager)
+        return window
+    end)
+    self._windowH5MotaName = LazyWindow.new(function ()
+        local WindowH5MotaName = require("Source.Windows.WindowH5MotaName")
+
+        local window = WindowH5MotaName.new()
+        local group = groups[Windows._FOCUS_GROUP_NAME.H5MOTA_NAME]
+        for _, control in ipairs(window:getFocusControls()) do
+            group:addItem(control)
+        end
+        group.activeOwner = window
         window:mount(manager)
         return window
     end)
@@ -348,6 +362,7 @@ function Windows:init(scene)
         self._windowEnemyEncyclopedia,
         self._windowFloorTeleporter,
         self._windowPlayerName,
+        self._windowH5MotaName,
         self._windowItem,
         self._windowEquip,
         self._windowSaveLoad,
@@ -360,9 +375,8 @@ end
 
 function Windows:canOpenMenu()
     return not self._scene.towerDefeat and not self._scene.towerOpening and not self._scene.towerMoveLock
-        and not self._scene:isTutorialBlocking()
-        and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil and self._quickSave == nil
-        and not self:isBlocking() and not self._scene:isDialogueBlocking()
+        and not self._scene:isTutorialBlocking() and not self._pendingMenuOpen and self._pendingSaveLoadOpen == nil
+        and self._quickSave == nil and not self:isBlocking() and not self._scene:isDialogueBlocking()
 end
 
 function Windows:canOpenItemOverlay()
@@ -658,7 +672,19 @@ function Windows:onShopRecordConfirm(mapPath, tag)
     end)
 end
 
-function Windows:openPlayerName(forScore)
+function Windows:dismissH5MotaName()
+    local signature = self._windowH5MotaName:peek()
+    if signature ~= nil then
+        signature:dismiss()
+    end
+end
+
+function Windows:openH5MotaName()
+    self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
+    return self._windowH5MotaName:get():open()
+end
+
+function Windows:openPlayerName()
     if self._playerNameSession ~= nil and self._playerNameSession.operation:getStatus() == Engine.AsyncOperation.PENDING then
         return self._playerNameSession.operation
     end
@@ -667,7 +693,7 @@ function Windows:openPlayerName(forScore)
     local window = self._windowPlayerName:get()
     if not window:getVisible() then
         player:setMoveEnabled(false)
-        window:open(forScore)
+        window:open()
         self._scene:blockMapInput(MAP_INPUT_BLOCK_FRAMES)
     end
     return self._playerNameSession.operation
@@ -719,12 +745,12 @@ function Windows:onAttrShopClose()
     end
 end
 
-function Windows:onPlayerNameClose(result)
+function Windows:onPlayerNameClose()
     local released = { session = self._playerNameSession }
     self._playerNameSession = nil
     if released.session ~= nil then
         restoreMovement(self, released.session, MAP_INPUT_BLOCK_FRAMES)
-        released.session.operation:complete(result)
+        released.session.operation:complete(true)
     end
 end
 
@@ -827,6 +853,7 @@ function Windows:cancelAsyncOperations()
     cancelSession(self, released.shop, self._windowShop)
     cancelSession(self, released.attrShop, self._windowAttrShop)
     cancelSession(self, released.playerName, self._windowPlayerName)
+    self:dismissH5MotaName()
     local inscription = self._windowInscription:peek()
     if inscription ~= nil then
         inscription:dismiss()
@@ -886,6 +913,7 @@ function Windows:refreshLocale()
         self._windowEnemyEncyclopedia,
         self._windowFloorTeleporter,
         self._windowPlayerName,
+        self._windowH5MotaName,
         self._windowShopRecords,
         self._windowInscription,
     }
@@ -912,6 +940,7 @@ function Windows:dispose()
         self._windowFloorTeleporter,
         self._configWindow,
         self._windowPlayerName,
+        self._windowH5MotaName,
         self._windowShopRecords,
         self._windowInscription,
         self._clues,
